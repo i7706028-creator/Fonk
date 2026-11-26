@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ФОНК — эдиты, конкурс, поддержка</title>
-<meta name="description" content="Фонк-проект: эдиты, конкурс, поддержка канала и приём демо.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -18,7 +17,6 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:
 body.modal-open{overflow:hidden}
 ::selection{background:var(--accent);color:var(--on-accent)}
 
-/* NAV */
 .nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:14px 28px;background:var(--nav-bg);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid var(--border);transition:background-color .45s ease,border-color .45s ease}
 .nav-logo{font-weight:800;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text);text-decoration:none;cursor:pointer;user-select:none}
 .nav-logo span{color:var(--accent)}
@@ -39,7 +37,6 @@ html[data-theme="light"] .theme-toggle .icon-moon{display:none}
 .burger.active span:nth-child(2){opacity:0;transform:scaleX(0)}
 .burger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
-/* HERO */
 .hero{position:relative;min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 24px 60px;overflow:hidden}
 .hero-glow{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,var(--shadow),transparent 65%);top:10%;left:50%;transform:translateX(-50%);filter:blur(60px);pointer-events:none;z-index:0}
 .hero-content{position:relative;z-index:1;max-width:680px}
@@ -57,19 +54,16 @@ html[data-theme="light"] .theme-toggle .icon-moon{display:none}
 .btn-sm{padding:9px 16px;font-size:.8rem}
 .btn-danger{background:var(--danger);color:#fff;border-color:transparent}
 
-/* STATS */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:1000px;margin:0 auto;padding:0 24px 20px}
 .stat{padding:16px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--border);text-align:center}
 .stat-num{font-size:1.5rem;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
 .stat-lbl{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:4px}
 
-/* SECTION */
 .section{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:56px 24px}
 .section-head{margin-bottom:26px}
 .section-head h2{font-size:clamp(1.5rem,3.4vw,2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
 .section-head p{color:var(--muted);max-width:520px;font-size:.92rem}
 
-/* ABOUT */
 .about-card{position:relative;overflow:hidden;padding:32px 30px;border-radius:20px;background:linear-gradient(135deg,var(--surface),var(--surface-2));border:1px solid var(--border)}
 .about-text{color:var(--muted);font-size:1rem;line-height:1.7;max-width:700px;margin-bottom:22px}
 .about-text strong{color:var(--text);font-weight:600}
@@ -79,7 +73,6 @@ html[data-theme="light"] .theme-toggle .icon-moon{display:none}
 .about-feat .ftitle{font-weight:700;font-size:.9rem;margin-bottom:2px}
 .about-feat .fdesc{font-size:.78rem;color:var(--muted);line-height:1.4}
 
-/* UPDATES */
 .updates-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
 .updates-filter{display:flex;gap:6px;flex-wrap:wrap}
 .upd-filter-btn{padding:7px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-family:inherit;font-size:.78rem;font-weight:600;cursor:pointer}
@@ -101,7 +94,6 @@ html[data-theme="light"] .theme-toggle .icon-moon{display:none}
 .update-title{font-size:.98rem;font-weight:700;margin-bottom:4px}
 .update-desc{font-size:.85rem;color:var(--muted);line-height:1.5}
 
-/* DONATE */
 .donate-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
 .donate-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:22px 16px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);text-decoration:none;color:var(--text);transition:transform .3s,border-color .3s,box-shadow .3s}
 .donate-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 12px 30px var(--shadow)}
@@ -113,7 +105,6 @@ html[data-theme="light"] .theme-toggle .icon-moon{display:none}
 .custom-donate input::placeholder{color:var(--muted)}
 .custom-donate .btn-primary{padding:10px 20px;font-size:.82rem;white-space:nowrap}
 
-/* WINNERS */
 .winners-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:end}
 .winner-card{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:26px 18px 22px;border-radius:18px;background:var(--surface);border:1px solid var(--border);overflow:hidden}
 .winner-card.place-1{grid-column:2;grid-row:1;padding-top:38px;padding-bottom:30px;border-color:rgba(255,209,102,.45)}
@@ -132,7 +123,6 @@ html[data-theme="light"] .theme-toggle .icon-moon{display:none}
 .place-3 .winner-badge{background:rgba(230,161,124,.14);color:var(--bronze)}
 .winner-emoji{display:block;font-size:1.2rem;margin-top:2px}
 
-/* EDITS */
 .filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
 .filter-btn{padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-family:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
 .filter-btn:hover{color:var(--text);border-color:var(--accent)}
@@ -148,13 +138,11 @@ html[data-theme="light"] .theme-toggle .icon-moon{display:none}
 .edit-account{display:inline-block;margin-top:4px;font-size:.62rem;font-weight:600;letter-spacing:.08em;color:var(--accent);opacity:.7;text-transform:uppercase}
 .edit-placeholder .edit-title::after{content:' (шаблон)';color:var(--accent);font-weight:500;font-size:.7rem}
 
-/* LIKE */
 .like-btn{position:absolute;top:10px;right:10px;z-index:5;display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.5);backdrop-filter:blur(8px);color:#fff;font-family:inherit;font-size:.72rem;font-weight:700;cursor:pointer}
 .like-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;transition:fill .2s,stroke .2s}
 .like-btn.liked{color:var(--heart);border-color:var(--heart);background:rgba(244,114,182,.18)}
 .like-btn.liked svg{fill:var(--heart);stroke:var(--heart)}
 
-/* SEND */
 .send-card{position:relative;overflow:hidden;padding:28px 26px;border-radius:18px;background:linear-gradient(135deg,var(--surface),var(--surface-2));border:1px solid var(--border);display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .send-info{flex:1 1 280px;min-width:0}
 .send-label{font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
@@ -162,7 +150,6 @@ html[data-theme="light"] .theme-toggle .icon-moon{display:none}
 .send-text{color:var(--muted);font-size:.9rem;max-width:520px}
 .send-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 
-/* FAQ */
 .faq-list{display:flex;flex-direction:column;gap:8px}
 .faq-item{border-radius:12px;background:var(--surface);border:1px solid var(--border);overflow:hidden}
 .faq-item[open]{border-color:var(--accent)}
@@ -171,20 +158,17 @@ html[data-theme="light"] .theme-toggle .icon-moon{display:none}
 .faq-item summary::after{content:'+';font-size:1.2rem;color:var(--accent)}
 .faq-item p{padding:0 18px 14px;color:var(--muted);font-size:.88rem;line-height:1.6}
 
-/* FOOTER */
 footer{position:relative;z-index:1;text-align:center;padding:28px 24px;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted)}
 footer a{color:var(--accent);text-decoration:none}
 .footer-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:12px;font-size:.78rem;align-items:center}
 .footer-links a{color:var(--muted)}
 .footer-links a:hover{color:var(--accent)}
 
-/* UI */
 .toast{position:fixed;left:50%;bottom:80px;z-index:600;transform:translate(-50%,120%);padding:12px 20px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);color:var(--text);font-weight:600;font-size:.85rem;box-shadow:0 12px 40px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:transform .4s,opacity .3s;max-width:90vw;text-align:center}
 .toast.show{transform:translate(-50%,0);opacity:1}
 .to-top{position:fixed;right:20px;bottom:20px;z-index:150;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;opacity:0;pointer-events:none;transform:translateY(20px);transition:opacity .3s,transform .3s}
 .to-top.visible{opacity:1;pointer-events:auto;transform:translateY(0)}
 
-/* MODALS */
 .modal-backdrop{position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.78);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .3s ease;overflow-y:auto}
 .modal-backdrop.open{opacity:1;pointer-events:auto}
 .modal{position:relative;width:100%;max-width:880px;background:var(--surface);border:1px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);transform:scale(.92) translateY(20px);transition:transform .35s;margin:auto}
@@ -203,7 +187,6 @@ footer a{color:var(--accent);text-decoration:none}
 .modal-actions .like-btn{position:static;background:var(--surface-2);color:var(--text);border-color:var(--border);padding:9px 14px;font-size:.8rem}
 .modal-actions .like-btn.liked{color:var(--heart);border-color:var(--heart)}
 
-/* ADMIN PANEL */
 .admin-panel{max-width:640px;padding:32px 28px}
 .admin-panel h2{font-size:1.5rem;font-weight:800;margin-bottom:8px}
 .admin-panel .sub{color:var(--muted);font-size:.9rem;margin-bottom:24px}
@@ -331,21 +314,7 @@ footer a{color:var(--accent);text-decoration:none}
       <button class="filter-btn" data-filter="yus">Юсалюб</button>
     </div>
     <div class="edits-grid" id="editsGrid">
-      <article class="edit-card edit-placeholder" data-id="edit-loniks-1" data-author="loniks" data-video="" data-likes="42" data-title="Эдит от Loniks" data-author-name="@loniks · 1 место">
-        <div class="edit-thumb"><div class="play">▶</div></div>
-        <div class="edit-body"><div class="edit-title">Эдит от Loniks</div><div class="edit-author">@loniks · 1 место</div></div>
-        <button class="like-btn" data-like-id="edit-loniks-1"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">42</span></button>
-      </article>
-      <article class="edit-card edit-placeholder" data-id="edit-nikish-1" data-author="nikish" data-video="" data-likes="27" data-title="Эдит от NiKiSh" data-author-name="@nikish · 2 место">
-        <div class="edit-thumb"><div class="play">▶</div></div>
-        <div class="edit-body"><div class="edit-title">Эдит от NiKiSh</div><div class="edit-author">@nikish · 2 место</div></div>
-        <button class="like-btn" data-like-id="edit-nikish-1"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">27</span></button>
-      </article>
-      <article class="edit-card edit-placeholder" data-id="edit-yus-1" data-author="yus" data-video="" data-likes="15" data-title="Юсалюб Ыъы" data-author-name="@yus · 3 место">
-        <div class="edit-thumb"><div class="play">▶</div></div>
-        <div class="edit-body"><div class="edit-title">Юсалюб Ыъы</div><div class="edit-author">@yus · 3 место</div></div>
-        <button class="like-btn" data-like-id="edit-yus-1"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">15</span></button>
-      </article>
+      <!-- Сюда автоматически будут подгружаться эдиты из Firebase -->
     </div>
   </section>
 
@@ -363,8 +332,8 @@ footer a{color:var(--accent);text-decoration:none}
     <div class="timeline">
       <article class="update-item is-new" data-date="2026-11-27" data-type="новое">
         <div class="update-meta"><span class="update-date"></span><span class="update-rel"></span><span class="update-tag" data-type="новое">новое</span></div>
-        <div class="update-title">Админка и загрузка эдитов</div>
-        <div class="update-desc">Добавили скрытую админ-панель с рандомными ID-аккаунтами.</div>
+        <div class="update-title">Подключена база данных Firebase</div>
+        <div class="update-desc">Теперь все эдиты сохраняются на сервере и видны всем посетителям!</div>
       </article>
       <article class="update-item" data-date="2026-11-26" data-type="фича">
         <div class="update-meta"><span class="update-date"></span><span class="update-rel"></span><span class="update-tag" data-type="фича">фича</span></div>
@@ -375,11 +344,6 @@ footer a{color:var(--accent);text-decoration:none}
         <div class="update-meta"><span class="update-date"></span><span class="update-rel"></span><span class="update-tag" data-type="конкурс">конкурс</span></div>
         <div class="update-title">Итоги конкурса эдитов</div>
         <div class="update-desc">Loniks (1), NiKiSh ToPsHiK (2), Юсалюб Ыъы (3).</div>
-      </article>
-      <article class="update-item" data-date="2026-11-15" data-type="старт">
-        <div class="update-meta"><span class="update-date"></span><span class="update-rel"></span><span class="update-tag" data-type="старт">старт</span></div>
-        <div class="update-title">Запуск сайта</div>
-        <div class="update-desc">Первая версия.</div>
       </article>
     </div>
   </section>
@@ -478,7 +442,7 @@ footer a{color:var(--accent);text-decoration:none}
     <button class="modal-close" id="adminPanelClose">×</button>
     <div class="admin-session-info">✅ Ты вошёл как <b>admin</b> · <a href="#" id="adminLogout" style="color:var(--danger);margin-left:auto;font-weight:600">Выйти</a></div>
     <h2>Загрузить эдит</h2>
-    <p class="sub">Каждый эдит получит рандомный ID-аккаунт.</p>
+    <p class="sub">Эдит сохранится в базу Firebase и появится у всех.</p>
     <form id="adminEditForm" autocomplete="off">
       <div class="field"><label>Название трека</label><input type="text" id="editTitle" required></div>
       <div class="row">
@@ -506,39 +470,47 @@ footer a{color:var(--accent);text-decoration:none}
   </div>
 </div>
 
-<script>
-window.onerror = function(msg, url, line){
-  var bar = document.getElementById('jsErrorBar');
-  if (bar) { bar.style.display = 'block'; bar.textContent = 'JS Error: ' + msg + ' (line ' + line + ')'; }
-  return false;
-};
+<!-- ТВОЙ FIREBASE КОД (v13, modules) -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-(function(){
-  'use strict';
+  // Твой конфиг
+  const firebaseConfig = {
+    apiKey: "AIzaSyArQJti1GsLRnEmaGWczA_onuD7wqDTe3M",
+    authDomain: "truiii.firebaseapp.com",
+    projectId: "truiii",
+    storageBucket: "truiii.firebasestorage.app",
+    messagingSenderId: "888757021612",
+    appId: "1:888757021612:web:5289facb97d40f18726809"
+  };
+
+  // Инициализация Firebase
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // Дальше идёт твой основной скрипт
+  window.onerror = function(msg, url, line){
+    var bar = document.getElementById('jsErrorBar');
+    if (bar) { bar.style.display = 'block'; bar.textContent = 'JS Error: ' + msg + ' (line ' + line + ')'; }
+    return false;
+  };
 
   var SUPPORT_URL = 'https://max.ru/u/f9LHodD0cOJCd3lhdzSWfrO5Xe4vBbac2l3GEBod06vIpG6SeBT3uppB7C4';
   var CHANNEL_URL = 'https://max.ru/channel_ph_ru';
   var ADMIN_LOGIN = 'admin';
   var ADMIN_PASS  = 'Ph0nk_Adm_2026!';
   var ADMIN_SESSION_KEY = 'phonk-admin-session';
-  var EDITS_KEY = 'phonk-custom-edits';
   var LIKES_KEY = 'phonk-likes';
   var MONTHS = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 
   function $(id){ return document.getElementById(id); }
   function on(el, ev, fn){ if (el) el.addEventListener(ev, fn); }
-  function safeGet(key, fallback){
-    try { var v = localStorage.getItem(key); return v === null ? fallback : v; }
-    catch(e){ return fallback; }
-  }
+  function safeGet(key, fallback){ try { var v = localStorage.getItem(key); return v === null ? fallback : v; } catch(e){ return fallback; } }
   function safeSet(key, val){ try { localStorage.setItem(key, val); } catch(e){} }
-  function escapeHtml(s){
-    return String(s).replace(/[&<>"']/g, function(c){
-      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
-    });
-  }
+  function escapeHtml(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 
-  /* ТЕМА */
+  /* Тема */
   try {
     var root = document.documentElement;
     var savedTheme = safeGet('phonk-theme', null);
@@ -549,48 +521,29 @@ window.onerror = function(msg, url, line){
       root.setAttribute('data-theme', next);
       safeSet('phonk-theme', next);
     });
-  } catch(e){ console.error('theme error', e); }
+  } catch(e){}
 
-  /* БУРГЕР */
+  /* Бургер */
   try {
-    var burger = $('burger');
-    var navLinks = $('navLinks');
-    function closeMenu(){
-      if (navLinks) navLinks.classList.remove('open');
-      if (burger) burger.classList.remove('active');
-    }
-    on(burger, 'click', function(){
-      if (!navLinks) return;
-      var isOpen = navLinks.classList.toggle('open');
-      burger.classList.toggle('active', isOpen);
-    });
-    on(navLinks, 'click', function(e){
-      if (e.target.tagName === 'A' || e.target.classList.contains('theme-toggle')) closeMenu();
-    });
-  } catch(e){ console.error('burger error', e); }
+    var burger = $('burger'); var navLinks = $('navLinks');
+    function closeMenu(){ if (navLinks) navLinks.classList.remove('open'); if (burger) burger.classList.remove('active'); }
+    on(burger, 'click', function(){ if (!navLinks) return; var isOpen = navLinks.classList.toggle('open'); burger.classList.toggle('active', isOpen); });
+    on(navLinks, 'click', function(e){ if (e.target.tagName === 'A' || e.target.classList.contains('theme-toggle')) closeMenu(); });
+  } catch(e){}
 
-  /* ТОСТ */
-  var toastEl = $('toast');
-  var toastTimer = null;
-  function toast(msg){
-    if (!toastEl) return;
-    toastEl.textContent = msg;
-    toastEl.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2400);
-  }
+  /* Тост */
+  var toastEl = $('toast'); var toastTimer = null;
+  function toast(msg){ if (!toastEl) return; toastEl.textContent = msg; toastEl.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2400); }
   function buildUrl(text){ return SUPPORT_URL + '?text=' + encodeURIComponent(text); }
 
-  /* ДОНАТЫ */
+  /* Донаты */
   try {
     document.querySelectorAll('.donate-card[data-amount]').forEach(function(card){
       var amount = card.dataset.amount;
       card.href = buildUrl('Я хочу задонатить ' + amount + ' рублей');
-      card.target = '_blank';
-      card.rel = 'noopener';
+      card.target = '_blank'; card.rel = 'noopener';
     });
-    var customInput = $('customAmount');
-    var customBtn = $('customBtn');
+    var customInput = $('customAmount'); var customBtn = $('customBtn');
     on(customBtn, 'click', function(){
       if (!customInput) return;
       var val = parseInt(customInput.value, 10);
@@ -598,70 +551,49 @@ window.onerror = function(msg, url, line){
       window.open(buildUrl('Я хочу задонатить ' + val + ' рублей'), '_blank', 'noopener');
     });
     on(customInput, 'keydown', function(e){ if (e.key === 'Enter' && customBtn) customBtn.click(); });
-  } catch(e){ console.error('donate error', e); }
+  } catch(e){}
 
-  /* ОТПРАВИТЬ ТРЕК */
+  /* Отправить трек */
   try {
     on($('sendFormBtn'), 'click', function(){
       var text = 'Привет! Хочу отправить свой фонк.\n\nНазвание: \nСтиль: \nСсылка: \nО себе: ';
       if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).catch(function(){});
-      window.open(buildUrl(text), '_blank', 'noopener');
-      toast('Открываю Max…');
+      window.open(buildUrl(text), '_blank', 'noopener'); toast('Открываю Max…');
     });
-  } catch(e){ console.error('send error', e); }
+  } catch(e){}
 
-  /* ТАЙМЛАЙН */
+  /* Даты в таймлайне */
   try {
-    function plural(n, forms){
-      n = Math.abs(n) % 100; var n1 = n % 10;
-      if (n > 10 && n < 20) return forms[2];
-      if (n1 > 1 && n1 < 5) return forms[1];
-      if (n1 === 1) return forms[0];
-      return forms[2];
-    }
+    function plural(n, forms){ n = Math.abs(n) % 100; var n1 = n % 10; if (n > 10 && n < 20) return forms[2]; if (n1 > 1 && n1 < 5) return forms[1]; if (n1 === 1) return forms[0]; return forms[2]; }
     function relativeTime(date){
-      var now = new Date(); now.setHours(0,0,0,0);
-      var d = new Date(date); d.setHours(0,0,0,0);
+      var now = new Date(); now.setHours(0,0,0,0); var d = new Date(date); d.setHours(0,0,0,0);
       var diff = Math.round((now - d) / 86400000);
-      if (isNaN(diff)) return '';
-      if (diff < 0) return 'в будущем';
-      if (diff === 0) return 'сегодня';
-      if (diff === 1) return 'вчера';
+      if (isNaN(diff)) return ''; if (diff < 0) return 'в будущем'; if (diff === 0) return 'сегодня'; if (diff === 1) return 'вчера';
       if (diff < 7) return diff + ' ' + plural(diff,['день','дня','дней']) + ' назад';
       if (diff < 30) { var w = Math.floor(diff/7); return w + ' ' + plural(w,['неделю','недели','недель']) + ' назад'; }
       if (diff < 365) { var m = Math.floor(diff/30); return m + ' ' + plural(m,['месяц','месяца','месяцев']) + ' назад'; }
       var y = Math.floor(diff/365); return y + ' ' + plural(y,['год','года','лет']) + ' назад';
     }
-    function formatDate(d){
-      var dt = new Date(d); if (isNaN(dt)) return '';
-      return dt.getDate() + ' ' + MONTHS[dt.getMonth()] + ' ' + dt.getFullYear();
-    }
+    function formatDate(d){ var dt = new Date(d); if (isNaN(dt)) return ''; return dt.getDate() + ' ' + MONTHS[dt.getMonth()] + ' ' + dt.getFullYear(); }
     document.querySelectorAll('.update-item[data-date]').forEach(function(item){
-      var dateEl = item.querySelector('.update-date');
-      var relEl = item.querySelector('.update-rel');
-      if (dateEl) dateEl.textContent = formatDate(item.dataset.date);
-      if (relEl) relEl.textContent = relativeTime(item.dataset.date);
+      var dateEl = item.querySelector('.update-date'); var relEl = item.querySelector('.update-rel');
+      if (dateEl) dateEl.textContent = formatDate(item.dataset.date); if (relEl) relEl.textContent = relativeTime(item.dataset.date);
     });
-  } catch(e){ console.error('dates error', e); }
+  } catch(e){}
 
-  /* ФИЛЬТР ОБНОВЛЕНИЙ */
+  /* Фильтр обновлений */
   try {
-    var updBtns = document.querySelectorAll('.upd-filter-btn');
-    var updItems = document.querySelectorAll('.update-item');
+    var updBtns = document.querySelectorAll('.upd-filter-btn'); var updItems = document.querySelectorAll('.update-item');
     updBtns.forEach(function(btn){
       on(btn, 'click', function(){
-        updBtns.forEach(function(b){ b.classList.remove('active'); });
-        btn.classList.add('active');
+        updBtns.forEach(function(b){ b.classList.remove('active'); }); btn.classList.add('active');
         var t = btn.dataset.type;
-        updItems.forEach(function(item){
-          var match = t === 'all' || item.dataset.type === t;
-          item.style.display = match ? '' : 'none';
-        });
+        updItems.forEach(function(item){ var match = t === 'all' || item.dataset.type === t; item.style.display = match ? '' : 'none'; });
       });
     });
-  } catch(e){ console.error('upd filter error', e); }
+  } catch(e){}
 
-  /* ФИЛЬТР ЭДИТОВ */
+  /* Фильтр эдитов */
   function applyEditFilter(filter){
     document.querySelectorAll('.edit-card').forEach(function(card){
       var match = filter === 'all' || card.dataset.author === filter;
@@ -672,14 +604,13 @@ window.onerror = function(msg, url, line){
     var filterBtns = document.querySelectorAll('.filter-btn');
     filterBtns.forEach(function(btn){
       on(btn, 'click', function(){
-        filterBtns.forEach(function(b){ b.classList.remove('active'); });
-        btn.classList.add('active');
+        filterBtns.forEach(function(b){ b.classList.remove('active'); }); btn.classList.add('active');
         applyEditFilter(btn.dataset.filter || 'all');
       });
     });
-  } catch(e){ console.error('edit filter error', e); }
+  } catch(e){}
 
-  /* ЛАЙКИ */
+  /* Лайки */
   var likesState = {};
   try { likesState = JSON.parse(safeGet(LIKES_KEY, '{}')) || {}; } catch(e){ likesState = {}; }
   function saveLikes(){ safeSet(LIKES_KEY, JSON.stringify(likesState)); }
@@ -715,13 +646,8 @@ window.onerror = function(msg, url, line){
     toggleLike(btn.dataset.likeId);
   });
 
-  /* МОДАЛКА ВИДЕО */
-  var modalBackdrop = $('modalBackdrop');
-  var modalVideo = $('modalVideo');
-  var modalTitle = $('modalTitle');
-  var modalAuthor = $('modalAuthor');
-  var modalLike = $('modalLike');
-  var modalOpenExternal = $('modalOpenExternal');
+  /* Модалка видео */
+  var modalBackdrop = $('modalBackdrop'); var modalVideo = $('modalVideo'); var modalTitle = $('modalTitle'); var modalAuthor = $('modalAuthor'); var modalLike = $('modalLike'); var modalOpenExternal = $('modalOpenExternal');
 
   function syncModalLike(card){
     if (!modalLike || !card) return;
@@ -761,47 +687,35 @@ window.onerror = function(msg, url, line){
     currentModalCard = null;
   }
   try {
-    document.querySelectorAll('.edit-card').forEach(function(card){
-      card.addEventListener('click', function(e){
-        if (e.target.closest && e.target.closest('.like-btn')) return;
-        openModal(card);
-      });
-      card.setAttribute('tabindex','0');
-    });
     on($('modalClose'), 'click', closeModal);
     on(modalBackdrop, 'click', function(e){ if (e.target === modalBackdrop) closeModal(); });
-    document.addEventListener('keydown', function(e){
-      if (e.key === 'Escape' && modalBackdrop && modalBackdrop.classList.contains('open')) closeModal();
-    });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && modalBackdrop && modalBackdrop.classList.contains('open')) closeModal(); });
     on(modalLike, 'click', function(e){
       e.preventDefault(); e.stopPropagation();
       if (modalLike.dataset.likeId) toggleLike(modalLike.dataset.likeId);
     });
-  } catch(e){ console.error('modal error', e); }
+  } catch(e){}
 
-  /* КОПИРОВАНИЕ */
+  /* Копирование */
   try {
     document.querySelectorAll('[data-copy]').forEach(function(btn){
       on(btn, 'click', function(){
-        if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(btn.dataset.copy).then(function(){ toast('Скопировано'); }).catch(function(){ toast('Ошибка'); });
-        } else toast('Копирование не поддерживается');
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(btn.dataset.copy).then(function(){ toast('Скопировано'); }).catch(function(){ toast('Ошибка'); });
+        else toast('Не поддерживается');
       });
     });
-  } catch(e){ console.error('copy error', e); }
+  } catch(e){}
 
-  /* НАВЕРХ */
+  /* Наверх */
   try {
     var toTop = $('toTop');
     if (toTop) {
-      window.addEventListener('scroll', function(){
-        toTop.classList.toggle('visible', window.scrollY > 500);
-      }, { passive: true });
+      window.addEventListener('scroll', function(){ toTop.classList.toggle('visible', window.scrollY > 500); }, { passive: true });
       on(toTop, 'click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
     }
-  } catch(e){ console.error('totop error', e); }
+  } catch(e){}
 
-  /* ПЛАВНЫЙ СКРОЛЛ */
+  /* Плавный скролл */
   try {
     document.querySelectorAll('a[href^="#"]').forEach(function(a){
       a.addEventListener('click', function(e){
@@ -812,160 +726,108 @@ window.onerror = function(msg, url, line){
         }
       });
     });
-  } catch(e){ console.error('scroll error', e); }
+  } catch(e){}
 
-  /* АДМИНКА */
-  var adminLoginBackdrop = $('adminLoginBackdrop');
-  var adminPanelBackdrop = $('adminPanelBackdrop');
-  var adminLoginForm = $('adminLoginForm');
-  var adminError = $('adminError');
-  var adminList = $('adminList');
-  var adminEditForm = $('adminEditForm');
+  /* Админка */
+  var adminLoginBackdrop = $('adminLoginBackdrop'); var adminPanelBackdrop = $('adminPanelBackdrop'); var adminLoginForm = $('adminLoginForm'); var adminError = $('adminError'); var adminList = $('adminList'); var adminEditForm = $('adminEditForm');
 
   function isAdmin(){ return safeGet(ADMIN_SESSION_KEY, '0') === '1'; }
   function setAdmin(on){ safeSet(ADMIN_SESSION_KEY, on ? '1' : '0'); }
-  function openAdminLogin(){
-    if (!adminLoginBackdrop) return;
-    if (adminError) adminError.textContent = '';
-    if (adminLoginForm) adminLoginForm.reset();
-    adminLoginBackdrop.classList.add('open');
-    document.body.classList.add('modal-open');
-  }
-  function closeAdminLogin(){
-    if (!adminLoginBackdrop) return;
-    adminLoginBackdrop.classList.remove('open');
-    if (!adminPanelBackdrop || !adminPanelBackdrop.classList.contains('open')) document.body.classList.remove('modal-open');
-  }
-  function openAdminPanel(){
-    if (!adminPanelBackdrop) return;
-    renderAdminList();
-    adminPanelBackdrop.classList.add('open');
-    document.body.classList.add('modal-open');
-  }
-  function closeAdminPanel(){
-    if (!adminPanelBackdrop) return;
-    adminPanelBackdrop.classList.remove('open');
-    document.body.classList.remove('modal-open');
-  }
+  function openAdminLogin(){ if (!adminLoginBackdrop) return; if (adminError) adminError.textContent = ''; if (adminLoginForm) adminLoginForm.reset(); adminLoginBackdrop.classList.add('open'); document.body.classList.add('modal-open'); }
+  function closeAdminLogin(){ if (!adminLoginBackdrop) return; adminLoginBackdrop.classList.remove('open'); if (!adminPanelBackdrop || !adminPanelBackdrop.classList.contains('open')) document.body.classList.remove('modal-open'); }
+  function openAdminPanel(){ if (!adminPanelBackdrop) return; adminPanelBackdrop.classList.add('open'); document.body.classList.add('modal-open'); }
+  function closeAdminPanel(){ if (!adminPanelBackdrop) return; adminPanelBackdrop.classList.remove('open'); document.body.classList.remove('modal-open'); }
 
   try {
-    function tryOpenAdmin(){
-      if (location.hash === '#admin') {
-        if (isAdmin()) openAdminPanel(); else openAdminLogin();
-      }
-    }
-    document.addEventListener('keydown', function(e){
-      if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
-        e.preventDefault();
-        if (isAdmin()) openAdminPanel(); else openAdminLogin();
-      }
-    });
-    var navLogo = $('navLogo');
-    var logoClicks = 0, logoTimer = null;
+    function tryOpenAdmin(){ if (location.hash === '#admin') { if (isAdmin()) openAdminPanel(); else openAdminLogin(); } }
+    document.addEventListener('keydown', function(e){ if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) { e.preventDefault(); if (isAdmin()) openAdminPanel(); else openAdminLogin(); } });
+    var navLogo = $('navLogo'); var logoClicks = 0; var logoTimer = null;
     on(navLogo, 'click', function(e){
       if (navLogo.getAttribute('href') === '#') e.preventDefault();
-      logoClicks++;
-      clearTimeout(logoTimer);
-      logoTimer = setTimeout(function(){ logoClicks = 0; }, 600);
-      if (logoClicks >= 3) {
-        logoClicks = 0;
-        if (isAdmin()) openAdminPanel(); else openAdminLogin();
-      }
+      logoClicks++; clearTimeout(logoTimer); logoTimer = setTimeout(function(){ logoClicks = 0; }, 600);
+      if (logoClicks >= 3) { logoClicks = 0; if (isAdmin()) openAdminPanel(); else openAdminLogin(); }
     });
-
     on(adminLoginForm, 'submit', function(e){
       e.preventDefault();
-      var login = ($('adminLogin') || {}).value || '';
-      var pass = ($('adminPass') || {}).value || '';
+      var login = ($('adminLogin') || {}).value || ''; var pass = ($('adminPass') || {}).value || '';
       if (login.trim() === ADMIN_LOGIN && pass === ADMIN_PASS) {
-        setAdmin(true);
-        if (adminError) adminError.textContent = '';
-        closeAdminLogin();
-        openAdminPanel();
-        toast('Добро пожаловать');
+        setAdmin(true); if (adminError) adminError.textContent = ''; closeAdminLogin(); openAdminPanel(); toast('Добро пожаловать');
       } else {
-        if (adminError) adminError.textContent = 'Неверный логин или пароль';
-        if ($('adminPass')) $('adminPass').value = '';
+        if (adminError) adminError.textContent = 'Неверный логин или пароль'; if ($('adminPass')) $('adminPass').value = '';
       }
     });
-    on($('adminLoginClose'), 'click', closeAdminLogin);
-    on($('adminLoginCancel'), 'click', closeAdminLogin);
+    on($('adminLoginClose'), 'click', closeAdminLogin); on($('adminLoginCancel'), 'click', closeAdminLogin);
     on(adminLoginBackdrop, 'click', function(e){ if (e.target === adminLoginBackdrop) closeAdminLogin(); });
-    on($('adminPanelClose'), 'click', closeAdminPanel);
-    on($('adminPanelCancel'), 'click', closeAdminPanel);
+    on($('adminPanelClose'), 'click', closeAdminPanel); on($('adminPanelCancel'), 'click', closeAdminPanel);
     on(adminPanelBackdrop, 'click', function(e){ if (e.target === adminPanelBackdrop) closeAdminPanel(); });
-    on($('adminLogout'), 'click', function(e){
-      e.preventDefault();
-      setAdmin(false);
-      closeAdminPanel();
-      toast('Вы вышли');
-    });
-    window.addEventListener('hashchange', tryOpenAdmin);
-    tryOpenAdmin();
-  } catch(e){ console.error('admin init error', e); }
+    on($('adminLogout'), 'click', function(e){ e.preventDefault(); setAdmin(false); closeAdminPanel(); toast('Вы вышли'); });
+    window.addEventListener('hashchange', tryOpenAdmin); tryOpenAdmin();
+  } catch(e){}
 
-  /* ЗАГРУЗКА ЭДИТОВ */
-  function getCustomEdits(){
-    try { return JSON.parse(safeGet(EDITS_KEY, '[]')) || []; }
-    catch(e){ return []; }
-  }
-  function saveCustomEdits(arr){ safeSet(EDITS_KEY, JSON.stringify(arr)); }
-  
-  // Генерация рандомного ID аккаунта
-  function randAccountId(){
-    return 'acc_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,8);
-  }
+  /* ГЛОБАЛЬНАЯ БАЗА ДАННЫХ (Firebase v13) */
+  function randAccountId(){ return 'acc_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,8); }
 
-  function renderCustomEdits(){
-    try {
-      document.querySelectorAll('.edit-card[data-custom="1"]').forEach(function(el){ el.remove(); });
-      var grid = $('editsGrid');
-      if (!grid) return;
-      var edits = getCustomEdits();
-      edits.forEach(function(edit){
-        var card = document.createElement('article');
-        card.className = 'edit-card';
-        card.dataset.id = edit.id;
-        card.dataset.author = edit.style || 'other';
-        card.dataset.video = edit.video || '';
-        card.dataset.original = edit.original || '';
-        card.dataset.likes = String(edit.likes || 0);
-        card.dataset.title = edit.title;
-        card.dataset.authorName = edit.author;
-        card.dataset.custom = '1';
-        card.setAttribute('tabindex','0');
-        card.innerHTML =
-          '<div class="edit-thumb"><div class="play">▶</div></div>' +
-          '<div class="edit-body">' +
-            '<div class="edit-title">' + escapeHtml(edit.title) + '</div>' +
-            '<div class="edit-author">' + escapeHtml(edit.author) + '</div>' +
-            '<div class="edit-account">' + escapeHtml(edit.accountId) + '</div>' +
-          '</div>' +
-          '<button class="like-btn" data-like-id="' + edit.id + '">' +
-            '<svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>' +
-            '<span class="like-count">' + (edit.likes || 0) + '</span>' +
-          '</button>';
-        card.addEventListener('click', function(e){
-          if (e.target.closest && e.target.closest('.like-btn')) return;
-          openModal(card);
-        });
-        grid.appendChild(card);
+  var currentSnapshot = null;
+
+  // Слушаем изменения в базе данных в реальном времени!
+  const q = query(collection(db, "edits"), orderBy("createdAt", "desc"));
+  onSnapshot(q, (snapshot) => {
+    currentSnapshot = snapshot;
+    var grid = $('editsGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+
+    snapshot.forEach((doc) => {
+      var edit = doc.data();
+      edit.id = doc.id;
+
+      var card = document.createElement('article');
+      card.className = 'edit-card';
+      card.dataset.id = edit.id;
+      card.dataset.author = edit.style || 'other';
+      card.dataset.video = edit.video || '';
+      card.dataset.original = edit.original || '';
+      card.dataset.likes = String(edit.likes || 0);
+      card.dataset.title = edit.title;
+      card.dataset.authorName = edit.author;
+      card.setAttribute('tabindex','0');
+      
+      card.innerHTML =
+        '<div class="edit-thumb"><div class="play">▶</div></div>' +
+        '<div class="edit-body">' +
+          '<div class="edit-title">' + escapeHtml(edit.title) + '</div>' +
+          '<div class="edit-author">' + escapeHtml(edit.author) + '</div>' +
+          '<div class="edit-account">' + escapeHtml(edit.accountId) + '</div>' +
+        '</div>' +
+        '<button class="like-btn" data-like-id="' + edit.id + '">' +
+          '<svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>' +
+          '<span class="like-count">' + (edit.likes || 0) + '</span>' +
+        '</button>';
+        
+      card.addEventListener('click', function(e){
+        if (e.target.closest && e.target.closest('.like-btn')) return;
+        openModal(card);
       });
-      var activeFilter = document.querySelector('.filter-btn.active');
-      applyEditFilter(activeFilter ? activeFilter.dataset.filter : 'all');
-      renderAllLikes();
-    } catch(e){ console.error('renderCustomEdits error', e); }
-  }
+      
+      grid.appendChild(card);
+    });
 
-  function renderAdminList(){
-    if (!adminList) return;
-    var edits = getCustomEdits();
-    if (!edits.length) {
-      adminList.innerHTML = '<div class="admin-empty">Пока пусто.</div>';
-      return;
-    }
+    var activeFilter = document.querySelector('.filter-btn.active');
+    applyEditFilter(activeFilter ? activeFilter.dataset.filter : 'all');
+    renderAllLikes();
+    renderAdminList(snapshot);
+  }, (error) => {
+    console.error("Ошибка Firebase: ", error);
+    if ($('editsGrid')) $('editsGrid').innerHTML = '<p style="color:red; grid-column:1/-1;">Ошибка загрузки. Проверь правила Firestore (должен быть Test Mode).</p>';
+  });
+
+  function renderAdminList(snapshot){
+    if (!adminList || !snapshot) return;
+    if (snapshot.empty) { adminList.innerHTML = '<div class="admin-empty">Пока пусто.</div>'; return; }
+    
     adminList.innerHTML = '';
-    edits.forEach(function(edit){
+    snapshot.forEach((doc) => {
+      var edit = doc.data();
       var row = document.createElement('div');
       row.className = 'admin-list-item';
       row.innerHTML =
@@ -973,16 +835,14 @@ window.onerror = function(msg, url, line){
           '<div class="name">' + escapeHtml(edit.title) + '</div>' +
           '<div class="meta">' + escapeHtml(edit.author) + ' · ' + escapeHtml(edit.accountId) + '</div>' +
         '</div>' +
-        '<button class="btn btn-danger btn-sm" data-del="' + edit.id + '">Удалить</button>';
+        '<button class="btn btn-danger btn-sm" data-del="' + doc.id + '">Удалить</button>';
       adminList.appendChild(row);
     });
+    
     adminList.querySelectorAll('[data-del]').forEach(function(btn){
       on(btn, 'click', function(){
         var id = btn.dataset.del;
-        saveCustomEdits(getCustomEdits().filter(function(e){ return e.id !== id; }));
-        renderCustomEdits();
-        renderAdminList();
-        toast('Удалено');
+        deleteDoc(doc(db, "edits", id)).then(function() { toast('Удалено'); }).catch(function(e) { toast('Ошибка удаления'); });
       });
     });
   }
@@ -996,11 +856,11 @@ window.onerror = function(msg, url, line){
       var style = ($('editStyle') || {}).value || 'other';
       var video = ($('editVideo') || {}).value || '';
       var original = ($('editOriginal') || {}).value || '';
+      
       if (!title.trim() || !author.trim()) { toast('Заполни название и автора'); return; }
       
-      var edits = getCustomEdits();
-      edits.unshift({
-        id: 'edit-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,6),
+      // Отправляем в Firebase (v13)
+      addDoc(collection(db, "edits"), {
         accountId: randAccountId(),
         title: title.trim(),
         author: author.trim(),
@@ -1008,23 +868,17 @@ window.onerror = function(msg, url, line){
         video: video.trim(),
         original: original.trim(),
         likes: 0,
-        createdAt: Date.now()
+        createdAt: serverTimestamp()
+      }).then(function() {
+        adminEditForm.reset();
+        toast('✅ Эдит сохранён в базу!');
+      }).catch(function(error) {
+        console.error("Ошибка сохранения: ", error);
+        toast('Ошибка: проверь правила Firebase');
       });
-      saveCustomEdits(edits);
-      renderCustomEdits();
-      renderAdminList();
-      adminEditForm.reset();
-      toast('✅ Эдит загружен');
     });
   } catch(e){ console.error('admin form error', e); }
 
-  /* ИНИЦИАЛИЗАЦИЯ */
-  try {
-    renderCustomEdits();
-    renderAllLikes();
-  } catch(e){ console.error('init error', e); }
-
-})();
 </script>
 </body>
 </html>
