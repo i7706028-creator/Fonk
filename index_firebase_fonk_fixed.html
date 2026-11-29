@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ФОНК — эдиты</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#15182b;--bg2:#1d2140;--card:#242949;--line:#f3ead3;--tx:#f3ead3;--mut:#9a9cbc;--sun:#ffa62b;--red:#ff4d4d;--ok:#5ee0a0;--r:22px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--tx);font:400 15px/1.5 Manrope,system-ui,sans-serif;min-height:100vh}
+body.lock{overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+h1,h2,.logo{font-family:Unbounded,sans-serif}
+.top{padding-right:72px!important;position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;padding:12px 20px;background:rgba(21,24,43,.92);backdrop-filter:blur(12px);border-bottom:2px dashed rgba(243,234,211,.25)}
+.logo{font-weight:800;font-size:1.05rem;margin-right:auto}.logo b{color:var(--sun)}
+.btn{border:0;cursor:pointer;padding:10px 18px;border-radius:999px;font-weight:800;background:var(--sun);color:#1a1320}
+.btn.g{background:transparent;border:2px solid rgba(243,234,211,.3);color:var(--tx)}
+.btn.r{background:var(--red);color:#fff}.btn.s{padding:6px 12px;font-size:.8rem}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.me{font-weight:600;color:var(--mut)}
+.hero{max-width:1100px;margin:0 auto;padding:56px 20px 24px}
+.hero h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.05;font-weight:800;max-width:760px}
+.hero p{color:var(--mut);margin:14px 0 22px;max-width:480px}
+.wrap{max-width:1100px;margin:0 auto;padding:10px 20px 70px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+.chip{padding:8px 16px;border-radius:999px;border:2px solid rgba(243,234,211,.2);background:none;cursor:pointer;font-weight:600;color:var(--mut)}
+.chip.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.bar select{margin-left:auto;background:var(--card);border:2px solid rgba(243,234,211,.2);border-radius:999px;padding:8px 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.v{background:var(--card);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:transform .22s ease,box-shadow .22s ease;animation:cardIn .45s both;contain:content}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.v:nth-child(2){animation-delay:40ms}.v:nth-child(3){animation-delay:80ms}.v:nth-child(4){animation-delay:120ms}.v:nth-child(5){animation-delay:160ms}.v:nth-child(6){animation-delay:200ms}
+.btn,.chip,.cd,.stat,.dn a{transition:transform .18s ease,background-color .2s ease,box-shadow .2s ease}
+.btn:hover,.chip:hover,.dn a:hover{transform:translateY(-2px)}
+.hero h1{animation:fadeUp .65s ease both}.hero p{animation:fadeUp .65s .12s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.v:hover{transform:translateY(-4px)}
+.v video{width:100%;aspect-ratio:9/13;object-fit:cover;background:#000;display:block;pointer-events:none}
+.vb{padding:12px 14px 14px}.vt{font-weight:800;line-height:1.25;word-break:break-word}.va{color:var(--mut);font-size:.82rem}
+.vs{display:flex;gap:14px;margin-top:8px;font-size:.82rem;color:var(--mut)}
+.empty{grid-column:1/-1;padding:50px 20px;text-align:center;color:var(--mut);border:2px dashed rgba(243,234,211,.25);border-radius:var(--r)}
+.mb{position:fixed;inset:0;z-index:200;background:rgba(8,9,20,.82);display:none;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.mb.open{display:flex;animation:overlayIn .2s ease both}
+.mb.open .m{animation:modalIn .28s cubic-bezier(.2,.8,.2,1) both}
+@keyframes overlayIn{from{opacity:0}to{opacity:1}}
+@keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+.m{width:100%;max-width:460px;background:var(--bg2);border-radius:26px;padding:26px;position:relative;margin:auto;border:2px solid rgba(243,234,211,.15)}
+.m.w{max-width:860px}
+.x{position:absolute;top:12px;right:14px;width:36px;height:36px;border-radius:50%;border:0;background:var(--card);cursor:pointer;font-size:1.2rem}
+.m h2{font-size:1.25rem;margin-bottom:14px;padding-right:40px}
+.f{display:block;margin-bottom:12px}.f span{display:block;font-size:.82rem;color:var(--mut);margin-bottom:4px}
+.f input,.f select{width:100%;padding:11px 14px;border-radius:14px;border:2px solid rgba(243,234,211,.18);background:var(--bg)}
+.err{color:var(--red);min-height:20px;font-size:.88rem;margin:4px 0}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.pv video{width:100%;height:auto;max-height:80vh;aspect-ratio:auto;object-fit:contain;border-radius:16px;background:#000;display:block}.pv audio{width:100%;max-width:100%}.v:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.pr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.pr .info{margin-right:auto}
+.lk.on{background:var(--red);color:#fff;border-color:var(--red)}
+.prog{height:8px;border-radius:8px;background:var(--bg);overflow:hidden;margin:6px 0 12px;display:none}.prog i{display:block;height:100%;width:0;background:var(--sun)}
+.row{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--card);margin-bottom:8px;font-size:.86rem}
+.row .i{flex:1;min-width:0}.row .n{font-weight:800;word-break:break-word}.row .d{color:var(--mut);font-size:.76rem}
+.flag{background:rgba(255,77,77,.16);border:1px solid var(--red)}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--sun);color:#1a1320;font-size:.7rem;font-weight:800;margin-right:4px}
+.tag.red{background:var(--red);color:#fff}
+.scroll{max-height:60vh;overflow-y:auto}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:400;background:var(--tx);color:var(--bg);padding:11px 20px;border-radius:999px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .25s;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+footer{text-align:center;color:var(--mut);padding:26px;border-top:2px dashed rgba(243,234,211,.2);font-size:.85rem}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}.top{padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.bg{position:fixed;top:10px;right:14px;z-index:70;box-shadow:0 8px 24px rgba(0,0,0,.45);width:46px;height:46px;border-radius:50%;border:2px solid rgba(243,234,211,.3);background:var(--card);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;flex-shrink:0;transition:background .25s,transform .3s}
+.bg:hover{background:var(--sun)}.bg:hover i{background:#1a1320}
+.bg i{display:block;width:20px;height:2.5px;border-radius:2px;background:var(--tx);transition:transform .4s cubic-bezier(.68,-.55,.27,1.55),opacity .2s,width .3s}
+.bg i:nth-child(2){width:14px;align-self:flex-end;margin-right:11px}
+.bg.on{transform:rotate(180deg);background:var(--sun)}.bg.on i{background:#1a1320}
+.bg.on i:nth-child(1){transform:translateY(7.5px) rotate(45deg)}.bg.on i:nth-child(2){opacity:0;width:0}.bg.on i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.nav{position:fixed;top:66px;right:14px;z-index:60;width:min(300px,calc(100vw - 28px));display:flex;flex-direction:column;gap:4px;padding:12px;background:var(--bg2);border:2px solid rgba(243,234,211,.2);border-radius:26px;box-shadow:0 24px 60px rgba(0,0,0,.45);transform:translateY(-14px) scale(.96);transform-origin:top right;opacity:0;visibility:hidden;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),opacity .25s,visibility .25s}
+.nav.open{transform:none;opacity:1;visibility:visible}
+.nav a{display:block;padding:12px 16px;border-radius:16px;color:var(--tx);text-decoration:none;font-weight:800;opacity:0;transform:translateX(18px);transition:background .2s,color .2s,opacity .3s,transform .35s}
+.nav.open a{opacity:1;transform:none;transition-delay:0s,0s,calc(var(--i)*55ms + 80ms),calc(var(--i)*55ms + 80ms)}
+.nav a:hover,.nav a:focus-visible{background:var(--sun);color:#1a1320;outline:0}
+.sec{max-width:1100px;margin:0 auto;padding:44px 20px}.sec h2{font-size:1.6rem;margin-bottom:6px}.sec>p{color:var(--mut);margin-bottom:18px}
+.stats{max-width:1100px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{background:var(--card);border-radius:var(--r);padding:14px;text-align:center}.stat b{display:block;font:800 1.5rem Unbounded}.stat span{color:var(--mut);font-size:.8rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.cd{background:var(--card);border-radius:var(--r);padding:16px}.cd b{display:block}.cd span{color:var(--mut);font-size:.85rem}
+.pod{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:end}.pod .cd{text-align:center}.pod .p1{padding:32px 16px;border:2px solid var(--sun)}.pod em{font-style:normal;font:800 1.6rem Unbounded;display:block;color:var(--sun)}
+.tl{border-left:2px dashed rgba(243,234,211,.3);padding-left:18px;display:flex;flex-direction:column;gap:10px}.tl .cd .d{color:var(--sun);font-weight:800;font-size:.8rem}.tl .cd .d i{font-style:normal;color:var(--mut);font-weight:600}
+.dn{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:12px}.dn a{background:var(--card);border-radius:var(--r);padding:18px;text-align:center;text-decoration:none;color:var(--tx);font:800 1.1rem Unbounded}.dn a:hover{background:var(--sun);color:#1a1320}
+.cu{display:flex;gap:10px;flex-wrap:wrap}.cu input{flex:1 1 140px;padding:11px 14px;border-radius:999px;border:2px solid rgba(243,234,211,.2);background:var(--bg)}
+.snd{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--bg2);border:2px dashed rgba(243,234,211,.3);border-radius:var(--r);padding:24px}.snd h2{margin:0}
+details{background:var(--card);border-radius:14px;padding:12px 16px;margin-bottom:8px}summary{cursor:pointer;font-weight:800}details p{color:var(--mut);margin-top:8px}
+.fl{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:10px}.fl a{color:var(--mut)}
+.tt{position:fixed;right:16px;bottom:16px;z-index:150;width:44px;height:44px;border-radius:50%;border:0;background:var(--sun);color:#1a1320;font-size:1.2rem;cursor:pointer;display:none}.tt.v{display:block}
+[data-theme=light]{--bg:#f6f1e4;--bg2:#fffaf0;--card:#fff;--tx:#1d2040;--mut:#6b6d8f}
+[data-theme=light] *{border-color:rgba(29,32,64,.2)}[data-theme=light] .top{background:rgba(246,241,228,.92)}[data-theme=light] .chip.on{border-color:var(--tx)}
+@media(max-width:700px){.top{gap:6px;padding-left:12px}.top .btn{white-space:nowrap}.logo{font-size:.95rem}.stats{grid-template-columns:repeat(2,1fr)}.pod{grid-template-columns:1fr}}
+.ph{aspect-ratio:9/13;display:flex;align-items:center;justify-content:center;font-size:2.6rem;background:var(--bg2)}.pv iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;display:block}
+.banner{background:var(--sun);color:#1a1320;padding:10px 16px;text-align:center;font-weight:800}.row{flex-wrap:wrap}.row .i{flex:1 1 200px}.f input[type=checkbox]{width:auto;margin-right:8px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo">ФОНК<b>.</b></div>
+  <nav class="nav" id="nav" aria-label="Меню"><a href="#about" style="--i:0">О проекте</a><a href="#winners" style="--i:1">Победители</a><a href="#feed" style="--i:2">Эдиты</a><a href="#updates" style="--i:3">Обновления</a><a href="#support" style="--i:4">Донат</a><a href="#faq" style="--i:5">Вопросы</a></nav>
+  <button class="btn g s me" id="meName" style="display:none" type="button" title="Открыть профиль"></button>
+  <button class="btn g s" id="adminBtn" style="display:none">Админка</button>
+  <button class="btn s" id="uploadBtn">＋ Загрузить</button>
+  <button class="btn g s" id="themeBtn" aria-label="Сменить тему">◐</button>
+  <button class="btn g s" id="authBtn">Войти</button>
+  <button class="bg" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
+</header>
+<div class="banner" id="banner" style="display:none"></div>
+
+<section class="hero">
+  <h1>Эдиты, которые снимают на ходу</h1>
+  <p>Зарегистрируйся, залей своё видео и собери лайки. Ссылки не принимаем — только файлы.</p>
+</section>
+
+<div class="stats"><div class="stat"><b>500+</b><span>треков</span></div><div class="stat"><b>12K</b><span>подписчиков</span></div><div class="stat"><b>3</b><span>победителя</span></div><div class="stat"><b>24/7</b><span>в эфире</span></div></div>
+<main class="wrap" id="feed">
+  <div class="bar" id="chips">
+    <button class="chip on" data-f="all">Все</button>
+    <button class="chip" data-f="hard">Hard</button>
+    <button class="chip" data-f="drift">Drift</button>
+    <button class="chip" data-f="melodic">Melodic</button>
+    <select id="sort" aria-label="Сортировка"><option value="new">Сначала новые</option><option value="likes">По лайкам</option><option value="views">По просмотрам</option></select>
+  </div>
+  <div class="grid" id="grid"><div class="empty">Загружаем ленту…</div></div>
+</main>
+<section class="sec" id="about"><h2>О проекте</h2><p>Канал для тех, кто живёт ночными дорогами, дрифтом и тяжёлым басом: hard, drift и melodic phonk, свежие треки, конкурсы эдитов и поддержка начинающих авторов.</p>
+<div class="cards"><div class="cd"><b>🎵 Свежий фонк</b><span>Новые подборки несколько раз в неделю.</span></div><div class="cd"><b>🏆 Конкурсы эдитов</b><span>Лучшие — на пьедестале.</span></div><div class="cd"><b>🎧 Приём демо</b><span>Отправляй свой трек.</span></div><div class="cd"><b>💜 Поддержка</b><span>Любая сумма помогает.</span></div></div></section>
+<section class="sec" id="winners"><h2>Победители конкурса</h2><p>Лучшие эдиты по голосованию.</p>
+<div class="pod"><div class="cd"><em>2</em><b>Эдит от NiKiSh ToPsHiK</b><span>2 место 🔥</span></div><div class="cd p1"><em>1</em><b>Эдит от Loniks</b><span>1 место 👑</span></div><div class="cd"><em>3</em><b>Юсалюб Ыъы</b><span>3 место</span></div></div></section>
+<section class="sec" id="updates"><h2>Обновления</h2><p>Что нового. Даты считаются сами.</p>
+<div class="bar" id="uf"><button class="chip on" data-u="all">Все</button><button class="chip" data-u="новое">Новое</button><button class="chip" data-u="фича">Фичи</button><button class="chip" data-u="конкурс">Конкурсы</button></div>
+<div class="tl">
+<div class="cd" data-date="2026-11-28" data-u="новое"><div class="d"></div><b>Регистрация и загрузка видео</b><span>Войди, залей файл и собери лайки и просмотры. Ссылки запрещены.</span></div>
+<div class="cd" data-date="2026-11-28" data-u="фича"><div class="d"></div><b>Панель администратора</b><span>Бан, журнал действий и поиск подозрительной активности.</span></div>
+<div class="cd" data-date="2026-11-27" data-u="новое"><div class="d"></div><b>Подключена база данных Firebase</b><span>Теперь всё сохраняется на сервере и видно всем посетителям.</span></div>
+<div class="cd" data-date="2026-11-26" data-u="фича"><div class="d"></div><b>Лайки и плеер</b><span>По клику на карточку открывается видео.</span></div>
+<div class="cd" data-date="2026-11-20" data-u="конкурс"><div class="d"></div><b>Итоги конкурса эдитов</b><span>Loniks (1), NiKiSh ToPsHiK (2), Юсалюб Ыъы (3).</span></div></div></section>
+<section class="sec" id="support"><h2>Поддержать</h2><p>Выбери сумму — откроется чат с готовым сообщением.</p>
+<div class="dn"><a data-a="50" href="#">50 ₽</a><a data-a="100" href="#">100 ₽</a><a data-a="300" href="#">300 ₽</a><a data-a="500" href="#">500 ₽</a><a data-a="1000" href="#">1000 ₽</a></div>
+<div class="cu"><input type="number" id="cAmt" placeholder="Своя сумма, ₽" min="1" inputmode="numeric"><button class="btn" id="cBtn">Поддержать</button></div></section>
+<section class="sec"><div class="snd"><div><h2>Есть свой трек?</h2><p style="margin:6px 0 0;color:var(--mut)">Отправь демо — лучшие попадут в канал.</p></div><div class="pr" style="margin:0"><button class="btn" id="sndBtn">Отправить трек</button><a class="btn g" href="https://max.ru/channel_ph_ru" target="_blank" rel="noopener">В канал</a></div></div></section>
+<section class="sec" id="faq"><h2>Частые вопросы</h2>
+<details><summary>Как выложить свой эдит?</summary><p>Зарегистрируйся, нажми «Загрузить» и выбери MP3 или MP4. Ссылки не принимаются.</p></details>
+<details><summary>Как проходит конкурс?</summary><p>Голосование в канале, топ-3 — на пьедестале.</p></details>
+<details><summary>Куда идут донаты?</summary><p>На поддержку канала: треки, обложки, хостинг.</p></details></section>
+<footer><div class="fl"><a href="https://max.ru/channel_ph_ru" target="_blank" rel="noopener">Канал</a><a href="#about">О проекте</a><a href="#updates">Обновления</a><button class="btn g s" id="cpBtn">Скопировать ссылку</button></div>© 2026 ФОНК · сделано с басом</footer>
+<button class="tt" id="tt" aria-label="Наверх">↑</button>
+
+<div class="mb" id="profileM"><div class="m">
+  <button class="x" data-close>×</button>
+  <h2>Профиль</h2>
+  <div id="profileInfo" style="margin-bottom:16px;color:var(--mut)"></div>
+  <button class="btn r" id="profileLogout" type="button">Выйти из аккаунта</button>
+</div></div>
+
+<div class="mb" id="authM"><div class="m">
+  <button class="x" data-close>×</button>
+  <h2 id="authT">Вход</h2>
+  <div class="tabs"><button class="chip on" data-mode="login">Вход</button><button class="chip" data-mode="reg">Регистрация</button></div>
+  <form id="authF">
+    <label class="f" id="nameW" style="display:none"><span>Имя на сайте</span><input id="aName" maxlength="24"></label>
+    <label class="f"><span>Почта</span><input id="aMail" type="email" required autocomplete="email"></label>
+    <label class="f"><span>Пароль (от 6 символов)</span><input id="aPass" type="password" required minlength="6" autocomplete="current-password"></label>
+    <div class="err" id="aErr"></div>
+    <button class="btn" id="aGo" type="submit">Войти</button> <button class="btn g s" id="forgot" type="button">Забыли пароль?</button>
+    <button class="btn g" id="gBtn" type="button" style="width:100%;margin-top:12px">Войти через Google</button>
+  </form>
+</div></div>
+
+<div class="mb" id="upM"><div class="m">
+  <button class="x" data-close>×</button>
+  <h2>Загрузить mp3 / mp4</h2>
+  <form id="upF">
+    <label class="f"><span>Название (без ссылок)</span><input id="uTitle" maxlength="60" required></label>
+    <label class="f"><span>Стиль</span><select id="uStyle"><option value="hard">Hard</option><option value="drift">Drift</option><option value="melodic">Melodic</option></select></label>
+    <label class="f"><span>Файл mp3 или mp4 (до 60 МБ)</span><input id="uFile" type="file" accept=".mp3,.mp4,audio/mpeg,video/mp4" required></label>
+    <div class="prog" id="prog"><i></i></div>
+    <div class="err" id="uErr"></div>
+    <button class="btn" id="uGo" type="submit">Опубликовать</button>
+  </form>
+</div></div>
+
+<div class="mb" id="plM"><div class="m w">
+  <button class="x" data-close>×</button>
+  <div class="pv" id="pv"></div>
+  <div class="pr">
+    <div class="info"><div class="vt" id="plT"></div><div class="va" id="plA"></div></div>
+    <button class="btn g s lk" id="plLike">♥ <span>0</span></button>
+    <button class="btn g s" id="plRep">Пожаловаться</button>
+    <button class="btn r s" id="plDel" style="display:none">Удалить</button>
+  </div>
+</div></div>
+
+<div class="mb" id="adM"><div class="m w">
+  <button class="x" data-close>×</button>
+  <h2>Панель администратора</h2>
+  <div class="tabs" id="adTabs">
+    <button class="chip on" data-t="flags">Подозрительное</button>
+    <button class="chip" data-t="users">Пользователи</button>
+    <button class="chip" data-t="videos">Видео</button>
+    <button class="chip" data-t="site">Сайт</button>
+    <button class="chip" data-t="logs">Журнал действий</button>
+    <button class="chip" data-t="add">Добавить эдит</button>
+  </div>
+  <div class="scroll" id="adBody"></div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* UI без Firebase: работает даже если база не загрузилась */
+(function(){
+var $=function(i){return document.getElementById(i)},tt;
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("show")},2600)}
+
+const SUP="https://max.ru/u/f9LHodD0cOJCd3lhdzSWfrO5Xe4vBbac2l3GEBod06vIpG6SeBT3uppB7C4";
+const go=t=>window.open(SUP+"?text="+encodeURIComponent(t),"_blank","noopener");
+try{const sv=localStorage.getItem("phonk-theme");if(sv)document.documentElement.dataset.theme=sv}catch(e){}
+$("themeBtn").onclick=()=>{const n=document.documentElement.dataset.theme==="light"?"dark":"light";document.documentElement.dataset.theme=n;try{localStorage.setItem("phonk-theme",n)}catch(e){}};
+document.querySelectorAll("[data-a]").forEach(a=>{a.href=SUP+"?text="+encodeURIComponent("Я хочу задонатить "+a.dataset.a+" рублей");a.target="_blank";a.rel="noopener"});
+$("cBtn").onclick=()=>{const v=parseInt($("cAmt").value,10);if(!v||v<1){toast("Введи сумму больше 0");return}go("Я хочу задонатить "+v+" рублей")};
+$("sndBtn").onclick=()=>{const t="Привет! Хочу отправить свой фонк.\n\nНазвание: \nСтиль: \nСсылка: \nО себе: ";try{navigator.clipboard.writeText(t)}catch(e){}go(t);toast("Открываю Max…")};
+$("cpBtn").onclick=()=>{try{navigator.clipboard.writeText("https://max.ru/channel_ph_ru").then(()=>toast("Скопировано"))}catch(e){toast("Не поддерживается")}};
+const M=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+const pl=(n,f)=>{const a=n%100,b=a%10;return a>10&&a<20?f[2]:b>1&&b<5?f[1]:b===1?f[0]:f[2]};
+document.querySelectorAll(".tl .cd[data-date]").forEach(c=>{
+  const d=new Date(c.dataset.date),n=new Date();n.setHours(0,0,0,0);const k=Math.round((n-d)/864e5);
+  const r=k<=0?"сегодня":k===1?"вчера":k<7?k+" "+pl(k,["день","дня","дней"])+" назад":Math.floor(k/7)+" "+pl(Math.floor(k/7),["неделю","недели","недель"])+" назад";
+  c.querySelector(".d").innerHTML=d.getDate()+" "+M[d.getMonth()]+" "+d.getFullYear()+" <i>· "+r+"</i>";
+});
+$("uf").onclick=e=>{const b=e.target.closest("[data-u]");if(!b)return;document.querySelectorAll("#uf .chip").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".tl .cd").forEach(c=>c.style.display=b.dataset.u==="all"||c.dataset.u===b.dataset.u?"":"none")};
+window.addEventListener("scroll",()=>$("tt").classList.toggle("v",scrollY>500),{passive:true});
+$("tt").onclick=()=>scrollTo({top:0,behavior:"smooth"});
+document.documentElement.style.scrollBehavior="smooth";
+
+/* резервное открытие окна входа, даже если Firebase-модуль не стартовал */
+$("authBtn").onclick=function(){
+  if($("authM")){ $("authM").classList.add("open");document.body.classList.add("lock"); }
+};
+$("uploadBtn").onclick=function(){
+  if($("authM")){ $("authM").classList.add("open");document.body.classList.add("lock"); }
+};
+/* меню */
+const nv=$("nav"),bg=$("burger");
+const tm=o=>{nv.classList.toggle("open",o);bg.classList.toggle("on",o);bg.setAttribute("aria-expanded",o)};
+bg.onclick=e=>{e.stopPropagation();tm(!nv.classList.contains("open"))};
+nv.onclick=e=>{if(e.target.closest("a"))tm(false)};
+document.addEventListener("click",e=>{if(!nv.contains(e.target))tm(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")tm(false)});
+
+
+var U="https://www.gstatic.com/firebasejs/12.19.0/firebase-",bad=[];
+Promise.all(["app","auth","firestore","storage"].map(function(n){return import(U+n+".js").catch(function(){bad.push(n)})})).then(function(){
+  if(!bad.length)return;
+  var d=document.createElement("div");d.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:999;background:#c00;color:#fff;padding:10px 14px;font:600 13px Manrope,sans-serif";
+  d.textContent="Firebase не загрузился ("+bad.join(", ")+"): вход, лента и загрузка видео не работают. Проверь интернет и версию SDK в адресах импорта.";document.body.appendChild(d)});
+})();
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
+import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,updateProfile,sendEmailVerification,sendPasswordResetEmail,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult} from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
+import {getFirestore,collection,doc,setDoc,addDoc,updateDoc,deleteDoc,onSnapshot,query,orderBy,limit,where,serverTimestamp,increment,writeBatch,getDocs,getDoc} from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+import {getStorage,ref,uploadBytesResumable,getDownloadURL,deleteObject} from "https://www.gstatic.com/firebasejs/12.19.0/firebase-storage.js";
+
+const app=initializeApp({apiKey:"AIzaSyDh-DcPrlBM7o-lftO_shFZRfIGcA2feQU",authDomain:"fonk-2a394.firebaseapp.com",projectId:"fonk-2a394",storageBucket:"fonk-2a394.firebasestorage.app",messagingSenderId:"989987393570",appId:"1:989987393570:web:aeaa4e44a5ad7f35ff7a7b",measurementId:"G-26GT2CH9FK"});
+const auth=getAuth(app),db=getFirestore(app),st=getStorage(app);auth.languageCode="ru";
+
+// ВАЖНО: впиши сюда почту админа (она же в правилах Firebase). Зарегистрируйся на сайте с этой почтой.
+const ADMIN_EMAIL="i7706028@gmail.com";
+const MAX_MB=60;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hasLink=s=>/(https?:|www\.|\w\.(com|ru|net|org|io|me|ly|gg|tv|xyz)\b|t\.me|@\w+\.)/i.test(s);
+const fmt=t=>t&&t.toDate?t.toDate().toLocaleString("ru",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"";
+let prof={},cfg={},me=null,isAdmin=false,videos=[],myLikes={},filter="all",cur=null,users=[],logs=[],adTab="flags",unsubAdmin=[],adminSearch="",adminKind="all";
+const ss=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}};
+
+let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2600)}
+function open(id){$(id).classList.add("open");document.body.classList.add("lock")}
+function close(id){$(id).classList.remove("open");if(id==="plM")$("pv").innerHTML="";if(!document.querySelector(".mb.open"))document.body.classList.remove("lock")}
+document.querySelectorAll(".mb").forEach(m=>{m.addEventListener("click",e=>{if(e.target===m||e.target.hasAttribute("data-close"))close(m.id)})});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".mb.open").forEach(m=>close(m.id))});
+
+async function log(type,detail=""){
+  if(!auth.currentUser)return;
+  try{await addDoc(collection(db,"logs"),{type,uid:auth.currentUser.uid,name:auth.currentUser.displayName||"",detail:String(detail).slice(0,200),ua:navigator.userAgent.slice(0,120),ts:serverTimestamp()})}catch(e){}
+}
+
+/* ---------- Авторизация ---------- */
+let mode="login";
+document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{
+  mode=b.dataset.mode;
+  document.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("on",x===b));
+  $("nameW").style.display=mode==="reg"?"":"none";
+  $("authT").textContent=$("aGo").textContent=mode==="reg"?"Создать аккаунт":"Войти";
+  $("aErr").textContent="";
+});
+$("meName").onclick=()=>{if(me){open("profileM")} };
+$("profileLogout").onclick=async()=>{try{await log("logout");await signOut(auth);close("profileM");toast("Вы вышли из аккаунта")}catch(e){toast("Не удалось выйти")}};
+$("authBtn").onclick=async()=>{ if(me){await log("logout");await signOut(auth);toast("Вы вышли")} else open("authM") };
+const errs={"auth/email-already-in-use":"Эта почта уже занята","auth/invalid-credential":"Неверная почта или пароль","auth/weak-password":"Пароль слишком короткий","auth/invalid-email":"Некорректная почта","auth/too-many-requests":"Слишком много попыток, подожди"};
+$("authF").onsubmit=async e=>{
+  e.preventDefault();$("aErr").textContent="";$("aErr").style.color="";
+  const mail=$("aMail").value.trim(),pass=$("aPass").value,name=$("aName").value.trim();
+  try{
+    if(mode==="reg"){if(cfg.regOpen===false){$("aErr").textContent="Регистрация временно закрыта";return}
+      if(name.length<2||hasLink(name)){$("aErr").textContent="Введи имя без ссылок (от 2 символов)";return}
+      const c=await createUserWithEmailAndPassword(auth,mail,pass);
+      await updateProfile(c.user,{displayName:name});
+      await setDoc(doc(db,"users",c.user.uid),{name,email:mail,banned:false,createdAt:serverTimestamp(),lastSeen:serverTimestamp(),ua:navigator.userAgent.slice(0,120)});
+      await log("register",mail);try{await sendEmailVerification(c.user);toast("Отправили письмо — подтверди почту")}catch(x){}
+    }else{ await signInWithEmailAndPassword(auth,mail,pass) }
+    close("authM");$("authF").reset();
+  }catch(er){$("aErr").textContent=errs[er.code]||"Не получилось войти: "+(er.code||er.message)}
+};
+onAuthStateChanged(auth,u=>{
+  me=u;isAdmin=!!u&&u.email===ADMIN_EMAIL;
+  $("authBtn").textContent=u?"Выйти":"Войти";
+  $("meName").textContent=u?(u.displayName||u.email):"";
+  $("meName").style.display=u?"":"none";
+  $("profileInfo").textContent=u?(u.displayName||"Пользователь")+" · "+(u.email||""):"";
+  $("adminBtn").style.display=isAdmin?"":"none";
+  unsubAdmin.forEach(f=>f());unsubAdmin=[];myLikes={};
+  if(u){
+    ensureProfile(u);
+    if(!ss("logged")){ss("logged","1");log("login")}
+    unsubAdmin.push(onSnapshot(query(collection(db,"likes"),where("uid","==",u.uid)),s=>{myLikes={};s.forEach(d=>myLikes[d.data().vid]=1);render();syncLike()},()=>{}));
+    // бан: следим за своим профилем
+    unsubAdmin.push(onSnapshot(doc(db,"users",u.uid),d=>{prof=d.exists()?d.data():{};if(prof.banned){toast("Аккаунт заблокирован");signOut(auth)}},()=>{}));
+    if(isAdmin){
+      unsubAdmin.push(onSnapshot(collection(db,"users"),s=>{users=s.docs.map(d=>({id:d.id,...d.data()}));drawAdmin()},()=>{}));
+      unsubAdmin.push(onSnapshot(query(collection(db,"logs"),orderBy("ts","desc"),limit(400)),s=>{logs=s.docs.map(d=>({id:d.id,...d.data()}));drawAdmin()},()=>{}));
+    }
+  } else render();
+});
+
+/* ---------- Лента ---------- */
+onSnapshot(query(collection(db,"videos"),orderBy("createdAt","desc"),limit(80)),s=>{
+  videos=s.docs.map(d=>({id:d.id,...d.data()}));render();
+  if(cur){const v=videos.find(x=>x.id===cur);if(v)syncLike()}
+},()=>{$("grid").innerHTML='<div class="empty">Не удалось загрузить фонк. Проверь, создан ли Firestore и опубликованы ли правила.</div>'});
+document.querySelectorAll("#chips .chip").forEach(c=>c.onclick=()=>{filter=c.dataset.f;document.querySelectorAll("#chips .chip").forEach(x=>x.classList.toggle("on",x===c));render()});
+$("sort").onchange=render;
+function render(){
+  const k=$("sort").value;
+  let l=videos.filter(v=>(filter==="all"||v.style===filter)&&(!v.hidden||isAdmin));
+  if(k==="likes")l=[...l].sort((a,b)=>(b.likes||0)-(a.likes||0));
+  if(k==="views")l=[...l].sort((a,b)=>(b.views||0)-(a.views||0));
+  l=[...l].sort((a,b)=>!!b.pinned-!!a.pinned);
+  $("grid").innerHTML=l.length?l.map(v=>`<article class="v" data-id="${v.id}" tabindex="0">${v.url&&v.kind!=="audio"?`<video src="${esc(v.url)}#t=0.5" preload="none" muted playsinline></video>`:`<div class="ph">${v.kind==="audio"?"♪":"▶"}</div>`}<div class="vb"><div class="vt">${v.pinned?"📌 ":""}${v.hidden?"(скрыто) ":""}${esc(v.title)}</div><div class="va">${esc(v.author)}</div><div class="vs"><span>▶ ${v.views||0}</span><span>${myLikes[v.id]?"♥":"♡"} ${v.likes||0}</span></div></div></article>`).join(""):'<div class="empty">Фонк пока не загружен. Сначала подключи базу и хранилище, затем добавь MP3 или MP4.</div>';
+}
+$("grid").onclick=e=>{const c=e.target.closest(".v");if(c)play(c.dataset.id)};
+$("grid").onkeydown=e=>{if(e.key==="Enter"){const c=e.target.closest(".v");if(c)play(c.dataset.id)}};
+
+function play(id){
+  const v=videos.find(x=>x.id===id);if(!v)return;cur=id;
+  $("pv").innerHTML=v.embed?`<iframe src="${esc(v.embed)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`:v.kind==="audio"?`<audio src="${esc(v.url)}" controls autoplay style="width:100%;margin:30px 0"></audio>`:`<video src="${esc(v.url)}" controls autoplay playsinline></video>`;
+  $("plT").textContent=v.title;$("plA").textContent=v.author+" · ▶ "+(v.views||0);
+  $("plDel").style.display=me&&(isAdmin||v.uid===me.uid)?"":"none";
+  syncLike();open("plM");
+  if(!ss("v_"+id)){ss("v_"+id,"1");updateDoc(doc(db,"videos",id),{views:increment(1)}).catch(()=>{})}
+}
+function syncLike(){
+  const v=videos.find(x=>x.id===cur);if(!v)return;
+  $("plLike").classList.toggle("on",!!myLikes[v.id]);
+  $("plLike").querySelector("span").textContent=v.likes||0;
+}
+$("plLike").onclick=async()=>{
+  if(!me){open("authM");return}
+  const id=cur,lid=id+"_"+me.uid,b=writeBatch(db);
+  if(myLikes[id]){b.delete(doc(db,"likes",lid));b.update(doc(db,"videos",id),{likes:increment(-1)})}
+  else{b.set(doc(db,"likes",lid),{vid:id,uid:me.uid});b.update(doc(db,"videos",id),{likes:increment(1)})}
+  try{await b.commit();log("like",id)}catch(e){toast("Не удалось поставить лайк")}
+};
+$("plRep").onclick=async()=>{
+  if(!me){open("authM");return}
+  if(ss("r_"+cur)){toast("Ты уже жаловался на это видео");return}
+  try{await updateDoc(doc(db,"videos",cur),{reports:increment(1)});ss("r_"+cur,"1");log("report",cur);toast("Жалоба отправлена")}catch(e){toast("Ошибка")}
+};
+$("plDel").onclick=async()=>{
+  const v=videos.find(x=>x.id===cur);if(!v||!confirm("Удалить видео?"))return;
+  try{
+    if(v.path)await deleteObject(ref(st,v.path)).catch(()=>{});
+    await deleteDoc(doc(db,"videos",v.id));log("delete",v.title);close("plM");toast("Удалено");
+  }catch(e){toast("Нет прав на удаление")}
+};
+
+/* ---------- Загрузка ---------- */
+$("uploadBtn").onclick=async()=>{
+  if(!me){toast("Сначала войди или зарегистрируйся");open("authM");return}
+  if(cfg.uploadsOpen===false&&!isAdmin){toast("Загрузка временно закрыта");return}
+  if(prof.muted){toast("Тебе запрещено загружать файлы");return}
+  try{await me.reload();await me.getIdToken(true)}catch(e){}
+  if(!me.emailVerified){try{await sendEmailVerification(me)}catch(e){}toast("Подтверди почту: письмо отправлено на "+me.email);return}
+  $("uErr").textContent="";open("upM")};
+$("upF").onsubmit=e=>{
+  e.preventDefault();const er=$("uErr");er.textContent="";
+  const title=$("uTitle").value.trim(),f=$("uFile").files[0];
+  if(!me)return;
+  if(hasLink(title)){er.textContent="В названии нельзя использовать ссылки";return}
+  const ext=(f&&f.name.split(".").pop()||"").toLowerCase();if(!f||!["mp3","mp4"].includes(ext)){er.textContent="Можно загрузить только mp3 или mp4";return}const ct=ext==="mp3"?"audio/mpeg":"video/mp4";
+  const mx=Math.min(cfg.maxMb||MAX_MB,MAX_MB);if(f.size>mx*1048576){er.textContent="Файл больше "+mx+" МБ";return}
+  const path=`videos/${me.uid}/${Date.now()}_${f.name.replace(/[^\w.-]/g,"_")}`;
+  const task=uploadBytesResumable(ref(st,path),f,{contentType:ct});
+  $("prog").style.display="block";$("uGo").disabled=true;
+  task.on("state_changed",s=>{$("prog").firstElementChild.style.width=(s.bytesTransferred/s.totalBytes*100)+"%"},
+    ()=>{er.textContent="Ошибка загрузки (проверь правила Storage)";$("uGo").disabled=false;$("prog").style.display="none"},
+    async()=>{
+      try{
+        const url=await getDownloadURL(task.snapshot.ref);
+        await addDoc(collection(db,"videos"),{title,style:$("uStyle").value,uid:me.uid,author:me.displayName||"Аноним",url,path,kind:ext==="mp3"?"audio":"video",views:0,likes:0,reports:0,createdAt:serverTimestamp()});
+        log("upload",title+" · "+Math.round(f.size/1048576)+" МБ");
+        $("upF").reset();close("upM");toast(ext==="mp3"?"Аудио опубликовано":"Видео опубликовано");
+      }catch(x){er.textContent="Не удалось сохранить видео"}
+      $("uGo").disabled=false;$("prog").style.display="none";
+    });
+};
+
+/* ---------- Админка ---------- */
+$("adminBtn").onclick=()=>{open("adM");drawAdmin()};
+$("adTabs").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;adTab=b.dataset.t;document.querySelectorAll("#adTabs .chip").forEach(x=>x.classList.toggle("on",x===b));drawAdmin()};
+function suspicious(){
+  const out=[],now=Date.now(),by={};
+  logs.forEach(l=>{(by[l.uid]=by[l.uid]||[]).push(l)});
+  const t=l=>l.ts&&l.ts.toMillis?l.ts.toMillis():0;
+  const cnt=(a,type,min)=>a.filter(l=>l.type===type&&now-t(l)<min*60000).length;
+  Object.entries(by).forEach(([uid,a])=>{
+    const name=a[0].name||uid,r=[];
+    if(cnt(a,"upload",10)>=3)r.push("Массовая загрузка видео (3+ за 10 мин)");
+    if(cnt(a,"like",5)>=25)r.push("Подозрение на накрутку лайков (25+ за 5 мин)");
+    if(cnt(a,"login",10)>=5)r.push("Частые входы (5+ за 10 мин)");
+    if(cnt(a,"report",10)>=5)r.push("Массово жалуется на видео");
+    if(r.length)out.push({uid,name,r});
+  });
+  const uas={};users.forEach(u=>{(uas[u.ua]=uas[u.ua]||[]).push(u)});
+  Object.values(uas).forEach(g=>{if(g.length>=3)g.forEach(u=>out.push({uid:u.id,name:u.name,r:["Мультиаккаунты: "+g.length+" регистраций с одного устройства"]}))});
+  videos.filter(v=>(v.reports||0)>=3).forEach(v=>out.push({uid:v.uid,name:v.author,r:["Жалоб на видео «"+v.title+"»: "+v.reports],vid:v.id}));
+  return out;
+}
+const addForm=`<form id="adF"><p style="color:var(--mut);margin-bottom:12px">Только админ может добавлять эдиты по ссылке (YouTube и др.). Обычные пользователи загружают файлы.</p><label class="f"><span>Название</span><input id="eT" maxlength="60" required></label><label class="f"><span>Автор</span><input id="eA" maxlength="40" required></label><label class="f"><span>Стиль</span><select id="eS"><option value="hard">Hard</option><option value="drift">Drift</option><option value="melodic">Melodic</option></select></label><label class="f"><span>Ссылка на видео</span><input id="eU" type="url" required placeholder="https://youtu.be/…"></label><div class="err" id="eE"></div><button class="btn" type="submit">Добавить эдит</button></form>`;
+function drawAdmin(){
+  const b=$("adBody");if(!$("adM").classList.contains("open"))return;
+  if(adTab==="add"){if(!b.querySelector("#adF"))b.innerHTML=addForm;return}
+  if(adTab==="site"){if(!b.querySelector("#siteF"))b.innerHTML=siteHTML();stats();return}
+  if(adTab==="videos"){const vv=videos.filter(v=>(adminKind==="all"||(adminKind==="audio"&&v.kind==="audio")||(adminKind==="video"&&v.kind!=="audio"))&&(v.title+" "+v.author+" "+v.id).toLowerCase().includes(adminSearch.toLowerCase()));b.innerHTML=`<input class="f" id="adminSearch" placeholder="Поиск публикаций / автора / ID" value="${esc(adminSearch)}"><select id="adminKind" class="f"><option value="all" ${adminKind==="all"?"selected":""}>Все типы</option><option value="audio" ${adminKind==="audio"?"selected":""}>MP3</option><option value="video" ${adminKind==="video"?"selected":""}>MP4 и ссылки</option></select><div class="d" style="margin-bottom:10px">Всего: ${videos.length} · MP3: ${videos.filter(v=>v.kind==="audio").length} · MP4/ссылки: ${videos.filter(v=>v.kind!=="audio").length}</div>`+(vv.length?vv.map(v=>`<div class="row${(v.reports||0)>=3?" flag":""}"><div class="i"><div class="n">${v.pinned?"📌 ":""}${v.hidden?'<span class="tag red">скрыто</span>':""}${esc(v.title)}</div><div class="d">${esc(v.author)} · ${v.kind==="audio"?"MP3":v.embed?"ссылка":"MP4"} · ▶ ${v.views||0} · ♥ ${v.likes||0} · жалоб ${v.reports||0}</div></div><button class="btn g s" data-open="${v.id}">Открыть</button><button class="btn g s" data-act="hide" data-id="${v.id}">${v.hidden?"Показать":"Скрыть"}</button><button class="btn g s" data-act="pin" data-id="${v.id}">${v.pinned?"Открепить":"Закрепить"}</button><button class="btn r s" data-act="delv" data-id="${v.id}">Удалить</button></div>`).join(""):'<div class="empty">Видео не найдено.</div>');return}
+  const banBtn=(u)=>u?`<button class="btn ${u.banned?"g":"r"} s" data-ban="${u.id}">${u.banned?"Разблокировать":"Заблокировать"}</button>`:"";
+  if(adTab==="flags"){
+    const f=suspicious();
+    b.innerHTML=f.length?f.map(x=>{const u=users.find(z=>z.id===x.uid);return `<div class="row flag"><div class="i"><div class="n">${esc(x.name)}${u?"":" · UID: "+esc(x.uid)}</div><div class="d">${x.r.map(esc).join("<br>")}</div></div>${x.vid?`<button class="btn g s" data-open="${x.vid}">Видео</button>`:""}${u?banBtn(u):""}${u?`<button class="btn g s" data-act="mute" data-id="${u.id}">${u.muted?"Разрешить загрузки":"Запретить загрузки"}</button>${u.provider==="google.com"?"":`<button class="btn g s" data-act="pwd" data-id="${u.id}">Сброс пароля</button>`}<button class="btn g s" data-act="wipeu" data-id="${u.id}">Удалить видео</button>`:""}</div>`}).join(""):'<div class="empty">Подозрительной активности нет.</div>';
+  }else if(adTab==="users"){
+    const uu=users.filter(u=>(u.name+" "+u.email+" "+u.id).toLowerCase().includes(adminSearch.toLowerCase()));
+    b.innerHTML=`<input class="f" id="adminSearch" placeholder="Поиск пользователя / email / ID" value="${esc(adminSearch)}">`+(uu.length?[...uu].sort((a,c)=>(c.lastSeen?.toMillis?.()||0)-(a.lastSeen?.toMillis?.()||0)).map(u=>{const n=videos.filter(v=>v.uid===u.id).length;return `<div class="row"><div class="i"><div class="n">${u.banned?'<span class="tag red">бан</span>':""}${esc(u.name)}</div><div class="d">${esc(u.email)}${u.provider==="google.com"?" (Google)":""} · видео: ${n} · зарегистрирован ${fmt(u.createdAt)} · был ${fmt(u.lastSeen)}</div></div>${banBtn(u)}</div>`}).join(""):'<div class="empty">Пользователей не найдено.</div>');
+  }else{
+    b.innerHTML=`<button class="btn g s" data-act="exportLogs">Экспорт журнала CSV</button>`+(logs.length?logs.map(l=>`<div class="row"><div class="i"><div class="n"><span class="tag">${esc(l.type)}</span>${esc(l.name||l.uid)}</div><div class="d">${fmt(l.ts)} · ${esc(l.detail)}</div></div></div>`).join(""):'<div class="empty">Журнал пуст.</div>';
+  }
+}
+$("adBody").addEventListener("change",e=>{if(e.target.id==="adminKind"){adminKind=e.target.value;drawAdmin()}});
+$("adBody").addEventListener("input",e=>{if(e.target.id==="adminSearch"){
+  adminSearch=e.target.value;const pos=e.target.selectionStart;drawAdmin();const n=$("adminSearch");if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}
+}});
+$("adBody").onclick=async e=>{
+  const bb=e.target.closest("[data-ban]"),ob=e.target.closest("[data-open]");
+  if(ob){close("adM");play(ob.dataset.open)}
+  if(bb){const u=users.find(x=>x.id===bb.dataset.ban);if(!u)return;
+    try{await updateDoc(doc(db,"users",u.id),{banned:!u.banned});toast(u.banned?"Разблокирован":"Заблокирован")}catch(x){toast("Ошибка")}}
+};
+
+/* админ: добавление эдита по ссылке, скрытый вход */
+$("adBody").addEventListener("submit",async e=>{
+  if(e.target.id!=="adF")return;e.preventDefault();if(!isAdmin)return;
+  let u=$("eU").value.trim();const t=$("eT").value.trim();
+  const y=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/);
+  if(y)u="https://www.youtube.com/embed/"+y[1];
+  if(!/^https:\/\//.test(u)){$("eE").textContent="Нужна ссылка, начинающаяся с https://";return}
+  try{await addDoc(collection(db,"videos"),{title:t,style:$("eS").value,uid:me.uid,author:$("eA").value.trim(),url:"",embed:u,views:0,likes:0,reports:0,createdAt:serverTimestamp()});log("admin_add",t);$("adF").reset();$("eE").textContent="";toast("Эдит добавлен")}catch(x){$("eE").textContent="Ошибка сохранения (проверь правила)"}
+});
+const openAdm=()=>{if(isAdmin){open("adM");drawAdmin()}else if(!me)open("authM");else toast("Нет доступа")};
+document.addEventListener("keydown",e=>{if(e.ctrlKey&&e.shiftKey&&(e.key==="A"||e.key==="a")){e.preventDefault();openAdm()}});
+let lc=0,lt;document.querySelector(".logo").onclick=()=>{lc++;clearTimeout(lt);lt=setTimeout(()=>lc=0,600);if(lc>=3){lc=0;openAdm()}};
+
+/* настройки сайта, письма, сброс данных */
+onSnapshot(doc(db,"settings","site"),d=>{cfg=d.exists()?d.data():{};const bn=$("banner");bn.textContent=cfg.banner||"";bn.style.display=cfg.banner?"":"none"},()=>{});
+$("forgot").onclick=async()=>{
+  const m=$("aMail").value.trim();if(!m){$("aErr").textContent="Введи почту и нажми снова";return}
+  try{await sendPasswordResetEmail(auth,m);$("aErr").style.color="var(--ok)";$("aErr").textContent="Письмо для смены пароля отправлено на "+m+". Проверь «Спам»."}
+  catch(e){$("aErr").style.color="";$("aErr").textContent=errs[e.code]||"Не удалось отправить письмо"}
+};
+const siteHTML=()=>`<form id="siteF"><label class="f"><span>Объявление наверху сайта (пусто — скрыто)</span><input id="sB" maxlength="160" value="${esc(cfg.banner||"")}"></label><label class="f"><span><input type="checkbox" id="sU" ${cfg.uploadsOpen===false?"":"checked"}>Загрузка файлов открыта</span></label><label class="f"><span><input type="checkbox" id="sR" ${cfg.regOpen===false?"":"checked"}>Регистрация открыта</span></label><label class="f"><span>Максимальный размер файла, МБ (до 60)</span><input id="sM" type="number" min="1" max="60" value="${cfg.maxMb||60}"></label><button class="btn" type="submit">Сохранить настройки</button></form><div id="stats" style="margin:18px 0"></div><h3 style="margin-bottom:8px">Сброс данных</h3><div class="pr" style="margin:0"><button class="btn g s" data-act="rc">Обнулить лайки, просмотры, жалобы</button><button class="btn g s" data-act="cl">Очистить журнал</button><button class="btn r s" data-act="da">Удалить все видео</button></div>`;
+function stats(){const el=$("stats");if(!el)return;const day=Date.now()-864e5,up=logs.filter(l=>l.type==="upload"&&l.ts&&l.ts.toMillis&&l.ts.toMillis()>day).length,sum=k=>videos.reduce((a,v)=>a+(v[k]||0),0),c=(n,t)=>`<div class="cd"><b>${n}</b><span>${t}</span></div>`;
+  el.innerHTML='<div class="cards">'+c(users.length,"пользователей")+c(videos.length,"файлов")+c(sum("views"),"просмотров")+c(sum("likes"),"лайков")+c(up,"загрузок за 24 ч")+c(users.filter(u=>u.banned).length,"в бане")+'</div>'}
+$("adBody").addEventListener("submit",async e=>{
+  if(e.target.id!=="siteF")return;e.preventDefault();if(!isAdmin)return;
+  try{await setDoc(doc(db,"settings","site"),{banner:$("sB").value.trim(),uploadsOpen:$("sU").checked,regOpen:$("sR").checked,maxMb:Math.min(60,Math.max(1,parseInt($("sM").value,10)||60))},{merge:true});log("admin_settings","");toast("Настройки сохранены")}catch(x){toast("Ошибка сохранения")}
+});
+async function delVideo(v){if(v.path)await deleteObject(ref(st,v.path)).catch(()=>{});await deleteDoc(doc(db,"videos",v.id))}
+async function bat(snap,fn){let b=writeBatch(db),n=0;for(const d of snap.docs){fn(b,d);if(++n%400===0){await b.commit();b=writeBatch(db)}}await b.commit()}
+$("adBody").addEventListener("click",async e=>{
+  const a=e.target.closest("[data-act]");if(!a||!isAdmin)return;
+  const act=a.dataset.act,id=a.dataset.id,v=videos.find(x=>x.id===id),u=users.find(x=>x.id===id);
+  try{
+    if(act==="exportLogs"){const csv=["type,uid,name,detail,time",...logs.map(l=>[l.type,l.uid,l.name,l.detail,fmt(l.ts)].map(x=>'"'+String(x||"").replaceAll('"','""')+'"').join(","))].join("\n");const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});const url=URL.createObjectURL(blob);const link=document.createElement("a");link.href=url;link.download="admin-log.csv";link.click();URL.revokeObjectURL(url);return}
+    if(act==="hide")await updateDoc(doc(db,"videos",id),{hidden:!v.hidden});
+    else if(act==="pin")await updateDoc(doc(db,"videos",id),{pinned:!v.pinned});
+    else if(act==="delv"){if(confirm("Удалить «"+v.title+"»?")){await delVideo(v);log("admin_delete",v.title)}}
+    else if(act==="mute")await updateDoc(doc(db,"users",id),{muted:!u.muted});
+    else if(act==="pwd"){await sendPasswordResetEmail(auth,u.email);toast("Письмо для смены пароля отправлено")}
+    else if(act==="wipeu"){if(confirm("Удалить все файлы пользователя "+u.name+"?")){const s=await getDocs(query(collection(db,"videos"),where("uid","==",id)));for(const d of s.docs)await delVideo({id:d.id,...d.data()});toast("Удалено: "+s.size)}}
+    else if(act==="rc"){if(confirm("Обнулить лайки, просмотры и жалобы у всех видео?")){await bat(await getDocs(collection(db,"videos")),(b,d)=>b.update(d.ref,{likes:0,views:0,reports:0}));await bat(await getDocs(collection(db,"likes")),(b,d)=>b.delete(d.ref));log("admin_reset","counters");toast("Сброшено")}}
+    else if(act==="cl"){if(confirm("Очистить весь журнал?")){await bat(await getDocs(collection(db,"logs")),(b,d)=>b.delete(d.ref));toast("Журнал очищен")}}
+    else if(act==="da"){if(confirm("Удалить ВСЕ видео? Это нельзя отменить.")&&confirm("Точно удалить всё?")){const s=await getDocs(collection(db,"videos"));for(const d of s.docs)await delVideo({id:d.id,...d.data()});await bat(await getDocs(collection(db,"likes")),(b,d)=>b.delete(d.ref));log("admin_reset","all videos");toast("Все файлы удалены")}}
+  }catch(x){toast("Ошибка: "+(x.code||x.message))}
+});
+
+/* вход через Google */
+errs["auth/unauthorized-domain"]="Адрес сайта не добавлен в Firebase: Authentication → Settings → Authorized domains";
+errs["auth/operation-not-allowed"]="Вход через Google не включён в Firebase";
+async function ensureProfile(u){
+  try{
+    const r=doc(db,"users",u.uid),d=await getDoc(r);
+    if(d.exists()){updateDoc(r,{lastSeen:serverTimestamp()}).catch(()=>{});return}
+    const pid=(u.providerData[0]&&u.providerData[0].providerId)||"password";
+    if(pid==="password")return;
+    if(cfg.regOpen===false&&u.email!==ADMIN_EMAIL){toast("Регистрация временно закрыта");signOut(auth);return}
+    await setDoc(r,{name:(u.displayName||(u.email||"user").split("@")[0]).slice(0,24),email:u.email||"",banned:false,createdAt:serverTimestamp(),lastSeen:serverTimestamp(),ua:navigator.userAgent.slice(0,120),provider:pid});
+    log("register",(u.email||"")+" (Google)");
+  }catch(e){}
+}
+getRedirectResult(auth).catch(()=>{});
+$("gBtn").onclick=async()=>{
+  const pr=new GoogleAuthProvider();$("aErr").textContent="";$("aErr").style.color="";
+  try{await signInWithPopup(auth,pr);close("authM")}
+  catch(e){
+    if(["auth/popup-blocked","auth/operation-not-supported-in-this-environment","auth/web-storage-unsupported"].includes(e.code)){try{await signInWithRedirect(auth,pr);return}catch(x){}}
+    if(e.code!=="auth/popup-closed-by-user"&&e.code!=="auth/cancelled-popup-request")$("aErr").textContent=errs[e.code]||"Не удалось войти через Google ("+(e.code||"ошибка")+"). Открой сайт в обычном браузере, не во встроенном окне приложения."
+  }
+};
+</script>
+</body>
+</html>
