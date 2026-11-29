@@ -101,29 +101,6 @@ details{background:var(--card);border-radius:14px;padding:12px 16px;margin-botto
 </style>
 </head>
 <body>
-  <script type="module">
-  // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
-
-  // Your web app's Firebase configuration
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-  const firebaseConfig = {
-    apiKey: "AIzaSyDh-DcPrlBM7o-lftO_shFZRfIGcA2feQU",
-    authDomain: "fonk-2a394.firebaseapp.com",
-    projectId: "fonk-2a394",
-    storageBucket: "fonk-2a394.firebasestorage.app",
-    messagingSenderId: "989987393570",
-    appId: "1:989987393570:web:1833717c5e6c87e5ff7a7b",
-    measurementId: "G-746ZMWX66K"
-  };
-
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
-  </script>
 <header class="top">
   <div class="logo">ФОНК<b>.</b></div>
   <nav class="nav" id="nav" aria-label="Меню"><a href="#about" style="--i:0">О проекте</a><a href="#winners" style="--i:1">Победители</a><a href="#feed" style="--i:2">Эдиты</a><a href="#updates" style="--i:3">Обновления</a><a href="#support" style="--i:4">Донат</a><a href="#faq" style="--i:5">Вопросы</a></nav>
@@ -283,7 +260,7 @@ import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmai
 import {getFirestore,collection,doc,setDoc,addDoc,updateDoc,deleteDoc,onSnapshot,query,orderBy,limit,where,serverTimestamp,increment,writeBatch,getDocs,getDoc} from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 import {getStorage,ref,uploadBytesResumable,getDownloadURL,deleteObject} from "https://www.gstatic.com/firebasejs/12.19.0/firebase-storage.js";
 
-const app=initializeApp({apiKey:"AIzaSyArQJti1GsLRnEmaGWczA_onuD7wqDTe3M",authDomain:"truiii.firebaseapp.com",projectId:"truiii",storageBucket:"truiii.firebasestorage.app",messagingSenderId:"888757021612",appId:"1:888757021612:web:df1732f43964facb726809"});
+const app=initializeApp({apiKey:"AIzaSyDh-DcPrlBM7o-lftO_shFZRfIGcA2feQU",authDomain:"fonk-2a394.firebaseapp.com",projectId:"fonk-2a394",storageBucket:"fonk-2a394.firebasestorage.app",messagingSenderId:"989987393570",appId:"1:989987393570:web:aeaa4e44a5ad7f35ff7a7b",measurementId:"G-26GT2CH9FK"});
 const auth=getAuth(app),db=getFirestore(app),st=getStorage(app);auth.languageCode="ru";
 
 // ВАЖНО: впиши сюда почту админа (она же в правилах Firebase). Зарегистрируйся на сайте с этой почтой.
