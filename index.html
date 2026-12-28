@@ -1,84 +1,36 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#10191d"><title>STAR MARKET — Telegram Stars</title>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10191d"><title>STAR MARKET — Telegram Gifts</title>
 <style>
-:root{color-scheme:dark;--bg:#081216;--panel:#112329;--panel2:#183239;--line:#29464d;--mint:#78ead8;--text:#f4fbfa;--muted:#a9bec2}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#174b49 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-.wrap{width:min(1060px,100%);margin:auto;padding:0 22px}
-header{height:74px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
-.brand{font-weight:950;letter-spacing:.8px;font-size:17px}.brand span{color:var(--mint)}header a{color:var(--mint);text-decoration:none;font-size:14px;font-weight:750;padding:9px 14px;border:1px solid #4b8179;border-radius:30px}
-.hero{padding:68px 0 42px;text-align:center}.tag{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border:1px solid #477d75;border-radius:30px;background:#163b39;color:#b9fff2;font-size:11px;font-weight:850;letter-spacing:1.2px}
-h1{font-size:clamp(38px,6vw,66px);line-height:1.04;letter-spacing:-2.3px;margin:20px 0 15px}h1 span{color:var(--mint)}.intro{max-width:510px;margin:0 auto;color:#c1d2d4;font-size:15px;line-height:1.75}
-.rate{display:inline-block;margin-top:24px;padding:11px 17px;border-radius:12px;background:#153b39;border:1px solid #39766e;color:#d9fff8;font-weight:850;font-size:14px}
-section{padding:27px 0 38px}h2{font-size:27px;letter-spacing:-.7px;margin:0 0 6px}.hint{margin:0 0 20px;color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.pack{position:relative;display:flex;flex-direction:column;min-height:196px;background:linear-gradient(150deg,#193239,#102027);border:1px solid #2b4a51;border-radius:19px;padding:19px;min-width:0;box-shadow:0 12px 30px #0002;transition:transform .18s,border-color .18s,box-shadow .18s}
-.pack:hover{transform:translateY(-4px);border-color:#70dcca;box-shadow:0 18px 34px #0004}
-.pack.featured{border-color:var(--mint);background:linear-gradient(145deg,#1d4641,#142b31);box-shadow:0 0 0 1px #78ead822,0 14px 34px #0003}
-.amount{font-size:26px;font-weight:950;letter-spacing:-.7px}.unit{font-size:12px;color:#b2c7ca}.price{margin:14px 0 16px;color:var(--mint);font-size:22px;font-weight:900}
-button{font:inherit;cursor:pointer}.buy,.primary{width:100%;border:0;border-radius:12px;padding:13px;background:linear-gradient(120deg,#a5f5e8,#5bd3c0);color:#082823;font-weight:900;box-shadow:0 6px 16px #54d6c222;transition:filter .15s,transform .15s}
-.buy{margin-top:auto}.buy:hover,.primary:hover{filter:brightness(1.07);transform:translateY(-1px)}.buy:active,.primary:active{transform:scale(.98)}
-.custom{display:grid;grid-template-columns:1fr .8fr auto;gap:15px;align-items:end;background:linear-gradient(145deg,#172e34,#102027);border:1px solid #2b4a51;border-radius:19px;padding:20px;box-shadow:0 12px 30px #0002}
-label{display:block;color:#b9cbce;font-size:12px;font-weight:700;margin-bottom:7px}input{width:100%;min-width:0;background:#0b191e;border:1px solid #35555d;border-radius:11px;padding:13px;color:white;font:inherit;outline:none}input:focus{border-color:var(--mint);box-shadow:0 0 0 3px #78ead81c}
-.total small{display:block;color:var(--muted);font-size:11px}.total strong{font-size:23px;color:var(--mint)}
-footer{padding:27px 0 38px;border-top:1px solid #ffffff12;color:var(--muted);font-size:12px;text-align:center;line-height:1.8}
-.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:15px;background:#000c;z-index:10;backdrop-filter:blur(7px)}.modal.open{display:flex}
-.dialog{width:min(440px,100%);max-height:92vh;overflow:auto;background:linear-gradient(150deg,#193239,#102027);border:1px solid #416a68;border-radius:22px;padding:21px;box-shadow:0 24px 80px #000b}
-.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.dialog h2{font-size:21px}.close{width:36px;height:36px;flex:none;border:1px solid #3b555a;border-radius:10px;background:#20383e;color:white;font-size:22px}
-.summary{background:#0b191e;border:1px solid #263f45;border-radius:13px;padding:13px;margin:15px 0}.summary div{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-size:13px}.summary b{color:var(--mint);text-align:right}
-.choices{display:grid;gap:10px;margin:12px 0 15px}.choice{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:14px;border:1px solid #2b4a51;border-radius:13px;background:#11252b;color:white;transition:border-color .15s,background .15s}.choice.selected{border-color:var(--mint);background:#1b3d3b;box-shadow:0 0 0 2px #78ead81c}.choice>span:first-child{font-size:21px}.choice b{font-size:14px}.choice small{display:block;color:var(--muted);font-size:11px}.choice .tick{margin-left:auto;color:var(--mint);opacity:0}.choice.selected .tick{opacity:1}
-.primary:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}.details{margin:13px 0;padding:14px;border-radius:13px;border:1px solid #416a68;background:#163331;font-size:13px}.details p{color:#d1e0df;line-height:1.6}.secondary{width:100%;margin-top:9px;border:1px solid #3b555a;border-radius:11px;padding:12px;background:#20383e;color:white;font-weight:750}.secondary:hover{background:#29464d}
-.note{font-size:11px;color:var(--muted);margin:12px 0;line-height:1.6}.qr{display:block;width:180px;height:180px;object-fit:contain;background:white;padding:8px;border-radius:10px;margin:13px auto}.card-number{font-size:18px;font-weight:900;letter-spacing:1px;text-align:center;margin:13px}
-[hidden]{display:none!important}
-@media(max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:48px 0 30px}}
-@media(max-width:460px){.wrap{padding:0 15px}header{height:66px}.hero{padding:39px 0 24px}h1{font-size:39px;letter-spacing:-1.5px}.intro{font-size:14px}.grid{gap:9px}.pack{min-height:178px;padding:14px;border-radius:16px}.amount{font-size:22px}.price{font-size:19px;margin:11px 0 13px}.buy{font-size:13px;padding:11px 7px}.custom{grid-template-columns:1fr;padding:16px;gap:12px}.total{padding:2px 0}.dialog{padding:16px;border-radius:18px}section{padding:23px 0 30px}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header><div class="brand">⭐ STAR <span>MARKET</span></div><a href="#catalog">Каталог ↓</a></header>
-<main>
-<div class="hero"><div class="tag">TELEGRAM STARS</div><h1>Звёзды для Telegram<br><span>по понятной цене</span></h1><p class="intro">Выбери количество, проверь стоимость и оформи заявку. Выбери пакет, проверь цену и отправь заявку — всё просто.</p><div class="rate">1 ⭐ = 1,40 ₽</div></div>
-<section id="catalog"><h2>Выбери количество звёзд</h2><p class="hint">Готовые пакеты с уже рассчитанной стоимостью.</p><div class="grid" id="packs"></div></section>
-<section><h2>Своё количество</h2><p class="hint">Укажи любое число от 1 до 1 000 000 звёзд.</p><div class="custom"><div><label for="customAmount">Количество звёзд</label><input id="customAmount" type="number" min="1" max="1000000" value="100" inputmode="numeric"></div><div class="total"><small>Предварительная стоимость</small><strong id="customCost">140,00 ₽</strong></div><button class="buy" id="customBuy">Оформить</button></div></section>
-</main>
-<footer>STAR MARKET · Оформление заявок на Telegram Stars<br>Перед оплатой согласуй детали с продавцом.</footer>
-</div>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="dialog">
-<div class="dialog-head"><h2 id="modalTitle">Оформление заказа</h2><button class="close" id="close" aria-label="Закрыть">×</button></div>
-<div class="summary"><div><span>Количество</span><b id="sumAmount">100 ⭐</b></div><div><span>Стоимость</span><b id="sumPrice">140,00 ₽</b></div></div>
-<div id="stagePayment"><label>Выбери способ оплаты</label><div class="choices"><button class="choice" data-method="СБП"><span>↗️</span><span><b>СБП</b><small>Через страницу Ozon Банка</small></span><span class="tick">✓</span></button><button class="choice" data-method="Банковская карта"><span>💳</span><span><b>Банковская карта</b><small>Перевод на карту</small></span><span class="tick">✓</span></button></div><button class="primary" id="continue" disabled>Продолжить</button></div>
-<div id="stageForm" hidden><label for="tgUser">Твой Telegram username</label><input id="tgUser" placeholder="@username" autocomplete="off"><div class="details" id="paymentDetails"></div><p class="note">Сначала отправь заявку продавцу и уточни сумму. Переводи деньги только после проверки реквизитов.</p><button class="primary" id="copyOrder">Скопировать заявку</button><button class="secondary" id="back">Назад</button></div>
-<button class="secondary" id="cancel">Закрыть</button>
-</div></div>
+:root{color-scheme:dark;--bg:#081216;--panel:#13272d;--line:#2c4b51;--mint:#78ead8;--text:#f4fbfa;--muted:#a9bec2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#174b49 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}.wrap{width:min(1000px,100%);margin:auto;padding:0 20px}
+header{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{font-weight:950;letter-spacing:.8px}.brand span{color:var(--mint)}header a,.support{color:#082823;text-decoration:none;font-weight:900;background:linear-gradient(120deg,#a5f5e8,#5bd3c0);padding:10px 15px;border-radius:30px}
+.hero{text-align:center;padding:65px 0 42px}.tag{display:inline-block;padding:7px 13px;border:1px solid #477d75;border-radius:30px;background:#163b39;color:#b9fff2;font-size:11px;font-weight:850;letter-spacing:1.2px}h1{font-size:clamp(38px,6vw,64px);line-height:1.05;letter-spacing:-2px;margin:20px 0 14px}h1 span{color:var(--mint)}.intro{max-width:530px;margin:auto;color:#c1d2d4;line-height:1.75}
+section{padding:24px 0 38px}h2{font-size:27px;margin:0 0 5px}.hint{color:var(--muted);font-size:13px;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.gift{display:flex;flex-direction:column;min-height:220px;padding:20px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(150deg,#193239,#102027);box-shadow:0 12px 30px #0002}.gift .emoji{font-size:38px;margin-bottom:12px}.gift h3{margin:0;font-size:18px}.gift p{color:var(--muted);font-size:13px;line-height:1.6;margin:7px 0 16px}.price{color:var(--mint);font-weight:900;margin-top:auto;margin-bottom:13px}.buy,.primary{border:0;border-radius:12px;padding:13px;background:linear-gradient(120deg,#a5f5e8,#5bd3c0);color:#082823;font-weight:900;cursor:pointer;width:100%}.buy:hover,.primary:hover{filter:brightness(1.07)}
+.info{border:1px solid var(--line);background:#12272d;border-radius:16px;padding:17px;color:#c4d6d8;font-size:13px;line-height:1.7}footer{text-align:center;padding:25px 0 38px;border-top:1px solid #ffffff12;color:var(--muted);font-size:12px}
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:15px;background:#000c;z-index:10;backdrop-filter:blur(7px)}.modal.open{display:flex}.dialog{width:min(440px,100%);max-height:92vh;overflow:auto;background:linear-gradient(150deg,#193239,#102027);border:1px solid #416a68;border-radius:22px;padding:21px}.head{display:flex;justify-content:space-between;align-items:center}.head h2{font-size:21px}.close{background:#20383e;border:1px solid #3b555a;color:white;border-radius:10px;width:36px;height:36px;font-size:22px;cursor:pointer}
+.summary,.details{background:#0b191e;border:1px solid #263f45;border-radius:13px;padding:14px;margin:15px 0}.summary{display:flex;justify-content:space-between;gap:12px}.summary b{color:var(--mint)}label{display:block;color:#b9cbce;font-size:12px;font-weight:700;margin:12px 0 7px}input{width:100%;background:#0b191e;border:1px solid #35555d;border-radius:11px;padding:13px;color:white;font:inherit;outline:none}input:focus{border-color:var(--mint)}.choices{display:grid;gap:9px;margin:12px 0 15px}.choice{width:100%;padding:14px;text-align:left;border:1px solid var(--line);border-radius:13px;background:#11252b;color:white;cursor:pointer}.choice.selected{border-color:var(--mint);background:#1b3d3b}.choice small{display:block;color:var(--muted)}.primary:disabled{opacity:.4;cursor:not-allowed}.secondary{width:100%;margin-top:9px;border:1px solid #3b555a;border-radius:11px;padding:12px;background:#20383e;color:white;font-weight:750;cursor:pointer}.note{font-size:11px;color:var(--muted);line-height:1.6}[hidden]{display:none!important}
+.support{position:fixed;right:18px;bottom:18px;z-index:8;box-shadow:0 10px 28px #0007}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:45px 0 30px}}@media(max-width:460px){.wrap{padding:0 15px}.grid{gap:9px}.gift{padding:14px;min-height:220px}.hero{padding:38px 0 25px}h1{font-size:39px}.gift h3{font-size:16px}.dialog{padding:16px}}
+</style></head><body><div class="wrap">
+<header><div class="brand">🎁 STAR <span>MARKET</span></div><a href="#catalog">Каталог ↓</a></header>
+<main><div class="hero"><div class="tag">TELEGRAM GIFTS</div><h1>Подарки для Telegram<br><span>в пару нажатий</span></h1><p class="intro">Выбери подарок, оставь свой Telegram и отправь заявку. Мы уточним наличие, стоимость и способ передачи перед оплатой.</p></div>
+<section id="catalog"><h2>Каталог подарков</h2><p class="hint">Выбери категорию — точная цена зависит от подарка и его наличия.</p><div class="grid" id="gifts">
+<article class="gift"><div class="emoji">🌹</div><h3>Розы и цветы</h3><p>Красивые подарки для приятного сюрприза.</p><div class="price">Цена по запросу</div><button class="buy" data-gift="Розы и цветы">Выбрать</button></article>
+<article class="gift"><div class="emoji">🎂</div><h3>Праздничные</h3><p>Подарки для дня рождения и особых случаев.</p><div class="price">Цена по запросу</div><button class="buy" data-gift="Праздничные подарки">Выбрать</button></article>
+<article class="gift"><div class="emoji">💝</div><h3>Романтические</h3><p>Милые подарки для близких людей.</p><div class="price">Цена по запросу</div><button class="buy" data-gift="Романтические подарки">Выбрать</button></article>
+<article class="gift"><div class="emoji">⭐</div><h3>Редкие и коллекционные</h3><p>Коллекционные подарки Telegram. Наличие уточняется.</p><div class="price">Цена по запросу</div><button class="buy" data-gift="Редкие и коллекционные">Выбрать</button></article>
+<article class="gift"><div class="emoji">🎁</div><h3>Обычные подарки</h3><p>Популярные подарки на каждый день.</p><div class="price">Цена по запросу</div><button class="buy" data-gift="Обычные подарки">Выбрать</button></article>
+<article class="gift"><div class="emoji">✨</div><h3>Другие подарки</h3><p>Не нашёл нужный? Напиши, что хочешь получить.</p><div class="price">Уточним в чате</div><button class="buy" data-gift="Другой подарок">Выбрать</button></article>
+</div></section>
+<section><h2>Как это работает</h2><div class="info">1. Выбираешь категорию подарка.<br>2. Оставляешь свой Telegram username и пожелания.<br>3. Получаешь в Telegram подтверждение наличия и точной цены.<br>4. Оплачиваешь только после согласования заказа.</div></section></main>
+<footer>STAR MARKET · Telegram Gifts<br>Подарки и стоимость подтверждаются продавцом перед оплатой.</footer></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="dialog"><div class="head"><h2>Заявка на подарок</h2><button class="close" id="close" aria-label="Закрыть">×</button></div><div class="summary"><span>Выбранный подарок</span><b id="chosen">—</b></div><label for="tg">Твой Telegram username</label><input id="tg" placeholder="@username" autocomplete="off"><label for="wish">Пожелания (необязательно)</label><input id="wish" placeholder="Например, конкретный подарок"><div class="details">Отправим заявку продавцу в Telegram. Он сообщит точную цену и наличие.</div><button class="primary" id="send">Отправить заявку в Telegram</button><button class="secondary" id="cancel">Закрыть</button></div></div>
 <script>
-const RATE=1.4, SBP_URL='https://finance.ozon.ru/apps/sbp/ozonbankpay/01a2be1e-f63a-7cc5-bf18-1a3fd3076df3', CARD='2204 3213 0776 5701';
-const $=id=>document.getElementById(id);
-const money=n=>(n*RATE).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₽';
-const fmt=n=>Math.floor(n).toLocaleString('ru-RU');
-let amount=0,method='';
-const packages=[50,100,250,500,1000,2500,5000,10000];
-$('packs').innerHTML=packages.map((n,i)=>'<article class="pack '+(i===1?'featured':'')+'"><div class="amount">'+fmt(n)+' ⭐</div><div class="unit">Telegram Stars</div><div class="price">'+money(n)+'</div><button class="buy" data-amount="'+n+'">Купить</button></article>').join('');
-function openOrder(n){if(!Number.isSafeInteger(n)||n<1||n>1000000){alert('Укажи количество от 1 до 1 000 000.');return}amount=n;method='';$('sumAmount').textContent=fmt(n)+' ⭐';$('sumPrice').textContent=money(n);$('stagePayment').hidden=false;$('stageForm').hidden=true;$('continue').disabled=true;document.querySelectorAll('.choice').forEach(b=>b.classList.remove('selected'));$('modal').classList.add('open');document.body.style.overflow='hidden'}
-function closeOrder(){$('modal').classList.remove('open');document.body.style.overflow=''}
-document.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>{method=b.dataset.method;document.querySelectorAll('.choice').forEach(x=>x.classList.toggle('selected',x===b));$('continue').disabled=false}));
-$('packs').addEventListener('click',e=>{const b=e.target.closest('[data-amount]');if(b)openOrder(Number(b.dataset.amount))});
-$('customAmount').addEventListener('input',()=>{const n=Math.max(0,Math.floor(Number($('customAmount').value)||0));$('customCost').textContent=money(n)});
-$('customBuy').addEventListener('click',()=>openOrder(Number($('customAmount').value)));
-$('continue').addEventListener('click',()=>{if(!method)return;$('stagePayment').hidden=true;$('stageForm').hidden=false;const box=$('paymentDetails');if(method==='СБП'){box.innerHTML='<b>Оплата через СБП</b><p>Открой страницу Ozon Банка. Перед переводом проверь получателя и сумму.</p><img class="qr" alt="QR-код оплаты" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(SBP_URL)+'"><button class="secondary" id="openSbp">Открыть оплату ↗</button>'; $('openSbp').addEventListener('click',()=>window.open(SBP_URL,'_blank','noopener'))}else{box.innerHTML='<b>Перевод на банковскую карту</b><div class="card-number">'+CARD+'</div><button class="secondary" id="copyCard">Скопировать номер карты</button><p>Перед переводом сверь реквизиты с продавцом.</p>';$('copyCard').addEventListener('click',()=>copyText(CARD.replaceAll(' ',''),'Номер карты скопирован'))}});
-$('back').addEventListener('click',()=>{$('stageForm').hidden=true;$('stagePayment').hidden=false});
-$('copyOrder').textContent='Отправить заявку в Telegram';$('copyOrder').addEventListener('click',()=>{const user=$('tgUser').value.trim().replace(/^@/,'');if(!/^[a-zA-Z0-9_]{5,32}$/.test(user)){alert('Введи корректный Telegram username (5–32 символа).');return}const msg='Здравствуйте! Заявка STAR MARKET\nМой Telegram: @'+user+'\nКоличество: '+fmt(amount)+' ⭐\nСтоимость: '+money(amount)+'\nСпособ оплаты: '+method;window.location.href='https://t.me/PAVEL_DuROv014?text='+encodeURIComponent(msg)});
-function copyText(value,message){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(value).then(()=>alert(message)).catch(()=>window.prompt('Скопируй текст:',value))}else window.prompt('Скопируй текст:',value)}
-$('close').addEventListener('click',closeOrder);$('cancel').addEventListener('click',closeOrder);$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeOrder()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOrder()});
-</script>
-
-<a class="support-fab" href="https://t.me/PAVEL_DuROv014" target="_blank" rel="noopener" aria-label="Написать в поддержку STAR MARKET"><span class="support-icon">✉</span><span>Поддержка</span></a>
-<style>
-.support-fab{position:fixed;right:20px;bottom:20px;z-index:8;display:flex;align-items:center;gap:9px;padding:13px 18px;border:1px solid #78ead8;border-radius:999px;background:linear-gradient(120deg,#a5f5e8,#5bd3c0);color:#082823;text-decoration:none;font-size:14px;font-weight:900;box-shadow:0 10px 28px #0007;transition:transform .18s,filter .18s}
-.support-fab:hover{transform:translateY(-3px);filter:brightness(1.06)}.support-icon{font-size:17px}
-@media(max-width:460px){.support-fab{right:13px;bottom:13px;padding:12px 15px;font-size:13px}}
-</style>
-
-</body></html>
+const modal=document.getElementById('modal');let selected='';
+function openGift(name){selected=name;document.getElementById('chosen').textContent=name;document.getElementById('tg').value='';document.getElementById('wish').value='';modal.classList.add('open');document.body.style.overflow='hidden'}
+function closeGift(){modal.classList.remove('open');document.body.style.overflow=''}
+document.getElementById('gifts').addEventListener('click',e=>{const b=e.target.closest('[data-gift]');if(b)openGift(b.dataset.gift)});
+document.getElementById('send').addEventListener('click',()=>{const user=document.getElementById('tg').value.trim().replace(/^@/,'');if(!/^[a-zA-Z0-9_]{5,32}$/.test(user)){alert('Введи корректный Telegram username (5–32 символа).');return}const wish=document.getElementById('wish').value.trim();const msg='Здравствуйте! Заявка STAR MARKET — Telegram Gifts\nМой Telegram: @'+user+'\nПодарок: '+selected+'\nПожелания: '+(wish||'нет')+'\nПрошу уточнить наличие и стоимость.';window.location.href='https://t.me/PAVEL_DuROv014?text='+encodeURIComponent(msg)});
+document.getElementById('close').addEventListener('click',closeGift);document.getElementById('cancel').addEventListener('click',closeGift);modal.addEventListener('click',e=>{if(e.target===modal)closeGift()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGift()});
+</script></body></html>
