@@ -135,7 +135,7 @@ function closeWithdrawPayment(){$('withdrawPayOverlay').classList.remove('open')
 const catalog=[{id:'pro',name:'Pro',power:'150 TH/s',price:2500,rate:10,emoji:'🟡',discount:'Больше добычи',desc:'Автоматически добывает 10 ⭐ в минуту.'},{id:'ultra',name:'Ultra',power:'350 TH/s',price:10000,rate:30,emoji:'🔴',discount:'Мощный',desc:'Автоматически добывает 30 ⭐ в минуту.'},{id:'epic',name:'Epic',power:'700 TH/s',price:40000,rate:80,emoji:'🟣',discount:'Эпический',desc:'Автоматически добывает 80 ⭐ в минуту.'},{id:'mythic',name:'Mythic',power:'1500 TH/s',price:150000,rate:200,emoji:'🌟',discount:'Легендарный',desc:'Автоматически добывает 200 ⭐ в минуту.'}];
 let state={balance:0,earned:0,runs:0,active:null,activeMiners:[],history:[],withdrawals:[],tasks:{},daily:'',tapDate:'',taps:0,dailyClaims:0};
 const $=id=>document.getElementById(id);
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object'){state={...state,...s};if(!Array.isArray(state.history))state.history=[];if(!Array.isArray(state.withdrawals))state.withdrawals=[];if(!state.tasks||typeof state.tasks!=='object')state.tasks={};state.dailyClaims=Number(state.dailyClaims)||0;if(!Array.isArray(state.activeMiners))state.activeMiners=state.active?[state.active]:[];state.active=null;}}catch(e){console.warn('Save read error',e);}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object'){state={...state,...s};if(!Array.isArray(state.history))state.history=[];if(!Array.isArray(state.withdrawals))state.withdrawals=[];if(!state.tasks||typeof state.tasks!=='object')state.tasks={};state.dailyClaims=Number(state.dailyClaims)||0;if(!Array.isArray(state.activeMiners)||(!state.activeMiners.length&&state.active))state.activeMiners=state.active?[state.active]:[];state.active=null;}}catch(e){console.warn('Save read error',e);}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){console.warn('Save error',e);}}
 function fmt(n){return Math.max(0,Math.floor(Number(n)||0)).toLocaleString('ru-RU');}
 function activeMiner(){const a=state.activeMiners[0];return a?catalog.find(x=>x.id===a.type):null;}
@@ -184,5 +184,5 @@ if(secretLogo){
   }
  });
 }
-load();syncTapDay();render();updateWithdrawCost();setInterval(()=>{if(state.active)render();},1000);
+load();syncTapDay();render();updateWithdrawCost();setInterval(()=>{if(state.activeMiners&&state.activeMiners.length)render();},1000);
 </script></body></html>
