@@ -37,7 +37,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 input,select{background:#111c22;border:1px solid #354951;border-radius:13px;transition:border-color .18s,box-shadow .18s}
 input:focus,select:focus{border-color:#69d8c8;box-shadow:0 0 0 3px #69d8c820}
 .rate,.eyebrow{background:#1b3538;border-color:#3b716d;color:#c8f7ef}
-.orb{background:radial-gradient(circle at 35% 25%,#d9fff6,#81dfd0 35%,#287d78 70%,#173b3d);box-shadow:0 0 85px #42c8b744,inset -20px -25px 55px #173b3d}
+.orb{background:transparent;box-shadow:none;width:min(360px,76vw);aspect-ratio:1}
 .orb:before{border-color:#cffff055}.orb:after{border-color:#cffff022}
 .float{background:#1b2b32;border-color:#3c6465}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
@@ -45,11 +45,11 @@ input:focus,select:focus{border-color:#69d8c8;box-shadow:0 0 0 3px #69d8c820}
 
 .star-img{width:1.12em;height:1.12em;object-fit:contain;vertical-align:-.18em;display:inline-block;mix-blend-mode:darken}
 .logo .star-img{width:25px;height:25px;vertical-align:middle}
-.orb .star-img{width:clamp(110px,18vw,150px);height:clamp(110px,18vw,150px);object-fit:contain;clip-path:polygon(50% 28%,56% 40%,72% 43%,62% 51%,64% 69%,50% 62%,36% 69%,38% 51%,28% 43%,44% 40%);filter:drop-shadow(0 12px 12px #164b4866)}
+.orb .star-img{display:block;width:clamp(170px,30vw,260px);height:auto;max-width:100%;object-fit:contain;clip-path:none;mix-blend-mode:normal;filter:drop-shadow(0 14px 18px #0007)}
 .stars .star-img{width:23px;height:23px}
 .ico .star-img{width:27px;height:27px}
 .footer .star-img{width:19px;height:19px}
-@media(max-width:480px){.orb .star-img{width:90px;height:90px}}
+@media(max-width:820px){.orb{width:min(310px,78vw)}}@media(max-width:480px){.orb{width:min(270px,76vw)}.orb .star-img{width:clamp(175px,55vw,230px);height:auto}}
 </style>
 </head>
 <body>
