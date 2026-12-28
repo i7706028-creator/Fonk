@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STAR MINER</title>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#121a2b;--panel2:#19243a;--text:#f4f6ff;--muted:#9ba8c4;--gold:#ffd76a;--blue:#79aaff;--green:#62e6ad}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1a2c50 0,#090d18 55%);color:var(--text);font:16px system-ui,Arial,sans-serif;min-height:100vh}
+main{width:min(920px,100%);margin:auto;padding:28px 16px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-weight:900;letter-spacing:2px;font-size:20px}.tag{color:var(--muted);font-size:13px}
+.balance{margin:24px 0;padding:24px;border:1px solid #344565;border-radius:24px;background:linear-gradient(130deg,#1d2c49,#121a2b);text-align:center;box-shadow:0 15px 50px #0005}.balance small{color:var(--muted)}.amount{font-size:clamp(38px,9vw,62px);font-weight:900;color:var(--gold);line-height:1.2}.star{color:var(--gold)}
+h2{font-size:20px;margin:26px 0 12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat,.card{background:var(--panel);border:1px solid #263550;border-radius:18px;padding:16px}.stat b{display:block;font-size:20px}.stat span{font-size:12px;color:var(--muted)}
+.minebox{margin-top:20px;padding:18px;border-radius:20px;background:#111b2d;border:1px solid #293b5c}.minehead{display:flex;justify-content:space-between;gap:12px;align-items:center}.progress{height:10px;background:#26344d;border-radius:99px;overflow:hidden;margin:14px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,#6f9fff,#6de4c0);transition:width .3s}.muted{color:var(--muted);font-size:13px}.btn{border:0;border-radius:13px;padding:12px 17px;font-weight:800;cursor:pointer;background:linear-gradient(120deg,#ffd76a,#ffb84d);color:#251b06}.btn:disabled{opacity:.45;cursor:not-allowed}.btn.secondary{background:#263957;color:#eaf1ff}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.card{display:flex;flex-direction:column;gap:9px}.card .emoji{font-size:32px}.card h3{margin:0}.card p{margin:0;color:var(--muted);font-size:13px;flex:1}.price{font-weight:800;color:var(--gold)}.owned{font-size:13px;color:var(--green)}.notice{margin-top:18px;color:var(--muted);font-size:12px;text-align:center}.empty{color:var(--muted);padding:16px;text-align:center}
+@media(max-width:480px){main{padding:18px 12px 40px}.stats{gap:7px}.stat{padding:12px 8px}.stat b{font-size:17px}.stat span{font-size:11px}}
+</style>
+</head>
+<body><main>
+<header class="top"><div><div class="brand">✦ STAR MINER</div><div class="tag">Майнинг игровых звёзд</div></div><div class="tag">Сохраняется автоматически</div></header>
+<section class="balance"><small>ТВОЙ БАЛАНС</small><div class="amount"><span id="balance">0</span> <span class="star">⭐</span></div><div class="muted">Зарабатывай звёзды с помощью майнеров</div></section>
+<section class="stats">
+<div class="stat"><b id="totalRate">0 ⭐</b><span>В минуту</span></div>
+<div class="stat"><b id="minersCount">0</b><span>Майнеров</span></div>
+<div class="stat"><b id="cycles">0</b><span>Получено наград</span></div>
+</section>
+<h2>⛏️ Мои майнеры</h2><section id="miners"><div class="empty">Загружаем майнеры…</div></section>
+<h2>🛒 Магазин майнеров</h2><section class="grid" id="shop"></section>
+<div class="notice">Это игровая валюта STAR MINER. Звёзды не являются реальными Telegram Stars и не имеют денежной стоимости.</div>
+</main>
+<script>
+const catalog=[
+{id:'starter',name:'Новичок',emoji:'🪨',rate:1,price:0,desc:'Простой майнер для старта.'},
+{id:'plus',name:'Улучшенный',emoji:'⛏️',rate:3,price:100,desc:'Добывает втрое больше звёзд.'},
+{id:'gold',name:'Золотой',emoji:'🥇',rate:7,price:500,desc:'Мощный майнер для быстрого роста.'},
+{id:'legend',name:'Легендарный',emoji:'💎',rate:15,price:1500,desc:'Максимальная мощность добычи.'}
+];
+const KEY='starMinerSaveV1';
+let state={balance:0,cycles:0,miners:[]};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){console.error('Не удалось сохранить:',e);}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object'){state={balance:Number(s.balance)||0,cycles:Number(s.cycles)||0,miners:Array.isArray(s.miners)?s.miners:[]};}}catch(e){console.error('Ошибка загрузки:',e);}}
+function fmt(n){return Math.floor(n).toLocaleString('ru-RU');}
+function buy(id){const item=catalog.find(x=>x.id===id);if(!item)return;if(state.balance<item.price){alert('Не хватает звёзд!');return;}state.balance-=item.price;state.miners.push({uid:Date.now()+Math.random(),type:id,started:Date.now(),claimed:false});save();render();}
+function claim(uid){const m=state.miners.find(x=>String(x.uid)===String(uid));if(!m)return;const item=catalog.find(x=>x.id===m.type);if(!item)return;const elapsed=Date.now()-m.started;const cycles=Math.floor(elapsed/900000);if(cycles<1)return;const reward=cycles*15*item.rate;state.balance+=reward;state.cycles+=cycles;m.started+=cycles*900000;save();render();}
+function render(){
+document.getElementById('balance').textContent=fmt(state.balance);
+const rate=state.miners.reduce((a,m)=>a+(catalog.find(x=>x.id===m.type)?.rate||0),0);
+document.getElementById('totalRate').textContent=fmt(rate)+' ⭐';
+document.getElementById('minersCount').textContent=state.miners.length;
+document.getElementById('cycles').textContent=fmt(state.cycles);
+const root=document.getElementById('miners');
+if(!state.miners.length)root.innerHTML='<div class="empty">У тебя пока нет майнеров. Забери бесплатного новичка в магазине 👇</div>';
+else root.innerHTML=state.miners.map(m=>{const item=catalog.find(x=>x.id===m.type);if(!item)return '';const elapsed=Math.max(0,Date.now()-m.started);const progress=Math.min(100,elapsed/900000*100);const ready=elapsed>=900000;const remaining=Math.max(0,900000-elapsed);const reward=Math.floor(elapsed/900000)*15*item.rate;return '<article class="minebox"><div class="minehead"><div><b>'+item.emoji+' '+item.name+'</b><div class="muted">'+item.rate+' ⭐/мин</div></div><button class="btn" '+(!ready?'disabled':'')+' onclick="claim(\''+m.uid+'\')">'+(ready?'Забрать '+fmt(reward)+' ⭐':'Майнинг…')+'</button></div><div class="progress"><div class="bar" style="width:'+progress+'%"></div></div><div class="muted">'+(ready?'Награда готова!': 'До награды: '+Math.floor(remaining/60000)+' мин '+Math.floor(remaining%60000/1000)+' сек')+'</div></article>';}).join('');
+document.getElementById('shop').innerHTML=catalog.map(x=>{const owned=state.miners.filter(m=>m.type===x.id).length;return '<article class="card"><div class="emoji">'+x.emoji+'</div><h3>'+x.name+'</h3><p>'+x.desc+'</p><div class="price">'+(x.price?fmt(x.price)+' ⭐':'Бесплатно')+'</div><div class="owned">Куплено: '+owned+' · '+x.rate+' ⭐/мин</div><button class="btn '+(x.price?'secondary':'')+'" onclick="buy(\''+x.id+'\')">'+(x.price?'Купить':'Получить бесплатно')+'</button></article>';}).join('');
+}
+load();if(!state.miners.some(m=>m.type==='starter')){state.miners.push({uid:Date.now(),type:'starter',started:Date.now()});save();}
+render();setInterval(render,1000);
+</script></body></html>
