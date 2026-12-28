@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11101a"><title>STAR MINER — магазин Telegram Stars</title>
+<meta name="theme-color" content="#11101a"><title>STAR MARKET — магазин Telegram Stars</title>
 <style>
 :root{color-scheme:dark;--bg:#11101a;--panel:#1b1926;--line:#343044;--purple:#b99aff;--muted:#a29bad;--white:#f7f3ff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:var(--bg);color:var(--white);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:35px}
@@ -11,12 +11,12 @@
 </style>
 </head>
 <body><main class="app">
-<header class="top"><div class="brand"><div class="logo">⭐</div><div>STAR MINER<div class="tag">МАГАЗИН TELEGRAM STARS</div></div></div><div class="tag">Быстро · Просто · Выгодно</div></header>
+<header class="top"><div class="brand"><div class="logo">⭐</div><div>STAR MARKET<div class="tag">МАГАЗИН TELEGRAM STARS</div></div></div><div class="tag">Быстро · Просто · Выгодно</div></header>
 <section class="hero"><div class="star">⭐</div><h1>Покупай звёзды<br>по выгодной цене</h1><p>Выбирай нужное количество Telegram Stars и оформляй заявку всего за пару нажатий.</p><div class="rate">1 ⭐ = 1,23 ₽</div></section>
 <section class="section"><h2>Популярные пакеты</h2><p class="sub">Выбери пакет — стоимость рассчитается автоматически.</p><div class="grid" id="packs"></div></section>
 <section class="section"><h2>Своё количество</h2><p class="sub">Укажи любое количество звёзд.</p><div class="custom"><label class="label" for="customAmount">Количество звёзд</label><input id="customAmount" type="number" min="1" step="1" value="100" inputmode="numeric"><div class="estimate"><span>К оплате</span><strong id="customCost">123,00 ₽</strong></div><button class="btn" onclick="openOrder(Number(document.getElementById('customAmount').value))">Оформить заказ</button></div></section>
-<section class="section"><h2>Почему STAR MINER?</h2><div class="benefits"><div class="benefit"><b>💜</b>Понятные цены</div><div class="benefit"><b>⚡</b>Простая заявка</div><div class="benefit"><b>⭐</b>Любое количество</div></div></section>
-<footer class="foot">STAR MINER · Магазин Telegram Stars<br>Telegram Stars — цифровой товар Telegram.</footer>
+<section class="section"><h2>Почему STAR MARKET?</h2><div class="benefits"><div class="benefit"><b>💜</b>Понятные цены</div><div class="benefit"><b>⚡</b>Простая заявка</div><div class="benefit"><b>⭐</b>Любое количество</div></div></section>
+<footer class="foot">STAR MARKET · Магазин Telegram Stars<br>Telegram Stars — цифровой товар Telegram.</footer>
 </main>
 <div class="modal" id="orderModal" role="dialog" aria-modal="true"><div class="dialog"><button class="close" onclick="closeOrder()" aria-label="Закрыть">×</button><h2>Оформление заказа ⭐</h2><p>Проверь заказ и укажи свой Telegram username.</p><div class="summary"><div><span>Количество</span><b id="orderStars">100 ⭐</b></div><div><span>Стоимость</span><b id="orderCost">123,00 ₽</b></div></div><label class="label" for="tgUser">Твой Telegram username</label><input id="tgUser" placeholder="@username" autocomplete="off"><div class="notice">После нажатия сформируется текст заявки. Отправь его продавцу для уточнения оплаты и получения звёзд. Автоматическая оплата и выдача на сайте пока не подключены.</div><button class="btn" onclick="copyOrder()">Скопировать заявку</button><button class="btn secondary" style="margin-top:9px" onclick="closeOrder()">Отмена</button></div></div>
 <script>
@@ -28,6 +28,6 @@ document.getElementById('packs').innerHTML=packages.map((n,i)=>'<article class="
 document.getElementById('customAmount').addEventListener('input',e=>{const n=Math.max(0,Math.floor(Number(e.target.value)||0));document.getElementById('customCost').textContent=money(n)});
 function openOrder(n){if(!Number.isSafeInteger(n)||n<1||n>1000000){alert('Укажи количество от 1 до 1 000 000 звёзд.');return}chosen=n;document.getElementById('orderStars').textContent=fmt(n)+' ⭐';document.getElementById('orderCost').textContent=money(n);document.getElementById('orderModal').classList.add('open');document.body.style.overflow='hidden'}
 function closeOrder(){document.getElementById('orderModal').classList.remove('open');document.body.style.overflow=''}
-function copyOrder(){const user=document.getElementById('tgUser').value.trim().replace(/^@/,'');if(!/^[a-zA-Z0-9_]{5,32}$/.test(user)){alert('Введи корректный Telegram username (5–32 символа).');return}const msg='Заявка STAR MINER\nTelegram: @'+user+'\nКоличество: '+fmt(chosen)+' ⭐\nК оплате: '+money(chosen);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(msg).then(()=>alert('Заявка скопирована! Отправь её продавцу в Telegram.')).catch(()=>window.prompt('Скопируй заявку:',msg))}else{window.prompt('Скопируй заявку:',msg)}}
+function copyOrder(){const user=document.getElementById('tgUser').value.trim().replace(/^@/,'');if(!/^[a-zA-Z0-9_]{5,32}$/.test(user)){alert('Введи корректный Telegram username (5–32 символа).');return}const msg='Заявка STAR MARKET\nTelegram: @'+user+'\nКоличество: '+fmt(chosen)+' ⭐\nК оплате: '+money(chosen);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(msg).then(()=>alert('Заявка скопирована! Отправь её продавцу в Telegram.')).catch(()=>window.prompt('Скопируй заявку:',msg))}else{window.prompt('Скопируй заявку:',msg)}}
 document.getElementById('orderModal').addEventListener('click',e=>{if(e.target.id==='orderModal')closeOrder()});
 </script></body></html>
