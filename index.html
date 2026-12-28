@@ -73,4 +73,12 @@ $('copyOrder').addEventListener('click',()=>{const user=$('tgUser').value.trim()
 function copyText(value,message){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(value).then(()=>alert(message)).catch(()=>window.prompt('Скопируй текст:',value))}else window.prompt('Скопируй текст:',value)}
 $('close').addEventListener('click',closeOrder);$('cancel').addEventListener('click',closeOrder);$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeOrder()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOrder()});
 </script>
+
+<a class="support-fab" href="https://t.me/PAVEL_DuROv014" target="_blank" rel="noopener" aria-label="Написать в поддержку STAR MARKET"><span class="support-icon">✉</span><span>Поддержка</span></a>
+<style>
+.support-fab{position:fixed;right:20px;bottom:20px;z-index:8;display:flex;align-items:center;gap:9px;padding:13px 18px;border:1px solid #78ead8;border-radius:999px;background:linear-gradient(120deg,#a5f5e8,#5bd3c0);color:#082823;text-decoration:none;font-size:14px;font-weight:900;box-shadow:0 10px 28px #0007;transition:transform .18s,filter .18s}
+.support-fab:hover{transform:translateY(-3px);filter:brightness(1.06)}.support-icon{font-size:17px}
+@media(max-width:460px){.support-fab{right:13px;bottom:13px;padding:12px 15px;font-size:13px}}
+</style>
+
 </body></html>
