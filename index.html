@@ -70,6 +70,17 @@ body.wallet-open .top-right .pill:nth-child(2){display:none}
 #walletPage .hero .rig{height:190px!important;max-width:300px;transform:scale(.76);transform-origin:top center;margin:0 auto -42px}
 .nav .ico{background:transparent!important;box-shadow:none!important}
 .nav button.active .ico{background:#30283e!important}
+
+/* Убираем синий системный квадрат/подсветку при касании на телефонах */
+*,
+*::before,
+*::after {
+  -webkit-tap-highlight-color: transparent;
+}
+button, a, [role="button"], .nav-item, .btn, .logo-mark {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
 </style></head>
 <body><main class="app">
 <header class="top"><div class="logo"><div class="logo-mark">T.</div><span>STAR MINER</span></div><div class="top-right"><span class="pill" id="level">✦ 1</span><span class="pill">💎 <span id="topBalance">0</span></span><button class="profile" onclick="showPage('wallet')">♙ Профиль</button></div></header>
