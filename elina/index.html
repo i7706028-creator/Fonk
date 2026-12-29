@@ -183,14 +183,23 @@ function countSecretTap(){secretTapCount++;clearTimeout(secretTapTimer);secretTa
 
 
 document.getElementById("ownerCancel").onclick=()=>ownerLogin.classList.add("hidden");
-let ownerSessionPassword="";\nasync function loadOwnerData(password){const response=await fetch("https://azxuofunhrncagnfmarc.supabase.co/functions/v1/elina-data",{headers:{Authorization:"Bearer "+password}});if(!response.ok)throw new Error(response.status===401?"Неверный пароль":"Не удалось загрузить ответы");renderOwner(await response.json());}\ndocument.getElementById("ownerRefresh").onclick=async()=>{const target=document.getElementById("ownerData");target.textContent="Обновляю…";try{await loadOwnerData(ownerSessionPassword)}catch(e){target.textContent=e.message||"Ошибка подключения"}};\ndocument.getElementById("ownerEnter").onclick=async()=>{
+let ownerSessionPassword="";
+async function loadOwnerData(password){
+ const response=await fetch("https://azxuofunhrncagnfmarc.supabase.co/functions/v1/elina-data",{headers:{Authorization:"Bearer "+password}});
+ if(!response.ok)throw new Error(response.status===401?"Неверный пароль":"Не удалось загрузить ответы");
+ renderOwner(await response.json());
+}
+document.getElementById("ownerRefresh").onclick=async()=>{
+ const target=document.getElementById("ownerData");target.textContent="Обновляю…";
+ try{await loadOwnerData(ownerSessionPassword)}catch(e){target.textContent=e.message||"Ошибка подключения"}
+};
+document.getElementById("ownerEnter").onclick=async()=>{
  const password=document.getElementById("ownerPin").value.trim(),error=document.getElementById("ownerError");
  if(!password){error.textContent="Введи пароль";return;}
  error.textContent="Загружаю ответы…";
  try{
-  const response=await fetch("https://azxuofunhrncagnfmarc.supabase.co/functions/v1/elina-data",{headers:{Authorization:"Bearer "+password}});
-  if(!response.ok)throw new Error(response.status===401?"Неверный пароль":"Не удалось загрузить ответы");
-  const rows=await response.json();ownerLogin.classList.add("hidden");renderOwner(rows);ownerPanel.classList.remove("hidden");
+  await loadOwnerData(password);ownerSessionPassword=password;
+  ownerLogin.classList.add("hidden");ownerPanel.classList.remove("hidden");
  }catch(e){error.textContent=e.message||"Ошибка подключения";}
 };
 document.getElementById("ownerExit").onclick=()=>ownerPanel.classList.add("hidden");
