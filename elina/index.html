@@ -166,7 +166,15 @@ const questions=[
 let index=0,answers=Array(questions.length).fill("");
 const intro=document.getElementById("intro"),quiz=document.getElementById("quiz"),done=document.getElementById("done"),reply=document.getElementById("reply"),next=document.getElementById("next");const secretNote=document.getElementById("secretNote");
 const ownerLogin=document.getElementById("ownerLogin"),ownerPanel=document.getElementById("ownerPanel");
-function renderOwner(){const saved=JSON.parse(localStorage.getItem("elina_owner_submission")||"null");document.getElementById("ownerData").textContent=saved?"Ответы Элины (сохранены в этом браузере):\\n\\n"+saved.answers.map((a,i)=>(i+1)+". "+questions[i][0]+"\n"+(a||"—")).join("\n\n")+"\n\nПодарок: "+(saved.gift||"ещё не выбран")+"\nДата: "+saved.date:"Пока ответов нет в этом браузере. Важно: ответы с другого телефона сюда автоматически не попадут — для этого нужен сервер.";
+function renderOwner(rows){
+ const target=document.getElementById("ownerData");
+ if(!rows||!rows.length){target.textContent="Пока Элина ещё не отправила ответы.";return;}
+ target.textContent=rows.map((saved,n)=>{
+  const date=new Date(saved.created_at).toLocaleString("ru-RU");
+  const answers=(saved.answers||[]).map((a,i)=>(i+1)+". "+(questions[i]?.[0]||"Вопрос")+"\n"+(a||"—")).join("\n\n");
+  return "ОТВЕТ №"+(rows.length-n)+"\n"+answers+"\n\n🎁 Подарок: "+(saved.gift_emoji||"")+" "+saved.gift_name+(saved.gift_price!==null?" — "+saved.gift_price+" ⭐":"")+"\n📅 "+date;
+ }).join("\n\n━━━━━━━━━━━━━━\n\n");
+}
 }
 let secretTapCount=0,secretTapTimer;
 function openOwnerLogin(){secretNote.classList.add("hidden");ownerLogin.classList.remove("hidden");document.getElementById("ownerPin").value="";document.getElementById("ownerError").textContent="";}
