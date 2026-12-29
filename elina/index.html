@@ -139,7 +139,8 @@ const customGift=document.getElementById("customGift");
 giftGrid.addEventListener("click",e=>{const b=e.target.closest("[data-gift]");if(!b)return;selectedGift=giftOptions[Number(b.dataset.gift)];giftGrid.querySelectorAll(".gift-option").forEach(x=>x.classList.toggle("selected",x===b));customGift.classList.toggle("hidden",selectedGift.price!==null);if(selectedGift.price===null){customGift.focus();document.getElementById("giftPicked").classList.add("hidden")}else{const picked=document.getElementById("giftPicked");picked.textContent="Твой выбор: "+selectedGift.emoji+" "+selectedGift.name+" — "+selectedGift.price+" ⭐";picked.classList.remove("hidden")}});
 function saveOwnerSubmission(){localStorage.setItem("elina_owner_submission",JSON.stringify({answers,gift:selectedGift?(selectedGift.price===null?(customGift.value.trim()||"Свой вариант"):selectedGift.emoji+" "+selectedGift.name+" — "+selectedGift.price+" ⭐"):"ещё не выбран",date:new Date().toLocaleString("ru-RU")}));}
 giftGrid.addEventListener("click",()=>saveOwnerSubmission());
-customGift.addEventListener("input",()=>saveOwnerSubmission());\ncustomGift.addEventListener("input",()=>{const picked=document.getElementById("giftPicked");if(selectedGift&&selectedGift.price===null&&customGift.value.trim()){picked.textContent="Твой выбор: 🎀 "+customGift.value.trim();picked.classList.remove("hidden")}else picked.classList.add("hidden")});
+customGift.addEventListener("input",()=>saveOwnerSubmission());
+customGift.addEventListener("input",()=>{const picked=document.getElementById("giftPicked");if(selectedGift&&selectedGift.price===null&&customGift.value.trim()){picked.textContent="Твой выбор: 🎀 "+customGift.value.trim();picked.classList.remove("hidden")}else picked.classList.add("hidden")});
 
 const questions=[
 ["Ты бы хотела как-нибудь погулять со мной?","Можно ответить честно — мне правда интересно 😊","💗"],
