@@ -70,11 +70,41 @@ body:before,body:after{opacity:.42;filter:blur(8px)}
 .toast{border-color:#f5c5e93d;box-shadow:0 18px 60px #0009,0 0 30px #d88bbd20}
 @media(max-width:420px){.intro{padding-top:28px}.envelope{width:154px;height:142px}.envelope .emoji{font-size:102px}.panel{border-radius:26px}}
 
-</style></head><body><main class="wrap">
+
+.loading-screen{position:fixed;z-index:30;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:25px;text-align:center;background:radial-gradient(ellipse at 50% 35%,#603a64 0%,#21142f 48%,#10091d 100%);transition:opacity .7s,visibility .7s}
+.loading-screen.hide{opacity:0;visibility:hidden;pointer-events:none}
+.loader-heart{font-size:64px;filter:drop-shadow(0 0 25px #ff9bc899);animation:loadBeat 1.15s ease-in-out infinite}
+.loading-title{margin-top:24px;font-size:clamp(23px,6vw,30px);font-weight:850;letter-spacing:-.7px;background:linear-gradient(100deg,#fff,#ffd0e8,#d5c5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.loading-sub{min-height:24px;margin-top:12px;color:#d4c5df;font-size:14px}
+.loading-track{width:min(270px,75vw);height:7px;margin-top:28px;border-radius:20px;background:#ffffff1a;overflow:hidden}
+.loading-fill{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#ff9bc8,#e6a8e7,#c4b1ff);box-shadow:0 0 18px #e79bdc88;transition:width .18s linear}
+.loading-percent{margin-top:10px;color:#cdbbdc;font-size:12px;font-variant-numeric:tabular-nums}
+.loading-spark{margin-top:35px;color:#f6c4e1;letter-spacing:5px;animation:twinkle 2s infinite}
+@keyframes loadBeat{0%,100%{transform:scale(1) rotate(-5deg)}50%{transform:scale(1.13) rotate(5deg)}}
+</style></head><body>
+<section class="loading-screen" id="loadingScreen">
+  <div class="loader-heart">💗</div>
+  <div class="loading-title">Готовим кое-что особенное</div>
+  <div class="loading-sub" id="loadingText">Собираем маленькие моменты…</div>
+  <div class="loading-track"><div class="loading-fill" id="loadingFill"></div></div>
+  <div class="loading-percent" id="loadingPercent">0%</div>
+  <div class="loading-spark">✦　♡　✧</div>
+</section>
+<main class="wrap">
 <section class="intro" id="intro"><div class="tag">✦ маленькое послание ✦</div><div class="envelope"><div class="halo"></div><span class="miniheart" style="top:4px;right:4px">♡</span><span class="miniheart" style="bottom:8px;left:0;animation-delay:.7s">✧</span><span class="emoji">💌</span></div><h1 class="h1">Элина,<br>это тебе</h1><p>Я хотел задать тебе несколько вопросов.<br>Ничего сложного — просто ответь честно 💗</p><p class="soft">Листай дальше, там кое-что интересное…</p><button class="start" id="start">Открыть послание <span aria-hidden="true">→</span></button><div class="tiny">сделано специально для тебя ✨</div><button class="secret-btn" id="secretOpen">✧ маленький секрет</button></section>
 <section class="panel hidden" id="quiz"><div class="paneltop"><span class="eyebrow">Вопросы для Элины</span><span class="stepchip" id="counter">1 / 5</span></div><div class="progress"><div class="bar" id="bar"></div></div><div class="qicon" id="qicon">💗</div><h2 class="question" id="question"></h2><p class="hint" id="hint"></p><textarea class="answer" id="reply" placeholder="Напиши свой ответ здесь…"></textarea><div class="actions"><button class="btn primary" id="next" disabled>Следующий вопрос →</button></div><div class="footnote">Отвечай так, как чувствуешь 🌷</div></section>
 <section class="panel finish hidden" id="done"><div class="flower">🌸</div><div class="eyebrow">послание завершено</div><h2>Спасибо за ответы, Элина! 💗</h2><p>Я посмотрю, что ты написала. Спасибо, что уделила мне время ✨</p><div id="reviews"></div><p class="endline">Буду рад как-нибудь погулять с тобой 💗</p><button class="btn primary restart" id="restart">Пройти ещё раз</button></section>
 </main><div class="secret-note hidden" id="secretNote"><div class="secret-card"><div class="symbol">🤫💗</div><h2>Ты нашла секрет!</h2><p>Элина, среди всех людей мне захотелось написать именно тебе. Надеюсь, эта маленькая страничка подарит тебе улыбку ✨</p><button class="secret-close" id="secretClose">Закрыть 💌</button></div></div><div class="toast" id="toast" role="status" aria-live="polite"></div><script>
+
+const loadingScreen=document.getElementById("loadingScreen");
+const loadingFill=document.getElementById("loadingFill");
+const loadingPercent=document.getElementById("loadingPercent");
+const loadingText=document.getElementById("loadingText");
+const loadingLines=["Собираем маленькие моменты…","Добавляем немного волшебства ✨","Подбираем самые красивые цвета…","Почти готово, ещё секундочку 💗","Последний штрих…"];
+let loadStart=Date.now(),lineIndex=0;
+const lineTimer=setInterval(()=>{lineIndex=(lineIndex+1)%loadingLines.length;loadingText.textContent=loadingLines[lineIndex]},2700);
+const loadTimer=setInterval(()=>{const progress=Math.min(100,((Date.now()-loadStart)/15000)*100);loadingFill.style.width=progress+"%";loadingPercent.textContent=Math.floor(progress)+"%";if(progress>=100){clearInterval(loadTimer);clearInterval(lineTimer);setTimeout(()=>loadingScreen.classList.add("hide"),350)}},100);
+
 const questions=[
 ["Ты бы хотела как-нибудь погулять со мной?","Можно ответить честно — мне правда интересно 😊","💗"],
 ["В какой день тебе было бы удобнее погулять?","Например, в будний день или на выходных.","🗓️"],
