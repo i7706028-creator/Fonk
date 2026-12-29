@@ -95,7 +95,7 @@ body:before,body:after{opacity:.42;filter:blur(8px)}
 .gift-picked{margin-top:13px;padding:12px;border-radius:14px;text-align:center;background:#ffb6dc16;color:#ffe0ef;font-size:13px}.gift-option.custom{grid-column:1/-1}.gift-option.custom .gift-emoji{font-size:29px}.gift-caption{line-height:1.55!important}
 @media(max-width:360px){.gift-grid{grid-template-columns:1fr}}
 </style></head><body>
-<section class="loading-screen hide" id="loadingScreen">
+<section class="loading-screen" id="loadingScreen">
   <div class="loader-heart">💗</div>
   <div class="loading-title">Секундочку…</div>
   <div class="loading-sub" id="loadingText">Почти готово</div>
@@ -106,7 +106,6 @@ body:before,body:after{opacity:.42;filter:blur(8px)}
 </section>
 <main class="wrap">
 <section class="intro" id="intro"><div class="tag">✦ кое-что для тебя ✦</div><div class="envelope"><div class="halo"></div><span class="miniheart" style="top:4px;right:4px">♡</span><span class="miniheart" style="bottom:8px;left:0;animation-delay:.7s">✧</span><span class="emoji">💌</span></div><h1 class="h1">Элина,<br>привет :)</h1><p>Хочу кое-что у тебя спросить 😊</p><p class="soft"></p><button class="start" id="start">Нажми сюда <span aria-hidden="true">→</span></button><div class="tiny">для тебя ♡</div><button class="secret-btn" id="secretOpen">✧ маленький секрет</button></section>
-<section class="panel hidden" id="register"><div class="paneltop"><span class="eyebrow">Регистрация</span><span class="stepchip">1 шаг</span></div><div class="qicon">🔐</div><h2 class="question">Создай аккаунт</h2><p class="hint">Заполни данные, чтобы продолжить 💗</p><input class="answer" id="regName" maxlength="30" placeholder="Имя пользователя" style="min-height:56px;resize:none;margin-bottom:10px"><input class="answer" id="regPassword" type="password" minlength="4" placeholder="Пароль" style="min-height:56px;resize:none;margin-bottom:10px"><input class="answer" id="regConfirm" type="password" minlength="4" placeholder="Повтори пароль" style="min-height:56px;resize:none"><p class="hint hidden" id="regError" style="color:#ffb6cf;margin-top:12px"></p><div class="actions"><button class="btn primary" id="registerSubmit">Зарегистрироваться 💗</button></div><div class="footnote">Регистрация сохраняется только в этом браузере.</div></section>
 <section class="panel hidden" id="quiz"><div class="paneltop"><span class="eyebrow">Вопросы для Элины</span><span class="stepchip" id="counter">1 / 5</span></div><div class="progress"><div class="bar" id="bar"></div></div><div class="qicon" id="qicon">💗</div><h2 class="question" id="question"></h2><p class="hint" id="hint"></p><textarea class="answer" id="reply" placeholder="Напиши свой ответ здесь…"></textarea><div class="actions"><button class="btn primary" id="next" disabled>Следующий вопрос →</button></div><div class="footnote">Отвечай честно :)</div><button class="secret-btn" id="quizSecret">✧ секретная кнопка</button></section>
 <section class="panel finish hidden" id="done"><div class="flower">🌸</div><div class="eyebrow">послание завершено</div><h2>Спасибо, Элина! 💗</h2><p>Спасибо, что ответила ❤️</p><div id="reviews"></div><p class="endline">Буду рад как-нибудь погулять с тобой 💗</p><div class="gift-area"><h3>🎁 Выбери подарок сама</h3><p class="gift-caption">Выбери, какой подарок хочешь мне подарить в Telegram.</p><div class="gift-grid" id="giftGrid"></div><input class="answer hidden" id="customGift" maxlength="100" placeholder="Напиши свой вариант подарка…" style="min-height:54px;margin-top:12px"><div class="gift-picked hidden" id="giftPicked"></div></div><button class="btn primary restart" id="restart">Готово 💗</button><button class="secret-btn" id="finishSecret">✧ ещё один секрет</button></section>
 </main><div class="secret-note hidden" id="secretNote"><div class="secret-card"><div class="symbol">🤫💗</div><h2>Ты нашла секрет!</h2><p>Просто хотел немного порадовать тебя ❤️</p><button class="secret-close" id="secretClose">Закрыть 💌</button></div></div><div class="toast" id="toast" role="status" aria-live="polite"></div><script>
@@ -115,16 +114,10 @@ const loadingScreen=document.getElementById("loadingScreen");
 const loadingFill=document.getElementById("loadingFill");
 const loadingPercent=document.getElementById("loadingPercent");
 const loadingText=document.getElementById("loadingText");
-const loadingLines=["Собираем маленькие моменты…","Готовим вопросы для тебя…","Добавляем немного волшебства…"];
-let loadTimer=null,lineTimer=null;
-function runLoading(){
- loadingScreen.classList.remove("hide");
- loadingFill.style.width="0%";loadingPercent.textContent="0%";loadingText.textContent="Почти готово";
- document.getElementById("fakeSkip").textContent="Пропустить →";document.getElementById("fakeSkip").disabled=false;
- const loadStart=Date.now();let lineIndex=0;
- lineTimer=setInterval(()=>{lineIndex=(lineIndex+1)%loadingLines.length;loadingText.textContent=loadingLines[lineIndex]},2700);
- loadTimer=setInterval(()=>{const progress=Math.min(100,((Date.now()-loadStart)/15000)*100);loadingFill.style.width=progress+"%";loadingPercent.textContent=Math.floor(progress)+"%";if(progress>=100){clearInterval(loadTimer);clearInterval(lineTimer);setTimeout(()=>{loadingScreen.classList.add("hide");quiz.classList.remove("hidden");showQuestion()},350)}},100);
-}
+const loadingLines=["Собираем маленькие моменты…","","","",""];
+let loadStart=Date.now(),lineIndex=0;
+const lineTimer=setInterval(()=>{lineIndex=(lineIndex+1)%loadingLines.length;loadingText.textContent=loadingLines[lineIndex]},2700);
+const loadTimer=setInterval(()=>{const progress=Math.min(100,((Date.now()-loadStart)/15000)*100);loadingFill.style.width=progress+"%";loadingPercent.textContent=Math.floor(progress)+"%";if(progress>=100){clearInterval(loadTimer);clearInterval(lineTimer);setTimeout(()=>loadingScreen.classList.add("hide"),350)}},100);
 document.getElementById("fakeSkip").onclick=()=>{loadingText.textContent="Ахах, это была фейк-функция 😅";document.getElementById("fakeSkip").textContent="Попалась! 💗";document.getElementById("fakeSkip").disabled=true};
 
 
@@ -157,17 +150,8 @@ const questions=[
 let index=0,answers=Array(questions.length).fill("");
 const intro=document.getElementById("intro"),quiz=document.getElementById("quiz"),done=document.getElementById("done"),reply=document.getElementById("reply"),next=document.getElementById("next");const secretNote=document.getElementById("secretNote");document.getElementById("secretOpen").onclick=()=>secretNote.classList.remove("hidden");document.getElementById("quizSecret").onclick=()=>secretNote.classList.remove("hidden");document.getElementById("finishSecret").onclick=()=>secretNote.classList.remove("hidden");document.getElementById("secretClose").onclick=()=>secretNote.classList.add("hidden");secretNote.onclick=e=>{if(e.target===secretNote)secretNote.classList.add("hidden")};
 function showQuestion(){const item=questions[index];document.getElementById("counter").textContent=(index+1)+" / "+questions.length;document.getElementById("question").textContent=item[0];document.getElementById("hint").textContent=item[1];document.getElementById("qicon").textContent=item[2]||"💬";reply.value=answers[index];next.textContent=index===questions.length-1?"Завершить 💗":"Следующий вопрос →";next.disabled=!reply.value.trim();document.getElementById("bar").style.width=((index+1)/questions.length*100)+"%"}
-document.getElementById("start").onclick=()=>{intro.classList.add("hidden");document.getElementById("register").classList.remove("hidden")};
-document.getElementById("registerSubmit").onclick=()=>{
- const name=document.getElementById("regName").value.trim(),pass=document.getElementById("regPassword").value,confirm=document.getElementById("regConfirm").value,error=document.getElementById("regError");
- let message="";
- if(!name)message="Введи имя пользователя.";
- else if(pass.length<4)message="Пароль должен быть не короче 4 символов.";
- else if(pass!==confirm)message="Пароли не совпадают.";
- if(message){error.textContent=message;error.classList.remove("hidden");return}
- try{localStorage.setItem("elina_site_account",JSON.stringify({username:name,registered:true}))}catch(e){}
- document.getElementById("register").classList.add("hidden");runLoading();
-};
+document.getElementById("start").onclick=()=>{intro.classList.add("hidden");quiz.classList.remove("hidden");showQuestion()};
+
 reply.oninput=()=>{answers[index]=reply.value;next.disabled=!reply.value.trim()};
 
 next.onclick=()=>{answers[index]=reply.value.trim();if(index<questions.length-1){index++;showQuestion()}else{quiz.classList.add("hidden");done.classList.remove("hidden");const toast=document.getElementById("toast");toast.textContent="💌 Спасибо за ответы! Я посмотрю, что ты написала 💗";toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),4500);document.getElementById("reviews").innerHTML=questions.map(q=>'<div class="review"><b></b><span></span></div>').join("");[...document.querySelectorAll(".review")].forEach((el,i)=>{el.querySelector("b").textContent=questions[i][0];el.querySelector("span").textContent=answers[i]})}};
