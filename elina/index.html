@@ -23,9 +23,7 @@ textarea{font-size:16px}
 
 
 /* Лёгкие плавные анимации без лишней нагрузки */
-body:before,body:after,.envelope,.miniheart,.intro,.panel,.toast,.secret-card{
-  will-change:transform,opacity;
-}
+/* Не резервируем GPU-память для всех анимированных элементов сразу. */
 .envelope{animation:float 5.5s ease-in-out infinite}
 .miniheart{animation:twinkle 3s ease-in-out infinite}
 body:before,body:after{animation:drift 18s ease-in-out infinite alternate}
@@ -71,7 +69,7 @@ body:before,body:after{opacity:.42;filter:blur(8px)}
 @media(max-width:420px){.intro{padding-top:28px}.envelope{width:154px;height:142px}.envelope .emoji{font-size:102px}.panel{border-radius:26px}}
 
 
-.loading-screen{position:fixed;z-index:30;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:25px;text-align:center;background:radial-gradient(ellipse at 50% 35%,#603a64 0%,#21142f 48%,#10091d 100%);transition:opacity .7s,visibility .7s}
+.loading-screen{position:fixed;z-index:30;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:25px;text-align:center;background:radial-gradient(ellipse at 50% 35%,#603a64 0%,#21142f 48%,#10091d 100%);transition:opacity .25s,visibility .25s}
 .loading-screen.hide{opacity:0;visibility:hidden;pointer-events:none}
 .loader-heart{font-size:64px;filter:drop-shadow(0 0 25px #ff9bc899);animation:loadBeat 1.15s ease-in-out infinite}
 .loading-title{margin-top:24px;font-size:clamp(23px,6vw,30px);font-weight:850;letter-spacing:-.7px;background:linear-gradient(100deg,#fff,#ffd0e8,#d5c5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -115,11 +113,21 @@ const loadingScreen=document.getElementById("loadingScreen");
 const loadingFill=document.getElementById("loadingFill");
 const loadingPercent=document.getElementById("loadingPercent");
 const loadingText=document.getElementById("loadingText");
-const loadingLines=["Собираем маленькие моменты…","","","",""];
-let loadStart=Date.now(),lineIndex=0;
-const lineTimer=setInterval(()=>{lineIndex=(lineIndex+1)%loadingLines.length;loadingText.textContent=loadingLines[lineIndex]},2700);
-const loadTimer=setInterval(()=>{const progress=Math.min(100,((Date.now()-loadStart)/15000)*100);loadingFill.style.width=progress+"%";loadingPercent.textContent=Math.floor(progress)+"%";if(progress>=100){clearInterval(loadTimer);clearInterval(lineTimer);setTimeout(()=>loadingScreen.classList.add("hide"),350)}},100);
-document.getElementById("fakeSkip").onclick=()=>{loadingText.textContent="Ахах, это была фейк-функция 😅";document.getElementById("fakeSkip").textContent="Попалась! 💗";document.getElementById("fakeSkip").disabled=true};
+let loadingClosed=false;
+function closeLoading(){
+ if(loadingClosed)return;
+ loadingClosed=true;
+ loadingFill.style.width="100%";
+ loadingPercent.textContent="100%";
+ loadingText.textContent="Готово 💗";
+ setTimeout(()=>loadingScreen.classList.add("hide"),120);
+}
+document.getElementById("fakeSkip").textContent="Пропустить →";
+document.getElementById("fakeSkip").onclick=closeLoading;
+loadingFill.style.width="70%";
+loadingPercent.textContent="70%";
+window.addEventListener("load",()=>setTimeout(closeLoading,250),{once:true});
+setTimeout(closeLoading,1400);
 
 
 const giftOptions=[
