@@ -34,10 +34,46 @@ body:before,body:after{animation:drift 18s ease-in-out infinite alternate}
   body:before,body:after,.envelope,.miniheart,.intro,.panel,.toast,.secret-card{will-change:auto}
 }
 
+
+/* Обновлённый романтичный визуальный стиль */
+body{
+ background:
+ radial-gradient(ellipse at 12% 8%,#a34f8560 0,transparent 34%),
+ radial-gradient(ellipse at 88% 18%,#6d5ab45c 0,transparent 32%),
+ radial-gradient(ellipse at 50% 100%,#a84f8050 0,transparent 38%),
+ linear-gradient(145deg,#10091d 0%,#1d1230 48%,#100d24 100%);
+}
+body:before,body:after{opacity:.42;filter:blur(8px)}
+.wrap{width:min(100%,590px)}
+.intro{padding:clamp(28px,7vw,58px) 18px 22px}
+.tag{border-color:#ffd5ec38;background:linear-gradient(120deg,#ffffff13,#ffffff06);box-shadow:0 8px 30px #0002}
+.envelope{width:172px;height:158px;filter:drop-shadow(0 22px 38px #f28bc477)}
+.envelope .emoji{font-size:112px;filter:drop-shadow(0 5px 16px #ffacd455)}
+.h1{font-size:clamp(42px,10vw,64px);letter-spacing:-2.8px;text-shadow:0 12px 45px #f7a8d52c}
+.intro p{font-size:16px;max-width:410px}
+.start{min-height:56px;min-width:245px;border-radius:20px;background:linear-gradient(115deg,#ffc0df 0%,#f0b5ed 48%,#c9bdff 100%);box-shadow:0 14px 42px #df8acb45,inset 0 1px #fff}
+.start:active,.btn:active,.secret-btn:active{transform:scale(.97)}
+.secret-btn{display:block;margin:20px auto 0;border-color:#f6c6e72b;background:#ffffff0b;padding:11px 17px}
+.panel{border-color:#f8d7f02b;border-radius:32px;background:linear-gradient(145deg,#49304feF,#211a36f7 65%,#211b39f5);box-shadow:0 30px 110px #05030dcc,0 0 55px #b16a9a16,inset 0 1px #ffffff20}
+.panel:before{height:2px;background:linear-gradient(90deg,transparent,#ffc0df,#d5c4ff,#ffc0df,transparent)}
+.progress{height:7px;background:#ffffff16}
+.qicon{width:52px;height:52px;border-radius:18px;box-shadow:0 8px 25px #eaa0d21a}
+.question{font-size:clamp(26px,6.5vw,33px);line-height:1.18}
+.answer{min-height:128px;border-radius:20px;background:#100b1b66;border-color:#ffffff29}
+.answer:focus{border-color:#ffc0df;box-shadow:0 0 0 4px #f1a5d022,0 8px 30px #09061144}
+.btn{border-radius:18px;min-height:52px}
+.primary{background:linear-gradient(115deg,#ffc0df,#efb4ed 52%,#c9bdff);box-shadow:0 12px 32px #d17dbb40,inset 0 1px #ffffffb8}
+.finish .flower{font-size:64px;animation:float 4s ease-in-out infinite}
+.finish h2{font-size:clamp(27px,7vw,34px);background:linear-gradient(100deg,#fff,#ffd1e7,#d7c7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.review{background:linear-gradient(120deg,#ffffff0d,#ffffff06);border-color:#ffffff1c;border-radius:19px;padding:17px}
+.endline{font-size:16px}
+.toast{border-color:#f5c5e93d;box-shadow:0 18px 60px #0009,0 0 30px #d88bbd20}
+@media(max-width:420px){.intro{padding-top:28px}.envelope{width:154px;height:142px}.envelope .emoji{font-size:102px}.panel{border-radius:26px}}
+
 </style></head><body><main class="wrap">
 <section class="intro" id="intro"><div class="tag">✦ маленькое послание ✦</div><div class="envelope"><div class="halo"></div><span class="miniheart" style="top:4px;right:4px">♡</span><span class="miniheart" style="bottom:8px;left:0;animation-delay:.7s">✧</span><span class="emoji">💌</span></div><h1 class="h1">Элина,<br>это тебе</h1><p>Я хотел задать тебе несколько вопросов.<br>Ничего сложного — просто ответь честно 💗</p><p class="soft">Листай дальше, там кое-что интересное…</p><button class="start" id="start">Открыть послание <span aria-hidden="true">→</span></button><div class="tiny">сделано специально для тебя ✨</div><button class="secret-btn" id="secretOpen">✧ маленький секрет</button></section>
-<section class="panel hidden" id="quiz"><div class="paneltop"><span class="eyebrow">Вопросы для Элины</span><span class="stepchip" id="counter">1 / 5</span></div><div class="progress"><div class="bar" id="bar"></div></div><div class="qicon" id="qicon">💗</div><h2 class="question" id="question"></h2><p class="hint" id="hint"></p><textarea class="answer" id="reply" placeholder="Напиши свой ответ здесь…"></textarea><div class="actions"><button class="btn ghost hidden" id="back">← Назад</button><button class="btn primary" id="next" disabled>Следующий вопрос →</button></div><div class="footnote">Отвечай так, как чувствуешь 🌷</div></section>
-<section class="panel finish hidden" id="done"><div class="flower">🌸</div><div class="eyebrow">послание завершено</div><h2>Спасибо за ответы, Элина!</h2><p>Вот что ты написала:</p><div id="reviews"></div><p class="endline">Буду рад как-нибудь погулять с тобой 💗</p><button class="btn primary restart" id="restart">Пройти ещё раз</button></section>
+<section class="panel hidden" id="quiz"><div class="paneltop"><span class="eyebrow">Вопросы для Элины</span><span class="stepchip" id="counter">1 / 5</span></div><div class="progress"><div class="bar" id="bar"></div></div><div class="qicon" id="qicon">💗</div><h2 class="question" id="question"></h2><p class="hint" id="hint"></p><textarea class="answer" id="reply" placeholder="Напиши свой ответ здесь…"></textarea><div class="actions"><button class="btn primary" id="next" disabled>Следующий вопрос →</button></div><div class="footnote">Отвечай так, как чувствуешь 🌷</div></section>
+<section class="panel finish hidden" id="done"><div class="flower">🌸</div><div class="eyebrow">послание завершено</div><h2>Спасибо за ответы, Элина! 💗</h2><p>Я посмотрю, что ты написала. Спасибо, что уделила мне время ✨</p><div id="reviews"></div><p class="endline">Буду рад как-нибудь погулять с тобой 💗</p><button class="btn primary restart" id="restart">Пройти ещё раз</button></section>
 </main><div class="secret-note hidden" id="secretNote"><div class="secret-card"><div class="symbol">🤫💗</div><h2>Ты нашла секрет!</h2><p>Элина, среди всех людей мне захотелось написать именно тебе. Надеюсь, эта маленькая страничка подарит тебе улыбку ✨</p><button class="secret-close" id="secretClose">Закрыть 💌</button></div></div><div class="toast" id="toast" role="status" aria-live="polite"></div><script>
 const questions=[
 ["Ты бы хотела как-нибудь погулять со мной?","Можно ответить честно — мне правда интересно 😊","💗"],
@@ -48,11 +84,11 @@ const questions=[
 ["Когда тебе было бы удобно увидеться?","Напиши день или предложи свой вариант.","✨"]
 ];
 let index=0,answers=Array(questions.length).fill("");
-const intro=document.getElementById("intro"),quiz=document.getElementById("quiz"),done=document.getElementById("done"),reply=document.getElementById("reply"),next=document.getElementById("next"),back=document.getElementById("back");const secretNote=document.getElementById("secretNote");document.getElementById("secretOpen").onclick=()=>secretNote.classList.remove("hidden");document.getElementById("secretClose").onclick=()=>secretNote.classList.add("hidden");secretNote.onclick=e=>{if(e.target===secretNote)secretNote.classList.add("hidden")};
-function showQuestion(){const item=questions[index];document.getElementById("counter").textContent=(index+1)+" / "+questions.length;document.getElementById("question").textContent=item[0];document.getElementById("hint").textContent=item[1];document.getElementById("qicon").textContent=item[2]||"💬";reply.value=answers[index];back.classList.toggle("hidden",index===0);next.textContent=index===questions.length-1?"Завершить 💗":"Следующий вопрос →";next.disabled=!reply.value.trim();document.getElementById("bar").style.width=((index+1)/questions.length*100)+"%"}
+const intro=document.getElementById("intro"),quiz=document.getElementById("quiz"),done=document.getElementById("done"),reply=document.getElementById("reply"),next=document.getElementById("next");const secretNote=document.getElementById("secretNote");document.getElementById("secretOpen").onclick=()=>secretNote.classList.remove("hidden");document.getElementById("secretClose").onclick=()=>secretNote.classList.add("hidden");secretNote.onclick=e=>{if(e.target===secretNote)secretNote.classList.add("hidden")};
+function showQuestion(){const item=questions[index];document.getElementById("counter").textContent=(index+1)+" / "+questions.length;document.getElementById("question").textContent=item[0];document.getElementById("hint").textContent=item[1];document.getElementById("qicon").textContent=item[2]||"💬";reply.value=answers[index];next.textContent=index===questions.length-1?"Завершить 💗":"Следующий вопрос →";next.disabled=!reply.value.trim();document.getElementById("bar").style.width=((index+1)/questions.length*100)+"%"}
 document.getElementById("start").onclick=()=>{intro.classList.add("hidden");quiz.classList.remove("hidden");showQuestion()};
 reply.oninput=()=>{answers[index]=reply.value;next.disabled=!reply.value.trim()};
-back.onclick=()=>{answers[index]=reply.value;index--;showQuestion()};
-next.onclick=()=>{answers[index]=reply.value.trim();if(index<questions.length-1){index++;showQuestion()}else{quiz.classList.add("hidden");done.classList.remove("hidden");const toast=document.getElementById("toast");toast.textContent="💌 Спасибо! Я увижу твои ответы только завтра 😉";toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),4500);document.getElementById("reviews").innerHTML=questions.map(q=>'<div class="review"><b></b><span></span></div>').join("");[...document.querySelectorAll(".review")].forEach((el,i)=>{el.querySelector("b").textContent=questions[i][0];el.querySelector("span").textContent=answers[i]})}};
+
+next.onclick=()=>{answers[index]=reply.value.trim();if(index<questions.length-1){index++;showQuestion()}else{quiz.classList.add("hidden");done.classList.remove("hidden");const toast=document.getElementById("toast");toast.textContent="💌 Спасибо за ответы! Я посмотрю, что ты написала 💗";toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),4500);document.getElementById("reviews").innerHTML=questions.map(q=>'<div class="review"><b></b><span></span></div>').join("");[...document.querySelectorAll(".review")].forEach((el,i)=>{el.querySelector("b").textContent=questions[i][0];el.querySelector("span").textContent=answers[i]})}};
 document.getElementById("restart").onclick=()=>{answers=Array(questions.length).fill("");index=0;done.classList.add("hidden");intro.classList.remove("hidden")};
 </script></body></html>
