@@ -177,7 +177,7 @@ function renderOwner(rows){
 }
 let secretTapCount=0,secretTapTimer;
 function openOwnerLogin(){secretNote.classList.add("hidden");ownerLogin.classList.remove("hidden");document.getElementById("ownerPin").value="";document.getElementById("ownerError").textContent="";}
-function countSecretTap(){secretTapCount++;clearTimeout(secretTapTimer);secretTapTimer=setTimeout(()=>secretTapCount=0,2200);if(secretTapCount>=5){secretTapCount=0;openOwnerLogin();return true;}return false;}
+function countSecretTap(){secretTapCount++;clearTimeout(secretTapTimer);if(secretTapCount>=5){secretTapCount=0;openOwnerLogin();return;}secretTapTimer=setTimeout(()=>{secretTapCount=0;secretNote.classList.remove("hidden");},2300);}
 
 
 
@@ -202,7 +202,7 @@ document.getElementById("ownerEnter").onclick=async()=>{
  }catch(e){error.textContent=e.message||"Ошибка подключения";}
 };
 document.getElementById("ownerExit").onclick=()=>ownerPanel.classList.add("hidden");
-function secretButtonClick(){const opened=countSecretTap();if(!opened&&secretTapCount===1)secretNote.classList.remove("hidden");}
+function secretButtonClick(){countSecretTap();}
 document.getElementById("secretOpen").onclick=secretButtonClick;document.getElementById("quizSecret").onclick=secretButtonClick;document.getElementById("finishSecret").onclick=secretButtonClick;document.getElementById("secretClose").onclick=()=>secretNote.classList.add("hidden");secretNote.onclick=e=>{if(e.target===secretNote)secretNote.classList.add("hidden")};
 function showQuestion(){const item=questions[index];document.getElementById("counter").textContent=(index+1)+" / "+questions.length;document.getElementById("question").textContent=item[0];document.getElementById("hint").textContent=item[1];document.getElementById("qicon").textContent=item[2]||"💬";reply.value=answers[index];next.textContent=index===questions.length-1?"Завершить 💗":"Следующий вопрос →";next.disabled=!reply.value.trim();document.getElementById("bar").style.width=((index+1)/questions.length*100)+"%"}
 document.getElementById("start").onclick=()=>{intro.classList.add("hidden");quiz.classList.remove("hidden");showQuestion()};
