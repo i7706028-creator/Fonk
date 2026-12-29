@@ -175,7 +175,6 @@ function renderOwner(rows){
   return "ОТВЕТ №"+(rows.length-n)+"\n"+answers+"\n\n🎁 Подарок: "+(saved.gift_emoji||"")+" "+saved.gift_name+(saved.gift_price!==null?" — "+saved.gift_price+" ⭐":"")+"\n📅 "+date;
  }).join("\n\n━━━━━━━━━━━━━━\n\n");
 }
-}
 let secretTapCount=0,secretTapTimer;
 function openOwnerLogin(){secretNote.classList.add("hidden");ownerLogin.classList.remove("hidden");document.getElementById("ownerPin").value="";document.getElementById("ownerError").textContent="";}
 function countSecretTap(){secretTapCount++;clearTimeout(secretTapTimer);secretTapTimer=setTimeout(()=>secretTapCount=0,2200);if(secretTapCount>=5){secretTapCount=0;openOwnerLogin();return true;}return false;}
