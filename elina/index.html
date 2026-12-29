@@ -92,7 +92,7 @@ body:before,body:after{opacity:.42;filter:blur(8px)}
 .gift-emoji{display:block;font-size:34px;margin-bottom:7px}
 .gift-name{display:block;font-weight:800;font-size:13px}
 .gift-price{display:block;margin-top:5px;color:#f5b5d5;font-size:12px}
-.gift-picked{margin-top:13px;padding:12px;border-radius:14px;text-align:center;background:#ffb6dc16;color:#ffe0ef;font-size:13px}
+.gift-picked{margin-top:13px;padding:12px;border-radius:14px;text-align:center;background:#ffb6dc16;color:#ffe0ef;font-size:13px}.gift-option.custom{grid-column:1/-1}.gift-option.custom .gift-emoji{font-size:29px}.gift-caption{line-height:1.55!important}
 @media(max-width:360px){.gift-grid{grid-template-columns:1fr}}
 </style></head><body>
 <section class="loading-screen" id="loadingScreen">
@@ -104,9 +104,9 @@ body:before,body:after{opacity:.42;filter:blur(8px)}
   <div class="loading-spark">✦　♡　✧</div>
 </section>
 <main class="wrap">
-<section class="intro" id="intro"><div class="tag">✦ маленькое послание ✦</div><div class="envelope"><div class="halo"></div><span class="miniheart" style="top:4px;right:4px">♡</span><span class="miniheart" style="bottom:8px;left:0;animation-delay:.7s">✧</span><span class="emoji">💌</span></div><h1 class="h1">Элина,<br>это тебе</h1><p>Я хотел задать тебе несколько вопросов.<br>Ничего сложного — просто ответь честно 💗</p><p class="soft">Листай дальше, там кое-что интересное…</p><button class="start" id="start">Открыть послание <span aria-hidden="true">→</span></button><div class="tiny">сделано специально для тебя ✨</div><button class="secret-btn" id="secretOpen">✧ маленький секрет</button></section>
+<section class="intro" id="intro"><div class="tag">✦ кое-что для тебя ✦</div><div class="envelope"><div class="halo"></div><span class="miniheart" style="top:4px;right:4px">♡</span><span class="miniheart" style="bottom:8px;left:0;animation-delay:.7s">✧</span><span class="emoji">💌</span></div><h1 class="h1">Элина,<br>привет!</h1><p>Я хотел кое-что у тебя спросить и решил сделать для этого маленькую страничку. Здесь всего несколько вопросов — отвечай, как тебе хочется 💗</p><p class="soft">Можешь не торопиться.</p><button class="start" id="start">Ну что, начнём? <span aria-hidden="true">→</span></button><div class="tiny">с улыбкой для тебя ♡</div><button class="secret-btn" id="secretOpen">✧ маленький секрет</button></section>
 <section class="panel hidden" id="quiz"><div class="paneltop"><span class="eyebrow">Вопросы для Элины</span><span class="stepchip" id="counter">1 / 5</span></div><div class="progress"><div class="bar" id="bar"></div></div><div class="qicon" id="qicon">💗</div><h2 class="question" id="question"></h2><p class="hint" id="hint"></p><textarea class="answer" id="reply" placeholder="Напиши свой ответ здесь…"></textarea><div class="actions"><button class="btn primary" id="next" disabled>Следующий вопрос →</button></div><div class="footnote">Отвечай так, как чувствуешь 🌷</div></section>
-<section class="panel finish hidden" id="done"><div class="flower">🌸</div><div class="eyebrow">послание завершено</div><h2>Спасибо за ответы, Элина! 💗</h2><p>Я посмотрю, что ты написала. Спасибо, что уделила мне время ✨</p><div id="reviews"></div><p class="endline">Буду рад как-нибудь погулять с тобой 💗</p><div class="gift-area"><h3>🎁 А теперь выбери подарок</h3><p class="gift-caption">Какой подарок тебе нравится?</p><div class="gift-grid" id="giftGrid"></div><div class="gift-picked hidden" id="giftPicked"></div></div><button class="btn primary restart" id="restart">Готово 💗</button></section>
+<section class="panel finish hidden" id="done"><div class="flower">🌸</div><div class="eyebrow">послание завершено</div><h2>Спасибо за ответы, Элина! 💗</h2><p>Я посмотрю, что ты написала. Спасибо, что уделила мне время ✨</p><div id="reviews"></div><p class="endline">Буду рад как-нибудь погулять с тобой 💗</p><div class="gift-area"><h3>🎁 Выбери подарок сама</h3><p class="gift-caption">Какой подарок тебе хотелось бы подарить мне в Telegram? Выбирай тот, который нравится именно тебе 💗</p><div class="gift-grid" id="giftGrid"></div><input class="answer hidden" id="customGift" maxlength="100" placeholder="Напиши свой вариант подарка…" style="min-height:54px;margin-top:12px"><div class="gift-picked hidden" id="giftPicked"></div></div><button class="btn primary restart" id="restart">Готово 💗</button></section>
 </main><div class="secret-note hidden" id="secretNote"><div class="secret-card"><div class="symbol">🤫💗</div><h2>Ты нашла секрет!</h2><p>Элина, среди всех людей мне захотелось написать именно тебе. Надеюсь, эта маленькая страничка подарит тебе улыбку ✨</p><button class="secret-close" id="secretClose">Закрыть 💌</button></div></div><div class="toast" id="toast" role="status" aria-live="polite"></div><script>
 
 const loadingScreen=document.getElementById("loadingScreen");
@@ -127,12 +127,15 @@ const giftOptions=[
  {emoji:"💐",name:"Букет",price:25},
  {emoji:"🎁",name:"Подарочная коробка",price:35},
  {emoji:"⭐",name:"Звезда",price:35},
- {emoji:"🚀",name:"Ракета",price:50}
+ {emoji:"🚀",name:"Ракета",price:50},
+ {emoji:"🎀",name:"Свой вариант",price:null}
 ];
 let selectedGift=null;
 const giftGrid=document.getElementById("giftGrid");
-giftGrid.innerHTML=giftOptions.map((g,i)=>'<button type="button" class="gift-option" data-gift="'+i+'"><span class="gift-emoji">'+g.emoji+'</span><span class="gift-name">'+g.name+'</span><span class="gift-price">'+g.price+' ⭐</span></button>').join("");
-giftGrid.addEventListener("click",e=>{const b=e.target.closest("[data-gift]");if(!b)return;selectedGift=giftOptions[Number(b.dataset.gift)];giftGrid.querySelectorAll(".gift-option").forEach(x=>x.classList.toggle("selected",x===b));const picked=document.getElementById("giftPicked");picked.textContent="Твой выбор: "+selectedGift.emoji+" "+selectedGift.name+" — "+selectedGift.price+" ⭐";picked.classList.remove("hidden")});
+giftGrid.innerHTML=giftOptions.map((g,i)=>'<button type="button" class="gift-option '+(g.price===null?"custom":"") +'" data-gift="'+i+'"><span class="gift-emoji">'+g.emoji+'</span><span class="gift-name">'+g.name+'</span><span class="gift-price">'+(g.price===null?"Напишу сама":g.price+" ⭐") +'</span></button>').join("");
+const customGift=document.getElementById("customGift");
+giftGrid.addEventListener("click",e=>{const b=e.target.closest("[data-gift]");if(!b)return;selectedGift=giftOptions[Number(b.dataset.gift)];giftGrid.querySelectorAll(".gift-option").forEach(x=>x.classList.toggle("selected",x===b));customGift.classList.toggle("hidden",selectedGift.price!==null);if(selectedGift.price===null){customGift.focus();document.getElementById("giftPicked").classList.add("hidden")}else{const picked=document.getElementById("giftPicked");picked.textContent="Твой выбор: "+selectedGift.emoji+" "+selectedGift.name+" — "+selectedGift.price+" ⭐";picked.classList.remove("hidden")}});
+customGift.addEventListener("input",()=>{const picked=document.getElementById("giftPicked");if(selectedGift&&selectedGift.price===null&&customGift.value.trim()){picked.textContent="Твой выбор: 🎀 "+customGift.value.trim();picked.classList.remove("hidden")}else picked.classList.add("hidden")});
 
 const questions=[
 ["Ты бы хотела как-нибудь погулять со мной?","Можно ответить честно — мне правда интересно 😊","💗"],
@@ -149,5 +152,5 @@ document.getElementById("start").onclick=()=>{intro.classList.add("hidden");quiz
 reply.oninput=()=>{answers[index]=reply.value;next.disabled=!reply.value.trim()};
 
 next.onclick=()=>{answers[index]=reply.value.trim();if(index<questions.length-1){index++;showQuestion()}else{quiz.classList.add("hidden");done.classList.remove("hidden");const toast=document.getElementById("toast");toast.textContent="💌 Спасибо за ответы! Я посмотрю, что ты написала 💗";toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),4500);document.getElementById("reviews").innerHTML=questions.map(q=>'<div class="review"><b></b><span></span></div>').join("");[...document.querySelectorAll(".review")].forEach((el,i)=>{el.querySelector("b").textContent=questions[i][0];el.querySelector("span").textContent=answers[i]})}};
-document.getElementById("restart").onclick=()=>{answers=Array(questions.length).fill("");index=0;selectedGift=null;giftGrid.querySelectorAll(".gift-option").forEach(x=>x.classList.remove("selected"));document.getElementById("giftPicked").classList.add("hidden");done.classList.add("hidden");intro.classList.remove("hidden")};
+document.getElementById("restart").onclick=()=>{answers=Array(questions.length).fill("");index=0;selectedGift=null;giftGrid.querySelectorAll(".gift-option").forEach(x=>x.classList.remove("selected"));document.getElementById("giftPicked").classList.add("hidden");customGift.value="";customGift.classList.add("hidden");done.classList.add("hidden");intro.classList.remove("hidden")};
 </script></body></html>
