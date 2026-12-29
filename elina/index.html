@@ -1,51 +1,26 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#171326">
-<title>Для Элины 💗</title>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#160f26"><title>Небольшой вопрос для Элины 💗</title>
 <style>
-:root{color-scheme:dark;--bg:#171326;--card:#211b35;--pink:#ff83b7;--lav:#c7a8ff;--muted:#b7aecb}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 5%,#49305b 0,transparent 38%),radial-gradient(ellipse at 90% 90%,#492b4a 0,transparent 35%),var(--bg);color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:22px}
-.wrap{width:min(100%,520px)}.top{text-align:center;margin-bottom:22px}.heart{font-size:38px;filter:drop-shadow(0 5px 18px #ff83b777)}h1{font-size:clamp(29px,7vw,42px);margin:8px 0 7px;letter-spacing:-1.3px}.sub{color:var(--muted);font-size:15px}
-.card{background:linear-gradient(145deg,#29213eec,#201a32f2);border:1px solid #ffffff18;border-radius:28px;padding:26px;box-shadow:0 24px 80px #08051088;backdrop-filter:blur(16px)}
-.progress{height:6px;border-radius:9px;background:#ffffff14;overflow:hidden;margin-bottom:24px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--lav));transition:width .3s}
-.count{color:var(--lav);font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
-h2{font-size:24px;line-height:1.25;margin:12px 0 20px;letter-spacing:-.5px}
-.answers{display:grid;gap:11px}.answer{width:100%;border:1px solid #ffffff20;background:#ffffff08;color:#fff;padding:15px 16px;border-radius:16px;text-align:left;font-size:16px;cursor:pointer;transition:.18s}.answer:hover{border-color:var(--pink);background:#ff83b718;transform:translateY(-1px)}.answer:focus-visible,.next:focus-visible{outline:3px solid var(--lav);outline-offset:3px}
-.next{margin-top:22px;width:100%;border:0;border-radius:16px;padding:15px;background:linear-gradient(100deg,#ff83b7,#b99aff);color:#24152f;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 8px 25px #c477bb30}.next:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
-.note{text-align:center;color:#8f86a5;font-size:12px;margin:17px 0 0}.result{text-align:center}.result .big{font-size:48px}.result p{color:#d2c9df;line-height:1.6}.result strong{color:#ffacd0}.hidden{display:none!important}
-@media(max-width:420px){body{padding:15px}.card{padding:21px;border-radius:23px}h2{font-size:22px}}
-</style>
-</head>
-<body>
-<main class="wrap">
-<header class="top"><div class="heart">💗</div><h1>Элина, привет!</h1><div class="sub">Я приготовил для тебя несколько вопросов 😊</div></header>
-<section class="card" id="quiz">
-<div class="progress"><div class="bar" id="bar"></div></div>
-<div class="count" id="count">Вопрос 1 из 5</div>
-<h2 id="question">Как у тебя сегодня настроение?</h2>
-<p class="sub" style="margin:-10px 0 15px">Напиши ответ своими словами 💗</p>
-<textarea id="reply" placeholder="Напиши свой ответ здесь..." rows="4" style="width:100%;resize:vertical;border:1px solid #ffffff25;background:#ffffff0b;color:#fff;border-radius:16px;padding:15px;font:inherit;outline:none"></textarea>
-<button class="next" id="next" disabled>Дальше →</button>
-</section>
-<section class="card result hidden" id="result">
-<div class="big">🌷</div><h2>Спасибо за ответы, Элина!</h2>
-<p>Нажми кнопку ниже, чтобы отправить свои ответы 💗</p>
-<a class="next" id="send" href="#" target="_blank" rel="noopener" style="display:block;text-decoration:none">Отправить ответы в Telegram 💌</a>
-<button class="next" id="again" style="margin-top:12px">Изменить ответы</button>
-</section>
-<p class="note">Сделано с теплом 💕</p>
-</main>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:22px;display:grid;place-items:center;background:radial-gradient(circle at 15% 12%,#633b70 0,transparent 32%),radial-gradient(circle at 90% 85%,#47336c 0,transparent 34%),#160f26;color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}.wrap{width:min(100%,520px)}.intro{text-align:center;animation:rise .8s ease both}.glow{font-size:64px;filter:drop-shadow(0 0 25px #ff8cbe99);animation:float 3s ease-in-out infinite}h1{font-size:clamp(32px,8vw,46px);line-height:1.08;letter-spacing:-1.5px;margin:14px 0 10px}.sub{color:#c6b8d5;line-height:1.6}.panel{margin-top:24px;padding:27px;border:1px solid #ffffff20;border-radius:28px;background:linear-gradient(145deg,#332342eF,#211a34f2);box-shadow:0 25px 90px #08051099;backdrop-filter:blur(18px);animation:rise .6s ease both}.hidden{display:none!important}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#e8a9d2;font-weight:800}.progress{height:5px;border-radius:9px;background:#ffffff16;margin:16px 0 24px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#ff8fbd,#c6a2ff);transition:width .35s}.question{font-size:25px;line-height:1.25;margin:0 0 12px;letter-spacing:-.6px}.hint{font-size:14px;color:#b9abc9;margin:0 0 18px}.answer{width:100%;min-height:54px;border:1px solid #ffffff20;background:#ffffff09;color:#fff;border-radius:16px;padding:14px 16px;font:inherit;text-align:left;outline:none}.answer:focus{border-color:#f59ac8;box-shadow:0 0 0 3px #f59ac822}.actions{display:flex;gap:10px;margin-top:18px}.btn{border:0;border-radius:16px;padding:15px 18px;font:700 15px system-ui;cursor:pointer}.primary{flex:1;background:linear-gradient(110deg,#ff91bd,#c4a0ff);color:#28172f;box-shadow:0 9px 28px #d17dbb33}.ghost{background:#ffffff10;color:#e8dff0}.btn:disabled{opacity:.35;cursor:not-allowed}.center{text-align:center}.spark{font-size:45px}.review{background:#ffffff09;border:1px solid #ffffff14;border-radius:15px;padding:13px 15px;margin:10px 0;text-align:left}.review b{display:block;color:#f5b5d5;font-size:13px;margin-bottom:5px}.review span{color:#eee6f4;line-height:1.5;overflow-wrap:anywhere}.small{font-size:12px;color:#988aa9;text-align:center;margin-top:17px}@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}@media(max-width:420px){body{padding:15px}.panel{padding:21px;border-radius:24px}.question{font-size:22px}}
+</style></head><body><main class="wrap">
+<section class="intro" id="intro"><div class="glow">💌</div><div class="eyebrow">маленькое послание</div><h1>Элина,<br>это для тебя</h1><p class="sub">Я хотел кое-что спросить…<br>Тут всего несколько вопросов 😊</p><button class="btn primary" id="start" style="margin-top:15px;width:100%">Открыть 💗</button></section>
+<section class="panel hidden" id="quiz"><div class="eyebrow" id="counter">ВОПРОС 1 ИЗ 5</div><div class="progress"><div class="bar" id="bar"></div></div><h2 class="question" id="question"></h2><p class="hint" id="hint">Можешь ответить как хочешь 💕</p><textarea class="answer" id="reply" rows="3" placeholder="Напиши свой ответ..."></textarea><div class="actions"><button class="btn ghost hidden" id="back">← Назад</button><button class="btn primary" id="next" disabled>Дальше →</button></div></section>
+<section class="panel hidden center" id="done"><div class="spark">🌷</div><div class="eyebrow">вот и всё</div><h2 class="question">Спасибо, что ответила!</h2><p class="sub">Вот что ты написала 💗</p><div id="reviews"></div><button class="btn primary" id="restart" style="width:100%;margin-top:12px">Пройти ещё раз</button></section>
+<p class="small">Сделано с улыбкой ✨</p></main>
 <script>
-const questions=["Как у тебя сегодня настроение?","Что тебе нравится делать в свободное время?","Куда бы ты хотела сходить погулять?","Когда тебе было бы удобно встретиться?","И последний вопрос: хочешь как-нибудь погулять вместе? 💗"];
-let step=0,chosen=[];
-const q=document.getElementById('question'),reply=document.getElementById('reply'),count=document.getElementById('count'),bar=document.getElementById('bar'),next=document.getElementById('next');
-function render(){count.textContent='Вопрос '+(step+1)+' из '+questions.length;q.textContent=questions[step];reply.value=chosen[step]||'';next.disabled=!reply.value.trim();next.textContent=step===questions.length-1?'Готово 💗':'Дальше →';bar.style.width=(step/questions.length*100)+'%'}
-reply.addEventListener('input',()=>{chosen[step]=reply.value;next.disabled=!reply.value.trim()});
-next.addEventListener('click',()=>{chosen[step]=reply.value.trim();if(step<questions.length-1){step++;render()}else{document.getElementById('quiz').classList.add('hidden');document.getElementById('result').classList.remove('hidden');bar.style.width='100%';const msg='Ответы Элины 💗\n\n'+questions.map((v,i)=>(i+1)+'. '+v+'\n'+chosen[i]).join('\n\n');document.getElementById('send').href='https://t.me/share/url?url='+encodeURIComponent('https://star-miner23.vercel.app/elina/')+'&text='+encodeURIComponent(msg)}});
-document.getElementById('again').addEventListener('click',()=>{step=0;document.getElementById('result').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');render()});
-render();
-</script>
-</body></html>
+const questions=[
+["Ты бы хотела как-нибудь погулять со мной?","Можно честно 😊"],
+["В какой день тебе было бы удобнее погулять?","Например, в будний день или на выходных."],
+["Куда бы ты хотела сходить вместе?","Можно предложить любое место."],
+["А может, пригласишь меня как-нибудь к себе в гости?","Только если сама захочешь 🙈"],
+["Когда тебе было бы удобно увидеться?","Напиши день или предложи свой вариант 💗"]
+];
+let index=0,answers=Array(questions.length).fill("");
+const intro=document.getElementById("intro"),quiz=document.getElementById("quiz"),done=document.getElementById("done"),reply=document.getElementById("reply"),next=document.getElementById("next"),back=document.getElementById("back");
+function showQuestion(){document.getElementById("counter").textContent="ВОПРОС "+(index+1)+" ИЗ "+questions.length;document.getElementById("question").textContent=questions[index][0];document.getElementById("hint").textContent=questions[index][1];reply.value=answers[index];back.classList.toggle("hidden",index===0);next.textContent=index===questions.length-1?"Посмотреть ответы 💗":"Дальше →";next.disabled=!reply.value.trim();document.getElementById("bar").style.width=(index/questions.length*100)+"%"}
+document.getElementById("start").onclick=()=>{intro.classList.add("hidden");quiz.classList.remove("hidden");showQuestion()};
+reply.oninput=()=>{answers[index]=reply.value;next.disabled=!reply.value.trim()};
+back.onclick=()=>{answers[index]=reply.value;index--;showQuestion()};
+next.onclick=()=>{answers[index]=reply.value.trim();if(index<questions.length-1){index++;showQuestion()}else{quiz.classList.add("hidden");done.classList.remove("hidden");document.getElementById("bar").style.width="100%";document.getElementById("reviews").innerHTML=questions.map((q,i)=>'<div class="review"><b>'+q[0]+'</b><span></span></div>').join("");[...document.querySelectorAll(".review span")].forEach((el,i)=>el.textContent=answers[i])}};
+document.getElementById("restart").onclick=()=>{answers=Array(questions.length).fill("");index=0;done.classList.add("hidden");intro.classList.remove("hidden")};
+</script></body></html>
