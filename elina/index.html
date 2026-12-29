@@ -79,7 +79,7 @@ body:before,body:after{opacity:.42;filter:blur(8px)}
 .loading-track{width:min(270px,75vw);height:7px;margin-top:28px;border-radius:20px;background:#ffffff1a;overflow:hidden}
 .loading-fill{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#ff9bc8,#e6a8e7,#c4b1ff);box-shadow:0 0 18px #e79bdc88;transition:width .18s linear}
 .loading-percent{margin-top:10px;color:#cdbbdc;font-size:12px;font-variant-numeric:tabular-nums}
-.loading-spark{margin-top:35px;color:#f6c4e1;letter-spacing:5px;animation:twinkle 2s infinite}
+.loading-spark{margin-top:35px;color:#f6c4e1;letter-spacing:5px;animation:twinkle 2s infinite}.loading-screen .secret-btn{margin-top:22px;color:#ead8ef;border-color:#ffffff35;background:#ffffff12}
 @keyframes loadBeat{0%,100%{transform:scale(1) rotate(-5deg)}50%{transform:scale(1.13) rotate(5deg)}}
 
 .gift-area{margin-top:24px;text-align:left}
@@ -102,6 +102,7 @@ body:before,body:after{opacity:.42;filter:blur(8px)}
   <div class="loading-track"><div class="loading-fill" id="loadingFill"></div></div>
   <div class="loading-percent" id="loadingPercent">0%</div>
   <div class="loading-spark">✦　♡　✧</div>
+  <button class="secret-btn" id="fakeSkip">Пропустить →</button>
 </section>
 <main class="wrap">
 <section class="intro" id="intro"><div class="tag">✦ кое-что для тебя ✦</div><div class="envelope"><div class="halo"></div><span class="miniheart" style="top:4px;right:4px">♡</span><span class="miniheart" style="bottom:8px;left:0;animation-delay:.7s">✧</span><span class="emoji">💌</span></div><h1 class="h1">Элина,<br>привет :)</h1><p>Хочу кое-что у тебя спросить 😊</p><p class="soft"></p><button class="start" id="start">Начнём? <span aria-hidden="true">→</span></button><div class="tiny">для тебя ♡</div><button class="secret-btn" id="secretOpen">✧ маленький секрет</button></section>
@@ -117,6 +118,7 @@ const loadingLines=["Собираем маленькие моменты…","","
 let loadStart=Date.now(),lineIndex=0;
 const lineTimer=setInterval(()=>{lineIndex=(lineIndex+1)%loadingLines.length;loadingText.textContent=loadingLines[lineIndex]},2700);
 const loadTimer=setInterval(()=>{const progress=Math.min(100,((Date.now()-loadStart)/15000)*100);loadingFill.style.width=progress+"%";loadingPercent.textContent=Math.floor(progress)+"%";if(progress>=100){clearInterval(loadTimer);clearInterval(lineTimer);setTimeout(()=>loadingScreen.classList.add("hide"),350)}},100);
+document.getElementById("fakeSkip").onclick=()=>{loadingText.textContent="Ахах, это была фейк-функция 😅";document.getElementById("fakeSkip").textContent="Попалась! 💗";document.getElementById("fakeSkip").disabled=true};
 
 
 const giftOptions=[
