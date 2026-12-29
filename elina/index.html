@@ -26,30 +26,26 @@ h2{font-size:24px;line-height:1.25;margin:12px 0 20px;letter-spacing:-.5px}
 <div class="progress"><div class="bar" id="bar"></div></div>
 <div class="count" id="count">Вопрос 1 из 5</div>
 <h2 id="question">Как у тебя сегодня настроение?</h2>
-<div class="answers" id="answers"></div>
+<p class="sub" style="margin:-10px 0 15px">Напиши ответ своими словами 💗</p>
+<textarea id="reply" placeholder="Напиши свой ответ здесь..." rows="4" style="width:100%;resize:vertical;border:1px solid #ffffff25;background:#ffffff0b;color:#fff;border-radius:16px;padding:15px;font:inherit;outline:none"></textarea>
 <button class="next" id="next" disabled>Дальше →</button>
 </section>
 <section class="card result hidden" id="result">
 <div class="big">🌷</div><h2>Спасибо за ответы, Элина!</h2>
-<p id="summary"></p>
-<p><strong>Может, как-нибудь погуляем вместе?</strong><br>Буду рад провести с тобой время 💗</p>
-<button class="next" id="again">Посмотреть ещё раз</button>
+<p>Нажми кнопку ниже, чтобы отправить свои ответы 💗</p>
+<a class="next" id="send" href="#" target="_blank" rel="noopener" style="display:block;text-decoration:none">Отправить ответы в Telegram 💌</a>
+<button class="next" id="again" style="margin-top:12px">Изменить ответы</button>
 </section>
 <p class="note">Сделано с теплом 💕</p>
 </main>
 <script>
-const questions=[
-{q:"Как у тебя сегодня настроение?",a:["Отличное! 😄","Нормальное 🙂","Немного устала 🥺"]},
-{q:"Что тебе больше нравится?",a:["Гулять и болтать 🌆","Смотреть фильм 🍿","Просто общаться 💬"]},
-{q:"Куда бы ты хотела сходить?",a:["В парк или погулять 🌳","За вкусняшками 🍓","Пока не решила 😊"]},
-{q:"Когда тебе удобнее встретиться?",a:["На этой неделе","На выходных","Когда будет свободное время"]},
-{q:"И последний вопрос…",a:["Да, давай погуляем! 💗","Можно сначала пообщаться 😊","Давай решим вместе ✨"]}
-];
+const questions=["Как у тебя сегодня настроение?","Что тебе нравится делать в свободное время?","Куда бы ты хотела сходить погулять?","Когда тебе было бы удобно встретиться?","И последний вопрос: хочешь как-нибудь погулять вместе? 💗"];
 let step=0,chosen=[];
-const q=document.getElementById('question'),answers=document.getElementById('answers'),count=document.getElementById('count'),bar=document.getElementById('bar'),next=document.getElementById('next');
-function render(){const item=questions[step];count.textContent='Вопрос '+(step+1)+' из '+questions.length;q.textContent=item.q;answers.innerHTML='';item.a.forEach((v,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=v;b.type='button';b.addEventListener('click',()=>{chosen[step]=v;[...answers.children].forEach(x=>x.style.borderColor='');b.style.borderColor='#ff83b7';next.disabled=false});answers.appendChild(b)});next.disabled=!chosen[step];next.textContent=step===questions.length-1?'Готово 💗':'Дальше →';bar.style.width=(step/questions.length*100)+'%'}
-next.addEventListener('click',()=>{if(!chosen[step])return;if(step<questions.length-1){step++;render()}else{document.getElementById('quiz').classList.add('hidden');document.getElementById('result').classList.remove('hidden');document.getElementById('summary').textContent='Твои ответы: '+chosen.join(' · ');bar.style.width='100%'}});
-document.getElementById('again').addEventListener('click',()=>{step=0;chosen=[];document.getElementById('result').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');render()});
+const q=document.getElementById('question'),reply=document.getElementById('reply'),count=document.getElementById('count'),bar=document.getElementById('bar'),next=document.getElementById('next');
+function render(){count.textContent='Вопрос '+(step+1)+' из '+questions.length;q.textContent=questions[step];reply.value=chosen[step]||'';next.disabled=!reply.value.trim();next.textContent=step===questions.length-1?'Готово 💗':'Дальше →';bar.style.width=(step/questions.length*100)+'%'}
+reply.addEventListener('input',()=>{chosen[step]=reply.value;next.disabled=!reply.value.trim()});
+next.addEventListener('click',()=>{chosen[step]=reply.value.trim();if(step<questions.length-1){step++;render()}else{document.getElementById('quiz').classList.add('hidden');document.getElementById('result').classList.remove('hidden');bar.style.width='100%';const msg='Ответы Элины 💗\n\n'+questions.map((v,i)=>(i+1)+'. '+v+'\n'+chosen[i]).join('\n\n');document.getElementById('send').href='https://t.me/share/url?url='+encodeURIComponent('https://star-miner23.vercel.app/elina/')+'&text='+encodeURIComponent(msg)}});
+document.getElementById('again').addEventListener('click',()=>{step=0;document.getElementById('result').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');render()});
 render();
 </script>
 </body></html>
