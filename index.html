@@ -1267,6 +1267,7 @@ footer{border-color:#ffffff14;color:#9da99c}
       console.warn("STAR MARKET: не удалось синхронизировать каталог", error?.message || "");
       return;
     }
+    document.querySelectorAll(".gift").forEach(card => { card.dataset.dbActive = "false"; });
     data.forEach(applyProductToCatalog);
   }
   async function loadAdminDashboard() {
