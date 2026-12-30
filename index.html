@@ -683,6 +683,12 @@ header{backdrop-filter:blur(6px)}
   header .header-cta{display:none!important}
   header .header-register{font-size:10px!important}
 }
+.header-actions{display:flex;align-items:center;gap:8px}
+.header-admin{border:1px solid #c6ff4d;cursor:pointer;font:inherit;font-weight:900}
+@media(max-width:560px){
+  header .header-actions{gap:5px}
+  header .header-register,header .header-admin{padding:8px 9px!important;font-size:11px!important}
+}
 
 /* iOS-inspired motion, profile and admin workspace */
 :root{--ios-glass:rgba(25,31,26,.76);--ios-stroke:rgba(255,255,255,.09)}
@@ -865,7 +871,7 @@ footer{border-color:#ffffff14;color:#9da99c}
  .chip-one{right:-2px}.chip-two{left:-2px}
 }
 
-</style></head><body><div class="wrap"><header><div class="brand">⭐ STAR <span>MARKET</span></div><nav class="top-nav" aria-label="Главная навигация"><a href="#catalog">Каталог</a><a href="#how">Как купить</a><button class="nav-info-btn" id="faqNavBtn" type="button">FAQ</button><button class="nav-info-btn" id="tutorialReplay" type="button">Туториал</button></nav><div class="header-actions"><a class="header-register" id="headerRegister" href="#account">Регистрация</a><a class="header-cta" href="#catalog">Выбрать товар <span>↗</span></a></div></header><main><div class="hero"><div class="hero-copy"><div class="tag"><span class="live-dot"></span> STAR MARKET · TELEGRAM STORE</div><h1>Твой Telegram.<br><span>Твои правила.</span></h1><p class="intro">Звёзды, Premium и подарки в одном месте. Выбирай товар, оформляй заказ и следи за статусом в личном кабинете.</p><div class="hero-actions"><a class="hero-primary" href="#catalog">Открыть каталог <span>↘</span></a><a class="hero-secondary" href="https://t.me/PAVEL_DuROv014" target="_blank" rel="noopener">Задать вопрос</a></div><div class="hero-meta"><span>✦ Понятные цены</span><span>✦ Заказы в личном кабинете</span><span>✦ Поддержка в Telegram</span></div></div><div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="star-card"><div class="star-card-top"><span>STAR MARKET</span><span>✦ 01</span></div><div class="big-star">⭐</div><strong>Telegram Stars</strong><small>Пополняй возможности</small><div class="star-card-bottom"><span>FAST ORDER</span><span>● ONLINE</span></div></div><div class="floating-chip chip-one">💎 Premium</div><div class="floating-chip chip-two">🎁 Gifts</div></div></div>
+</style></head><body><div class="wrap"><header><div class="brand">⭐ STAR <span>MARKET</span></div><nav class="top-nav" aria-label="Главная навигация"><a href="#catalog">Каталог</a><a href="#how">Как купить</a><button class="nav-info-btn" id="faqNavBtn" type="button">FAQ</button><button class="nav-info-btn" id="tutorialReplay" type="button">Туториал</button></nav><div class="header-actions"><a class="header-register" id="headerRegister" href="#account">Регистрация</a><button class="header-register header-admin" id="headerAdmin" type="button" hidden>Админка</button><a class="header-cta" href="#catalog">Выбрать товар <span>↗</span></a></div></header><main><div class="hero"><div class="hero-copy"><div class="tag"><span class="live-dot"></span> STAR MARKET · TELEGRAM STORE</div><h1>Твой Telegram.<br><span>Твои правила.</span></h1><p class="intro">Звёзды, Premium и подарки в одном месте. Выбирай товар, оформляй заказ и следи за статусом в личном кабинете.</p><div class="hero-actions"><a class="hero-primary" href="#catalog">Открыть каталог <span>↘</span></a><a class="hero-secondary" href="https://t.me/PAVEL_DuROv014" target="_blank" rel="noopener">Задать вопрос</a></div><div class="hero-meta"><span>✦ Понятные цены</span><span>✦ Заказы в личном кабинете</span><span>✦ Поддержка в Telegram</span></div></div><div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="star-card"><div class="star-card-top"><span>STAR MARKET</span><span>✦ 01</span></div><div class="big-star">⭐</div><strong>Telegram Stars</strong><small>Пополняй возможности</small><div class="star-card-bottom"><span>FAST ORDER</span><span>● ONLINE</span></div></div><div class="floating-chip chip-one">💎 Premium</div><div class="floating-chip chip-two">🎁 Gifts</div></div></div>
 <div class="newyear-banner"><span class="newyear-spark">✦</span><div><strong>🎄 Завтра Новый год!</strong><p>Самое время подготовить праздничный сюрприз — подари близким немного Telegram Stars ⭐</p></div><span class="newyear-spark">✦</span></div>
 <section id="catalog"><h2>⭐ Купить Telegram Stars</h2><p class="hint">Выбери пакет звёзд. Цена рассчитана по курсу 1 ⭐ = 1,40 ₽.</p><div class="tools"><input class="search" id="search" type="search" placeholder="🔎 Найти пакет..." aria-label="Поиск пакета звёзд"><span class="count" id="count" aria-live="polite">Пакетов: 8</span></div><nav class="shop-categories" id="shopCategories" aria-label="Категории магазина"><button class="shop-category active" data-category="all">Все товары <span class="tab-count">15</span></button><button class="shop-category" data-category="stars">⭐ Stars <span class="tab-count">8</span></button><button class="shop-category" data-category="premium">💎 Premium <span class="tab-count">3</span></button><button class="shop-category" data-category="gifts">🎁 Подарки <span class="tab-count">4</span></button></nav><div class="grid category-grid category-section" id="gifts" data-section="stars"><article class="gift" data-price="50"><div class="emoji">⭐</div><h3>50 Stars</h3><p>Telegram Stars</p><div class="price">70 ₽</div><button class="buy" data-gift="50 Telegram Stars — 70 ₽">Купить звёзды</button></article><article class="gift" data-price="100"><div class="emoji">⭐</div><h3>100 Stars</h3><p>Telegram Stars</p><div class="price">140 ₽</div><button class="buy" data-gift="100 Telegram Stars — 140 ₽">Купить звёзды</button></article><article class="gift featured-gift" data-price="250"><div class="emoji">⭐</div><h3>250 Stars</h3><p>Telegram Stars</p><div class="price">350 ₽</div><button class="buy" data-gift="250 Telegram Stars — 350 ₽">Купить звёзды</button></article><article class="gift" data-price="500"><div class="emoji">⭐</div><h3>500 Stars</h3><p>Telegram Stars</p><div class="price">700 ₽</div><button class="buy" data-gift="500 Telegram Stars — 700 ₽">Купить звёзды</button></article><article class="gift" data-price="750"><div class="emoji">⭐</div><h3>750 Stars</h3><p>Telegram Stars</p><div class="price">1 050 ₽</div><button class="buy" data-gift="750 Telegram Stars — 1050 ₽">Купить звёзды</button></article><article class="gift" data-price="1000"><div class="emoji">⭐</div><h3>1 000 Stars</h3><p>Telegram Stars</p><div class="price">1 400 ₽</div><button class="buy" data-gift="1000 Telegram Stars — 1400 ₽">Купить звёзды</button></article><article class="gift" data-price="2500"><div class="emoji">⭐</div><h3>2 500 Stars</h3><p>Telegram Stars</p><div class="price">3 500 ₽</div><button class="buy" data-gift="2500 Telegram Stars — 3500 ₽">Купить звёзды</button></article><article class="gift" data-price="5000"><div class="emoji">⭐</div><h3>5 000 Stars</h3><p>Telegram Stars</p><div class="price">7 000 ₽</div><button class="buy" data-gift="5000 Telegram Stars — 7000 ₽">Купить звёзды</button></article></div>
 <div class="extra-catalog">
@@ -986,7 +992,8 @@ footer{border-color:#ffffff14;color:#9da99c}
       let sectionShown = 0;
       section.querySelectorAll(".gift").forEach(card => {
         const matchesText = card.textContent.toLocaleLowerCase("ru").replace(/\s/g, "").includes(query);
-        card.hidden = !(categoryMatches && matchesText);
+        const activeMatches = card.dataset.dbActive !== "false";
+        card.hidden = !(activeMatches && categoryMatches && matchesText);
         if (!card.hidden) { shown++; sectionShown++; }
       });
       section.hidden = !categoryMatches || sectionShown === 0;
@@ -1167,9 +1174,11 @@ footer{border-color:#ffffff14;color:#9da99c}
       document.getElementById("profileBadge").textContent = isAdmin ? "ADMIN" : "АКТИВЕН";
       document.getElementById("profileBadge").classList.toggle("is-admin", isAdmin);
       document.getElementById("adminJump").hidden = !isAdmin;
-      adminPanel.hidden = !isAdmin;
+      adminPanel.hidden = true;
       const headerButton = document.getElementById("headerRegister");
-      if (headerButton) headerButton.textContent = isAdmin ? "Админ · Профиль" : "Мой профиль";
+      if (headerButton) headerButton.textContent = "Профиль";
+      const headerAdmin = document.getElementById("headerAdmin");
+      if (headerAdmin) headerAdmin.hidden = !isAdmin;
       if (isAdmin) loadAdminDashboard();
     } else {
       document.body.classList.remove("auth-locked");
@@ -1182,8 +1191,11 @@ footer{border-color:#ffffff14;color:#9da99c}
       document.getElementById("profileBadge").classList.remove("is-admin");
       document.getElementById("adminJump").hidden = true;
       adminPanel.hidden = true;
+      document.getElementById("account").hidden = true;
       const headerButton = document.getElementById("headerRegister");
-      if (headerButton) headerButton.textContent = "Регистрация";
+      if (headerButton) headerButton.textContent = "Войти";
+      const headerAdmin = document.getElementById("headerAdmin");
+      if (headerAdmin) headerAdmin.hidden = true;
     }
   }
   async function renderCloudOrders() {
@@ -1223,6 +1235,39 @@ footer{border-color:#ffffff14;color:#9da99c}
     if (className) node.className = className;
     if (value !== undefined) node.textContent = value;
     return node;
+  }
+  function findCatalogCard(product) {
+    const cards = [...document.querySelectorAll(".gift")];
+    if (product.category === "stars" && product.amount != null) {
+      return cards.find(card => Number(card.dataset.price) === Number(product.amount));
+    }
+    const clean = value => String(value || "").toLocaleLowerCase("ru").replace(/[^\\p{L}\\p{N}]/gu, "");
+    const target = clean(product.title);
+    return cards.find(card => {
+      const heading = clean(card.querySelector("h3")?.textContent);
+      return heading && (heading === target || heading.includes(target) || target.includes(heading));
+    });
+  }
+  function applyProductToCatalog(product) {
+    const card = findCatalogCard(product);
+    if (!card) return;
+    card.dataset.dbActive = String(!!product.active);
+    if (product.amount != null) card.dataset.price = String(product.amount);
+    const priceEl = card.querySelector(".price");
+    if (priceEl) priceEl.textContent = Number(product.price_rub) > 0
+      ? Number(product.price_rub).toLocaleString("ru-RU") + " ₽" : "Уточнить цену";
+    const buy = card.querySelector("[data-gift]");
+    if (buy) buy.dataset.gift = product.title + (Number(product.price_rub) > 0 ? " — " + Number(product.price_rub).toLocaleString("ru-RU") + " ₽" : " — цена уточняется");
+    updateCatalog();
+  }
+  async function syncPublicCatalog() {
+    if (!sbClient) return;
+    const {data,error} = await sbClient.from("products").select("id,category,title,amount,price_rub,active,sort_order").order("sort_order",{ascending:true});
+    if (error || !Array.isArray(data)) {
+      console.warn("STAR MARKET: не удалось синхронизировать каталог", error?.message || "");
+      return;
+    }
+    data.forEach(applyProductToCatalog);
   }
   async function loadAdminDashboard() {
     if (!currentUser || currentUser.app_metadata?.role !== "admin" || adminLoading) return;
@@ -1285,14 +1330,16 @@ footer{border-color:#ffffff14;color:#9da99c}
       save.addEventListener("click",async()=>{
         const value=price.value.trim()===""?null:Number(price.value);
         if(value!==null && (!Number.isInteger(value)||value<0)){alert("Укажи корректную цену в рублях.");return;}
-        save.disabled=true;save.textContent="…";
-        const {error}=await sbClient.from("products").update({price_rub:value,active:active.checked}).eq("id",product.id);
+        save.disabled=true;save.textContent="Сохраняю…";
+        const {data:saved,error}=await sbClient.from("products").update({price_rub:value,active:active.checked}).eq("id",product.id).select("id,price_rub,active").maybeSingle();
         save.disabled=false;save.textContent="Сохранить";
         if(error){alert("Не удалось сохранить товар: "+error.message);return;}
-        product.price_rub=value;product.active=active.checked;
-        const card=[...document.querySelectorAll(".gift")].find(el=>el.querySelector("h3")?.textContent.trim()===product.title);
-        if(card){card.hidden=!product.active;const priceEl=card.querySelector(".price");if(priceEl)priceEl.textContent=value===null?"Уточнить цену":value.toLocaleString("ru-RU")+" ₽";}
-        save.textContent="✓ Готово";setTimeout(()=>{save.textContent="Сохранить";},1200);
+        if(!saved){alert("База не подтвердила изменение. Проверь вход администратора и права доступа, затем обнови страницу.");return;}
+        product.price_rub=saved.price_rub;product.active=saved.active;
+        price.value=saved.price_rub ?? "";
+        active.checked=!!saved.active;
+        applyProductToCatalog(product);
+        save.textContent="✓ Сохранено";setTimeout(()=>{save.textContent="Сохранить";},1500);
       });
       row.append(name,price,activeLabel,save);adminProducts.append(row);
     });
@@ -1320,6 +1367,7 @@ footer{border-color:#ffffff14;color:#9da99c}
         "https://znyymbfcjekjucirauxq.supabase.co",
         "sb_publishable_ebjqKBF8hCg2-uxuAY7tlg_HIOPLUSY"
       );
+      syncPublicCatalog();
       sbClient.auth.onAuthStateChange((_event, session) => {
         currentUser = session?.user?.email_confirmed_at ? session.user : null;
         document.body.classList.remove("auth-locked");
@@ -1337,10 +1385,22 @@ footer{border-color:#ffffff14;color:#9da99c}
   document.getElementById("headerRegister").addEventListener("click", event => {
     event.preventDefault();
     if (currentUser?.email_confirmed_at) {
-      document.getElementById("orders").scrollIntoView({behavior:"smooth",block:"center"});
-    } else openAuth("signup");
+      const profile = document.getElementById("account");
+      profile.hidden = false;
+      profile.scrollIntoView({behavior:"smooth",block:"start"});
+    } else openAuth("login");
   });
-  document.getElementById("adminJump").addEventListener("click",()=>adminPanel.scrollIntoView({behavior:"smooth",block:"start"}));
+  document.getElementById("headerAdmin").addEventListener("click",()=>{
+    if (!currentUser || currentUser.app_metadata?.role !== "admin") return;
+    adminPanel.hidden = false;
+    adminPanel.scrollIntoView({behavior:"smooth",block:"start"});
+    adminLoading = false;
+    loadAdminDashboard();
+  });
+  document.getElementById("adminJump").addEventListener("click",()=>{
+    adminPanel.hidden = false;
+    adminPanel.scrollIntoView({behavior:"smooth",block:"start"});
+  });
   document.getElementById("adminRefresh").addEventListener("click",()=>{adminLoading=false;loadAdminDashboard();});
 
   accountLogout.addEventListener("click", async () => {
