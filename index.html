@@ -798,6 +798,73 @@ footer{font-size:13px}
   .chip-one{right:0;top:15px}
   .chip-two{left:0;bottom:12px}
 }
+
+/* STAR MARKET — refreshed premium storefront */
+:root{--bg:#090d12;--line:#26323d;--mint:#c6ff4d;--text:#f4f7ef;--muted:#a5afaa;color-scheme:dark}
+body{background:radial-gradient(ellipse at 50% -20%,#263b25 0,transparent 46%),#090d12;color:#f4f7ef}
+.wrap{max-width:1120px}
+header{height:auto;min-height:72px;border-bottom:1px solid #ffffff12;background:#090d12eF}
+.brand{color:#f4f7ef}.brand span{color:#c6ff4d}
+header a,.support{background:#c6ff4d;color:#10170b}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:38px;text-align:left;padding:72px 0 58px}
+.hero-copy{min-width:0}.hero-copy .tag{background:#1b2818;border-color:#536b36;color:#d9ff9b}
+h1{font-size:clamp(42px,5.7vw,68px);line-height:1.02;letter-spacing:-2.8px;color:#f7f9f2}
+h1 span{color:#c6ff4d;background:none}
+.intro{margin:0;max-width:510px;color:#b9c4bb;font-size:17px;line-height:1.75}
+.hero-actions{display:flex;gap:12px;margin-top:25px}
+.hero-actions a{min-width:170px;padding:14px 19px;border-radius:13px;font-weight:900;text-align:center;text-decoration:none}
+.hero-primary{background:#c6ff4d;color:#10170b}
+.hero-secondary{border:1px solid #3b4a3b;background:#141c16;color:#f3f6ed}
+.hero-meta{display:flex;flex-wrap:wrap;gap:13px;margin-top:23px;color:#aab5a8;font-size:13px}
+.hero-art{position:relative;display:grid;place-items:center;min-height:360px;isolation:isolate}
+.hero-art:before{content:"";position:absolute;width:290px;height:290px;border-radius:50%;background:#c6ff4d14;filter:blur(35px);z-index:-1}
+.star-card{position:relative;width:min(360px,88%);height:290px;padding:23px;border:1px solid #64784b;border-radius:26px;background:linear-gradient(145deg,#202c1c,#101711 72%);box-shadow:0 28px 65px #0008;transform:rotate(-3deg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.star-card-top{position:absolute;top:20px;left:22px;right:22px;display:flex;justify-content:space-between;color:#aebba4;font-size:11px;font-weight:900;letter-spacing:2px}
+.big-star{font-size:76px;line-height:1;margin:8px 0 13px;filter:drop-shadow(0 8px 15px #c6ff4d33)}
+.star-card strong{font-size:25px;line-height:1.2;color:#f4f7ef}
+.star-card small{display:block;margin-top:8px;color:#aebba4;font-size:14px;line-height:1.4}
+.star-card-bottom{position:absolute;left:22px;right:22px;bottom:20px;display:flex;justify-content:space-between;color:#c6ff4d;font-size:10px;font-weight:950;letter-spacing:1.6px}
+.floating-chip{position:absolute;padding:11px 15px;border:1px solid #48573c;border-radius:14px;background:#172118;color:#eff8e6;font-size:13px;font-weight:850;box-shadow:0 12px 28px #0006}
+.chip-one{right:0;top:55px}.chip-two{left:0;bottom:45px}
+.newyear-banner{border:1px solid #465a32;background:linear-gradient(100deg,#1d2b18,#111a13);border-radius:17px;color:#e8f4dc}
+.newyear-banner p{color:#b9c7ad}
+section{scroll-margin-top:90px}
+#catalog h2{color:#f4f7ef}
+.hint{color:#a5b0a5}
+.shop-category{background:#141c17;border-color:#344332;color:#d7e2d0}
+.shop-category.active{background:#c6ff4d;color:#11180d;border-color:#c6ff4d}
+.gift{background:linear-gradient(150deg,#19231a,#111914);border-color:#2d3b2d;box-shadow:0 12px 28px #0003}
+.gift h3{color:#f1f5eb}.gift p{color:#a6b1a2}.price{color:#c6ff4d}
+.buy,.primary{background:#c6ff4d;color:#10170b;box-shadow:0 8px 20px #c6ff4d20}
+.market,.panel{background:linear-gradient(145deg,#17221a,#101712);border-color:#2d3b2d;color:#c4cec0}
+footer{border-color:#ffffff14;color:#9da99c}
+@media(max-width:760px){
+ .hero{display:flex;flex-direction:column;gap:14px;padding:38px 0 28px;text-align:center}
+ .hero-copy{width:100%;text-align:center}
+ .hero-copy .tag{font-size:10px}
+ h1{font-size:clamp(38px,10vw,48px);letter-spacing:-1.8px;margin:17px 0 12px}
+ .intro{font-size:16px;line-height:1.65;margin:0 auto}
+ .hero-actions{flex-direction:column;gap:10px;margin-top:20px}
+ .hero-actions a{width:100%;padding:15px}
+ .hero-meta{justify-content:center;gap:8px 13px;margin-top:18px;font-size:12px}
+ .hero-art{width:100%;max-width:390px;height:285px;min-height:285px;margin:0 auto;padding:10px 0;overflow:visible}
+ .star-card{width:min(300px,78vw);height:230px;padding:18px;transform:rotate(-2deg);border-radius:22px}
+ .star-card-top{top:16px;left:17px;right:17px;font-size:9px}
+ .big-star{font-size:59px;line-height:1;margin:8px 0 10px}
+ .star-card strong{font-size:21px;line-height:1.2}
+ .star-card small{font-size:12px;line-height:1.4;margin-top:7px}
+ .star-card-bottom{left:17px;right:17px;bottom:15px;font-size:9px;letter-spacing:1px}
+ .floating-chip{font-size:11px;padding:9px 11px;border-radius:12px}
+ .chip-one{right:1px;top:20px}.chip-two{left:1px;bottom:20px}
+}
+@media(max-width:420px){
+ .hero-art{height:265px;min-height:265px}
+ .star-card{height:218px;width:min(278px,78vw)}
+ .big-star{font-size:53px}
+ .star-card strong{font-size:19px}
+ .chip-one{right:-2px}.chip-two{left:-2px}
+}
+
 </style></head><body><div class="wrap"><header><div class="brand">⭐ STAR <span>MARKET</span></div><nav class="top-nav" aria-label="Главная навигация"><a href="#catalog">Каталог</a><a href="#how">Как купить</a><button class="nav-info-btn" id="faqNavBtn" type="button">FAQ</button><button class="nav-info-btn" id="tutorialReplay" type="button">Туториал</button></nav><div class="header-actions"><a class="header-register" id="headerRegister" href="#account">Регистрация</a><a class="header-cta" href="#catalog">Выбрать товар <span>↗</span></a></div></header><main><div class="hero"><div class="hero-copy"><div class="tag"><span class="live-dot"></span> STAR MARKET · TELEGRAM STORE</div><h1>Твой Telegram.<br><span>Твои правила.</span></h1><p class="intro">Звёзды, Premium и подарки в одном месте. Выбирай товар, оформляй заказ и следи за статусом в личном кабинете.</p><div class="hero-actions"><a class="hero-primary" href="#catalog">Открыть каталог <span>↘</span></a><a class="hero-secondary" href="https://t.me/PAVEL_DuROv014" target="_blank" rel="noopener">Задать вопрос</a></div><div class="hero-meta"><span>✦ Понятные цены</span><span>✦ Заказы в личном кабинете</span><span>✦ Поддержка в Telegram</span></div></div><div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="star-card"><div class="star-card-top"><span>STAR MARKET</span><span>✦ 01</span></div><div class="big-star">⭐</div><strong>Telegram Stars</strong><small>Пополняй возможности</small><div class="star-card-bottom"><span>FAST ORDER</span><span>● ONLINE</span></div></div><div class="floating-chip chip-one">💎 Premium</div><div class="floating-chip chip-two">🎁 Gifts</div></div></div>
 <div class="newyear-banner"><span class="newyear-spark">✦</span><div><strong>🎄 Завтра Новый год!</strong><p>Самое время подготовить праздничный сюрприз — подари близким немного Telegram Stars ⭐</p></div><span class="newyear-spark">✦</span></div>
 <section id="catalog"><h2>⭐ Купить Telegram Stars</h2><p class="hint">Выбери пакет звёзд. Цена рассчитана по курсу 1 ⭐ = 1,40 ₽.</p><div class="tools"><input class="search" id="search" type="search" placeholder="🔎 Найти пакет..." aria-label="Поиск пакета звёзд"><span class="count" id="count" aria-live="polite">Пакетов: 8</span></div><nav class="shop-categories" id="shopCategories" aria-label="Категории магазина"><button class="shop-category active" data-category="all">Все товары <span class="tab-count">15</span></button><button class="shop-category" data-category="stars">⭐ Stars <span class="tab-count">8</span></button><button class="shop-category" data-category="premium">💎 Premium <span class="tab-count">3</span></button><button class="shop-category" data-category="gifts">🎁 Подарки <span class="tab-count">4</span></button></nav><div class="grid category-grid category-section" id="gifts" data-section="stars"><article class="gift" data-price="50"><div class="emoji">⭐</div><h3>50 Stars</h3><p>Telegram Stars</p><div class="price">70 ₽</div><button class="buy" data-gift="50 Telegram Stars — 70 ₽">Купить звёзды</button></article><article class="gift" data-price="100"><div class="emoji">⭐</div><h3>100 Stars</h3><p>Telegram Stars</p><div class="price">140 ₽</div><button class="buy" data-gift="100 Telegram Stars — 140 ₽">Купить звёзды</button></article><article class="gift featured-gift" data-price="250"><div class="emoji">⭐</div><h3>250 Stars</h3><p>Telegram Stars</p><div class="price">350 ₽</div><button class="buy" data-gift="250 Telegram Stars — 350 ₽">Купить звёзды</button></article><article class="gift" data-price="500"><div class="emoji">⭐</div><h3>500 Stars</h3><p>Telegram Stars</p><div class="price">700 ₽</div><button class="buy" data-gift="500 Telegram Stars — 700 ₽">Купить звёзды</button></article><article class="gift" data-price="750"><div class="emoji">⭐</div><h3>750 Stars</h3><p>Telegram Stars</p><div class="price">1 050 ₽</div><button class="buy" data-gift="750 Telegram Stars — 1050 ₽">Купить звёзды</button></article><article class="gift" data-price="1000"><div class="emoji">⭐</div><h3>1 000 Stars</h3><p>Telegram Stars</p><div class="price">1 400 ₽</div><button class="buy" data-gift="1000 Telegram Stars — 1400 ₽">Купить звёзды</button></article><article class="gift" data-price="2500"><div class="emoji">⭐</div><h3>2 500 Stars</h3><p>Telegram Stars</p><div class="price">3 500 ₽</div><button class="buy" data-gift="2500 Telegram Stars — 3500 ₽">Купить звёзды</button></article><article class="gift" data-price="5000"><div class="emoji">⭐</div><h3>5 000 Stars</h3><p>Telegram Stars</p><div class="price">7 000 ₽</div><button class="buy" data-gift="5000 Telegram Stars — 7000 ₽">Купить звёзды</button></article></div>
