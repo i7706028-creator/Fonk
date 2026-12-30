@@ -741,8 +741,6 @@ header{background:rgba(10,14,11,.78);border-bottom-color:rgba(255,255,255,.08);b
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* Required verified account gate + guided first visit */
-body.auth-locked main,body.auth-locked .site-footer{filter:blur(5px);pointer-events:none;user-select:none}
-body.auth-locked{overflow:hidden}
 .auth-modal{z-index:1001}
 .auth-modal .dialog{animation:authPop .32s cubic-bezier(.2,.8,.2,1)}
 @keyframes authPop{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
@@ -802,7 +800,6 @@ body.auth-locked{overflow:hidden}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
 <script>
 (() => {
-  document.body.classList.add("auth-locked");
   const supportUsername = "PAVEL_DuROv014";
   const modal = document.getElementById("modal");
   const search = document.getElementById("search");
@@ -878,6 +875,11 @@ body.auth-locked{overflow:hidden}
   }
 
   function openProduct(name, card) {
+    if (!currentUser) {
+      openAuth("signup");
+      setAuthMessage("Чтобы оформить покупку, сначала создай аккаунт и подтверди email. Каталог доступен без регистрации.", false);
+      return;
+    }
     selectedProduct = name;
     const raw = card?.querySelector(".price")?.textContent || "";
     const digits = raw.replace(/[^0-9]/g, "");
@@ -1004,7 +1006,6 @@ body.auth-locked{overflow:hidden}
     document.getElementById("authEmail").focus();
   }
   function closeAuth() {
-    if (document.body.classList.contains("auth-locked")) return;
     authModal.classList.remove("open");
     if (!modal.classList.contains("open")) document.body.style.overflow = "";
   }
@@ -1044,8 +1045,8 @@ body.auth-locked{overflow:hidden}
       if (headerButton) headerButton.textContent = isAdmin ? "Админ · Профиль" : "Мой профиль";
       if (isAdmin) loadAdminDashboard();
     } else {
-      document.body.classList.add("auth-locked");
-      accountStatus.textContent = "Зарегистрируйся и подтверди email, чтобы пользоваться магазином.";
+      document.body.classList.remove("auth-locked");
+      accountStatus.textContent = "Ты просматриваешь магазин как гость. Для покупки создай аккаунт и подтверди email.";
       accountEmail.textContent = "Гость";
       accountOpenAuth.hidden = false;
       accountLogout.hidden = true;
@@ -1179,7 +1180,7 @@ body.auth-locked{overflow:hidden}
     const { data, error } = await sbClient.auth.getSession();
     if (error) setAuthMessage(error.message, true);
     currentUser = data?.session?.user || null;
-    if (!currentUser?.email_confirmed_at) { currentUser = null; openAuth("signup"); }
+    if (!currentUser?.email_confirmed_at) currentUser = null;
     updateAccountUI();
     if (currentUser) await renderCloudOrders();
     else renderOrders();
@@ -1194,8 +1195,7 @@ body.auth-locked{overflow:hidden}
       );
       sbClient.auth.onAuthStateChange((_event, session) => {
         currentUser = session?.user?.email_confirmed_at ? session.user : null;
-        if (!currentUser) document.body.classList.add("auth-locked");
-        else document.body.classList.remove("auth-locked");
+        document.body.classList.remove("auth-locked");
         updateAccountUI();
         setTimeout(() => {
           if (currentUser) renderCloudOrders();
@@ -1225,7 +1225,7 @@ body.auth-locked{overflow:hidden}
   document.getElementById("authLoginTab").addEventListener("click", () => { authMode="login"; updateAuthMode(); setAuthMessage("",false); });
   document.getElementById("authSignupTab").addEventListener("click", () => { authMode="signup"; updateAuthMode(); setAuthMessage("После регистрации может прийти письмо для подтверждения почты.",false); });
   document.getElementById("authModeToggle").addEventListener("click", () => { authMode = authMode==="signup" ? "login" : "signup"; updateAuthMode(); setAuthMessage("",false); });
-  authModal.addEventListener("click", event => { if (event.target === authModal && !document.body.classList.contains("auth-locked")) closeAuth(); });
+  authModal.addEventListener("click", event => { if (event.target === authModal) closeAuth(); });
   authForm.addEventListener("submit", async event => {
     event.preventDefault();
     if (!sbClient) { setAuthMessage("Сервис аккаунтов не загрузился. Обнови страницу и попробуй снова.",true); return; }
@@ -1251,7 +1251,7 @@ body.auth-locked{overflow:hidden}
         }
       } else if (authMode === "verify") {
         const token = document.getElementById("authOtp").value.trim();
-        if (!/^\\d{6}$/.test(token)) throw new Error("Введи шестизначный код из письма.");
+        if (!/^\d{6}$/.test(token)) throw new Error("Введи шестизначный код из письма.");
         const { data, error } = await sbClient.auth.verifyOtp({ email, token, type: "signup" });
         if (error) throw error;
         currentUser = data.user;
