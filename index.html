@@ -586,6 +586,48 @@ header{backdrop-filter:blur(6px)}
   .gift:hover,.buy:hover,.primary:hover{transform:none;filter:none}
 }
 
+
+/* Mobile-first usability overrides */
+@media(max-width:700px){
+  html,body{max-width:100%;overflow-x:hidden}
+  .wrap{width:100%;padding-left:16px;padding-right:16px}
+  header{height:auto;min-height:0;padding:14px 0;display:flex;flex-direction:column;align-items:stretch;gap:12px}
+  .brand{font-size:20px;text-align:center}
+  .top-nav,.header-actions{width:100%;display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+  .header-actions a,.top-nav a{font-size:13px;padding:10px 12px}
+  .hero{display:flex;flex-direction:column;padding:30px 0 22px;gap:18px}
+  .hero-copy{width:100%;text-align:center}
+  .hero-art{width:100%;max-width:340px;margin:0 auto;min-height:260px}
+  .hero-meta{display:flex;flex-direction:column;align-items:center;gap:7px}
+  .hero-actions{display:flex;flex-direction:column;gap:10px}
+  .hero-actions a{width:100%;text-align:center}
+  .newyear-banner{display:flex;flex-direction:column;gap:6px}
+  .tools{display:flex;flex-direction:column;align-items:stretch}
+  .shop-categories,.category-tabs{display:flex;flex-wrap:wrap;overflow:visible}
+  .shop-category,.category-tab{flex:1 1 calc(50% - 8px);min-width:0;text-align:center;white-space:normal}
+  .category-section{padding:14px!important;margin:0 0 18px!important}
+  .category-grid,.grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+  .gift{width:100%;min-height:0!important;padding:17px!important;display:flex;flex-direction:column;align-items:stretch}
+  .gift .emoji{margin-bottom:10px}
+  .gift h3,.gift p,.gift .price{overflow-wrap:anywhere}
+  .buy,.primary,.secondary{min-height:48px;font-size:15px}
+  .trust-strip,.review-list,.steps-grid,.info-section,.footer-main,.footer-bottom{display:flex!important;flex-direction:column!important;grid-template-columns:1fr!important;gap:12px}
+  .trust-strip>div{width:100%}
+  .step-card,.info-copy,.info-points,.footer-main>div{width:100%;min-width:0}
+  .order-row{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+  .modal{align-items:flex-end;padding:0}
+  .dialog{width:100%;max-width:none;max-height:92dvh;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+  .summary{display:flex;flex-direction:column;gap:5px}
+  .support{position:static;display:flex;width:max-content;margin:12px auto 20px}
+  .footer-links{display:flex;flex-wrap:wrap;gap:12px}
+}
+.qr-payment{text-align:center;display:flex;flex-direction:column;align-items:center;gap:9px}
+.qr-payment>b{color:#c6ff4d;font-size:16px}
+.qr-payment p{margin:0;max-width:330px}
+.payment-qr{display:block;width:min(220px,70vw);height:auto;aspect-ratio:1;object-fit:contain;background:#fff;border:10px solid #fff;border-radius:12px}
+.qr-caption{font-size:11px;color:var(--muted);line-height:1.55}
+.qr-open{display:block;width:100%;padding:12px;border-radius:10px;background:#c6ff4d;color:#11170a;text-decoration:none;font-weight:900}
+@media(max-width:380px){.wrap{padding-left:12px;padding-right:12px}.shop-category,.category-tab{flex-basis:100%}}
 </style></head><body><div class="wrap"><header><div class="brand">⭐ STAR <span>MARKET</span></div><nav class="top-nav" aria-label="Главная навигация"><a href="#catalog">Каталог</a><a href="#how">Как купить</a><a href="#faq">FAQ</a></nav><div class="header-actions"><a class="header-register" id="headerRegister" href="#account">Регистрация</a><a class="header-cta" href="#catalog">Выбрать товар <span>↗</span></a></div></header><main><div class="hero"><div class="hero-copy"><div class="tag"><span class="live-dot"></span> STAR MARKET · TELEGRAM STORE</div><h1>Твой Telegram.<br><span>Твои правила.</span></h1><p class="intro">Звёзды, Premium и подарки в одном месте. Выбирай товар, оформляй заказ и следи за статусом в личном кабинете.</p><div class="hero-actions"><a class="hero-primary" href="#catalog">Открыть каталог <span>↘</span></a><a class="hero-secondary" href="https://t.me/PAVEL_DuROv014" target="_blank" rel="noopener">Задать вопрос</a></div><div class="hero-meta"><span>✦ Понятные цены</span><span>✦ Без регистрации</span><span>✦ Поддержка в Telegram</span></div></div><div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="star-card"><div class="star-card-top"><span>STAR MARKET</span><span>✦ 01</span></div><div class="big-star">⭐</div><strong>Telegram Stars</strong><small>Пополняй возможности</small><div class="star-card-bottom"><span>FAST ORDER</span><span>● ONLINE</span></div></div><div class="floating-chip chip-one">💎 Premium</div><div class="floating-chip chip-two">🎁 Gifts</div></div></div>
 <div class="newyear-banner"><span class="newyear-spark">✦</span><div><strong>🎄 Завтра Новый год!</strong><p>Самое время подготовить праздничный сюрприз — подари близким немного Telegram Stars ⭐</p></div><span class="newyear-spark">✦</span></div>
 <section id="catalog"><h2>⭐ Купить Telegram Stars</h2><p class="hint">Выбери пакет звёзд. Цена рассчитана по курсу 1 ⭐ = 1,40 ₽.</p><div class="tools"><input class="search" id="search" type="search" placeholder="🔎 Найти пакет..." aria-label="Поиск пакета звёзд"><span class="count" id="count" aria-live="polite">Пакетов: 8</span></div><nav class="shop-categories" id="shopCategories" aria-label="Категории магазина"><button class="shop-category active" data-category="all">Все товары <span class="tab-count">15</span></button><button class="shop-category" data-category="stars">⭐ Stars <span class="tab-count">8</span></button><button class="shop-category" data-category="premium">💎 Premium <span class="tab-count">3</span></button><button class="shop-category" data-category="gifts">🎁 Подарки <span class="tab-count">4</span></button></nav><div class="grid category-grid category-section" id="gifts" data-section="stars"><article class="gift" data-price="50"><div class="emoji">⭐</div><h3>50 Stars</h3><p>Telegram Stars</p><div class="price">70 ₽</div><button class="buy" data-gift="50 Telegram Stars — 70 ₽">Купить звёзды</button></article><article class="gift" data-price="100"><div class="emoji">⭐</div><h3>100 Stars</h3><p>Telegram Stars</p><div class="price">140 ₽</div><button class="buy" data-gift="100 Telegram Stars — 140 ₽">Купить звёзды</button></article><article class="gift featured-gift" data-price="250"><div class="emoji">⭐</div><h3>250 Stars</h3><p>Telegram Stars</p><div class="price">350 ₽</div><button class="buy" data-gift="250 Telegram Stars — 350 ₽">Купить звёзды</button></article><article class="gift" data-price="500"><div class="emoji">⭐</div><h3>500 Stars</h3><p>Telegram Stars</p><div class="price">700 ₽</div><button class="buy" data-gift="500 Telegram Stars — 700 ₽">Купить звёзды</button></article><article class="gift" data-price="750"><div class="emoji">⭐</div><h3>750 Stars</h3><p>Telegram Stars</p><div class="price">1 050 ₽</div><button class="buy" data-gift="750 Telegram Stars — 1050 ₽">Купить звёзды</button></article><article class="gift" data-price="1000"><div class="emoji">⭐</div><h3>1 000 Stars</h3><p>Telegram Stars</p><div class="price">1 400 ₽</div><button class="buy" data-gift="1000 Telegram Stars — 1400 ₽">Купить звёзды</button></article><article class="gift" data-price="2500"><div class="emoji">⭐</div><h3>2 500 Stars</h3><p>Telegram Stars</p><div class="price">3 500 ₽</div><button class="buy" data-gift="2500 Telegram Stars — 3500 ₽">Купить звёзды</button></article><article class="gift" data-price="5000"><div class="emoji">⭐</div><h3>5 000 Stars</h3><p>Telegram Stars</p><div class="price">7 000 ₽</div><button class="buy" data-gift="5000 Telegram Stars — 7000 ₽">Купить звёзды</button></article></div>
@@ -704,7 +746,9 @@ header{backdrop-filter:blur(6px)}
     if (paymentSelect.value === "СБП") {
       paymentInfo.innerHTML = '<b style="color:#c6ff4d">Оплата через СБП · Ozon Банк</b><p style="margin:8px 0">После отправки заявки можно открыть защищённую страницу оплаты.</p><a class="primary" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/01a2be1e-f63a-7cc5-bf18-1a3fd3076df3" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none;margin:12px 0">Открыть оплату СБП</a><p class="note">Перед оплатой дождись подтверждения продавца и проверь сумму.</p>';
     } else {
-      paymentInfo.innerHTML = '<b style="color:#c6ff4d">Оплата по QR-коду</b><p style="margin:8px 0">Продавец отправит персональный QR-код в Telegram после подтверждения заявки.</p><p class="note">Проверь получателя и сумму перед оплатой.</p>';
+      const paymentUrl = "https://finance.ozon.ru/apps/sbp/ozonbankpay/01a2be1e-f63a-7cc5-bf18-1a3fd3076df3";
+      const qrUrl = "https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=12&data=" + encodeURIComponent(paymentUrl);
+      paymentInfo.innerHTML = '<div class="qr-payment"><b>Оплата по QR-коду</b><p>Открой камеру другого устройства или приложение банка и наведи на код. Он откроет защищённую страницу оплаты Ozon Банка.</p><img class="payment-qr" src="' + qrUrl + '" alt="QR-код для перехода к оплате Ozon Банка" width="220" height="220"><p class="qr-caption">QR ведёт на страницу оплаты. Перед переводом дождись подтверждения продавца и проверь сумму и получателя.</p><a class="qr-open" href="' + paymentUrl + '" target="_blank" rel="noopener noreferrer">Открыть оплату на этом устройстве</a></div>';
     }
   }
 
