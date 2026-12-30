@@ -796,7 +796,7 @@ header{background:rgba(10,14,11,.78);border-bottom-color:rgba(255,255,255,.08);b
   <div class="admin-section"><h3>👥 Пользователи</h3><div id="adminUsers"><p class="hint">Загрузка…</p></div></div>
   <div class="admin-section"><h3>🛍️ Каталог и цены</h3><p class="hint">Изменения сохраняются в базе данных.</p><div id="adminProducts"><p class="hint">Загрузка…</p></div></div>
   <p class="note admin-footnote">Доступ защищён ролью администратора в Supabase. Обычные аккаунты эту панель не увидят.</p>
-</section><section class="panel account-panel" id="account">
+</section><section class="panel account-panel" id="account" hidden>
   <div class="profile-top"><div class="profile-avatar" id="profileAvatar">👤</div><div class="profile-info"><span class="profile-kicker">STAR ID</span><h2>Личный кабинет</h2><p class="hint" id="accountStatus">Войди или зарегистрируйся, чтобы заказы сохранялись на всех устройствах.</p></div><span class="profile-badge" id="profileBadge">ГОСТЬ</span></div>
   <div class="profile-email"><span>Твой аккаунт</span><strong id="accountEmail">Гость</strong></div>
   <div class="account-actions"><button class="account-button logout" id="accountLogout" type="button" hidden>Выйти</button><button class="account-button admin-jump" id="adminJump" type="button" hidden>Открыть админку ↗</button></div>
@@ -1239,7 +1239,7 @@ header{background:rgba(10,14,11,.78);border-bottom-color:rgba(255,255,255,.08);b
   document.getElementById("headerRegister").addEventListener("click", event => {
     event.preventDefault();
     if (currentUser?.email_confirmed_at) {
-      document.getElementById("account").scrollIntoView({behavior:"smooth",block:"center"});
+      document.getElementById("orders").scrollIntoView({behavior:"smooth",block:"center"});
     } else openAuth("signup");
   });
   document.getElementById("adminJump").addEventListener("click",()=>adminPanel.scrollIntoView({behavior:"smooth",block:"start"}));
