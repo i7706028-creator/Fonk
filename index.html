@@ -661,6 +661,28 @@ header{backdrop-filter:blur(6px)}
   #catalog .shop-categories{gap:4px!important;padding:6px!important;border-radius:15px!important}
   #catalog .shop-category{font-size:11px!important;min-height:40px!important;padding:7px 2px!important}
 }
+
+/* Cross-device account and authentication */
+.auth-modal{z-index:20}
+.auth-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;margin:15px 0;background:#0d120e;border:1px solid #303b2d;border-radius:12px}
+.auth-switch button{border:0;border-radius:9px;padding:10px;background:transparent;color:#aab39f;font-weight:850;cursor:pointer}
+.auth-switch button.active{background:#c6ff4d;color:#11170a}
+.auth-message{min-height:34px;margin:12px 0}
+.account-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.account-row strong{overflow-wrap:anywhere;color:#f4f6ef}
+.account-actions{display:flex;gap:8px;flex-wrap:wrap}
+.account-button{border:1px solid #46533c;background:#20291d;color:#eff7e6;border-radius:10px;padding:10px 13px;font-weight:850;cursor:pointer}
+.account-button.logout{border-color:#593d3d;background:#2c1e1e;color:#ffcaca}
+.account-panel .note{margin:12px 0 0}
+@media(max-width:760px){
+  header .header-register{display:inline-flex!important;white-space:nowrap!important;padding:8px 10px!important;font-size:11px!important}
+  header .header-actions{gap:6px!important}
+  header .header-cta{padding:8px 9px!important;font-size:10px!important}
+}
+@media(max-width:390px){
+  header .header-cta{display:none!important}
+  header .header-register{font-size:10px!important}
+}
 </style></head><body><div class="wrap"><header><div class="brand">⭐ STAR <span>MARKET</span></div><nav class="top-nav" aria-label="Главная навигация"><a href="#catalog">Каталог</a><a href="#how">Как купить</a><a href="#faq">FAQ</a></nav><div class="header-actions"><a class="header-register" id="headerRegister" href="#account">Регистрация</a><a class="header-cta" href="#catalog">Выбрать товар <span>↗</span></a></div></header><main><div class="hero"><div class="hero-copy"><div class="tag"><span class="live-dot"></span> STAR MARKET · TELEGRAM STORE</div><h1>Твой Telegram.<br><span>Твои правила.</span></h1><p class="intro">Звёзды, Premium и подарки в одном месте. Выбирай товар, оформляй заказ и следи за статусом в личном кабинете.</p><div class="hero-actions"><a class="hero-primary" href="#catalog">Открыть каталог <span>↘</span></a><a class="hero-secondary" href="https://t.me/PAVEL_DuROv014" target="_blank" rel="noopener">Задать вопрос</a></div><div class="hero-meta"><span>✦ Понятные цены</span><span>✦ Без регистрации</span><span>✦ Поддержка в Telegram</span></div></div><div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="star-card"><div class="star-card-top"><span>STAR MARKET</span><span>✦ 01</span></div><div class="big-star">⭐</div><strong>Telegram Stars</strong><small>Пополняй возможности</small><div class="star-card-bottom"><span>FAST ORDER</span><span>● ONLINE</span></div></div><div class="floating-chip chip-one">💎 Premium</div><div class="floating-chip chip-two">🎁 Gifts</div></div></div>
 <div class="newyear-banner"><span class="newyear-spark">✦</span><div><strong>🎄 Завтра Новый год!</strong><p>Самое время подготовить праздничный сюрприз — подари близким немного Telegram Stars ⭐</p></div><span class="newyear-spark">✦</span></div>
 <section id="catalog"><h2>⭐ Купить Telegram Stars</h2><p class="hint">Выбери пакет звёзд. Цена рассчитана по курсу 1 ⭐ = 1,40 ₽.</p><div class="tools"><input class="search" id="search" type="search" placeholder="🔎 Найти пакет..." aria-label="Поиск пакета звёзд"><span class="count" id="count" aria-live="polite">Пакетов: 8</span></div><nav class="shop-categories" id="shopCategories" aria-label="Категории магазина"><button class="shop-category active" data-category="all">Все товары <span class="tab-count">15</span></button><button class="shop-category" data-category="stars">⭐ Stars <span class="tab-count">8</span></button><button class="shop-category" data-category="premium">💎 Premium <span class="tab-count">3</span></button><button class="shop-category" data-category="gifts">🎁 Подарки <span class="tab-count">4</span></button></nav><div class="grid category-grid category-section" id="gifts" data-section="stars"><article class="gift" data-price="50"><div class="emoji">⭐</div><h3>50 Stars</h3><p>Telegram Stars</p><div class="price">70 ₽</div><button class="buy" data-gift="50 Telegram Stars — 70 ₽">Купить звёзды</button></article><article class="gift" data-price="100"><div class="emoji">⭐</div><h3>100 Stars</h3><p>Telegram Stars</p><div class="price">140 ₽</div><button class="buy" data-gift="100 Telegram Stars — 140 ₽">Купить звёзды</button></article><article class="gift featured-gift" data-price="250"><div class="emoji">⭐</div><h3>250 Stars</h3><p>Telegram Stars</p><div class="price">350 ₽</div><button class="buy" data-gift="250 Telegram Stars — 350 ₽">Купить звёзды</button></article><article class="gift" data-price="500"><div class="emoji">⭐</div><h3>500 Stars</h3><p>Telegram Stars</p><div class="price">700 ₽</div><button class="buy" data-gift="500 Telegram Stars — 700 ₽">Купить звёзды</button></article><article class="gift" data-price="750"><div class="emoji">⭐</div><h3>750 Stars</h3><p>Telegram Stars</p><div class="price">1 050 ₽</div><button class="buy" data-gift="750 Telegram Stars — 1050 ₽">Купить звёзды</button></article><article class="gift" data-price="1000"><div class="emoji">⭐</div><h3>1 000 Stars</h3><p>Telegram Stars</p><div class="price">1 400 ₽</div><button class="buy" data-gift="1000 Telegram Stars — 1400 ₽">Купить звёзды</button></article><article class="gift" data-price="2500"><div class="emoji">⭐</div><h3>2 500 Stars</h3><p>Telegram Stars</p><div class="price">3 500 ₽</div><button class="buy" data-gift="2500 Telegram Stars — 3500 ₽">Купить звёзды</button></article><article class="gift" data-price="5000"><div class="emoji">⭐</div><h3>5 000 Stars</h3><p>Telegram Stars</p><div class="price">7 000 ₽</div><button class="buy" data-gift="5000 Telegram Stars — 7000 ₽">Купить звёзды</button></article></div>
@@ -683,12 +705,13 @@ header{backdrop-filter:blur(6px)}
 </div>
 <div class="trust-strip"><div><b>⚡ Просто</b><span>Заявка за минуту</span></div><div><b>🔒 Без номера</b><span>Телефон не виден на сайте</span></div><div><b>💬 На связи</b><span>Поддержка в Telegram</span></div></div></section>
 <section id="how" class="how-section"><div class="section-eyebrow">ВСЁ ПРОСТО</div><h2>Заказ в три шага</h2><p class="hint">Без сложных форм и лишних действий.</p><div class="steps-grid"><article class="step-card"><span class="step-num">01</span><div class="step-icon">🛍️</div><h3>Выбери товар</h3><p>Найди нужный пакет Stars, Premium или подарок в каталоге.</p></article><article class="step-card"><span class="step-num">02</span><div class="step-icon">✍️</div><h3>Отправь заявку</h3><p>Укажи Telegram username и удобный способ оплаты.</p></article><article class="step-card"><span class="step-num">03</span><div class="step-icon">💬</div><h3>Подтверди детали</h3><p>Продавец свяжется с тобой, подтвердит наличие и итоговую цену.</p></article></div></section><section class="info-section"><div class="info-copy"><div class="section-eyebrow">STAR MARKET</div><h2>Ничего лишнего.<br><span>Только нужное.</span></h2><p>Оформление начинается с заявки. До оплаты продавец подтвердит наличие товара, сумму и дальнейшие действия. Не отправляй оплату, пока не проверишь получателя.</p><a href="https://t.me/PAVEL_DuROv014" target="_blank" rel="noopener">Написать в поддержку ↗</a></div><div class="info-points"><div><b>01 / Прозрачно</b><span>Цены на Stars указаны сразу. Остальные позиции — по запросу.</span></div><div><b>02 / Удобно</b><span>Заказ сохраняется в личном кабинете.</span></div><div><b>03 / Без лишнего</b><span>Не просим пароль от Telegram и не публикуем твой номер.</span></div></div></section>
-<section class="panel" id="adminPanel" hidden><h2>🛠 Админ-панель</h2><p class="hint">Управление заказами и просмотр зарегистрированных пользователей.</p><h3>Заказы</h3><div id="adminOrders"></div><h3 style="margin-top:22px">Пользователи</h3><div id="adminUsers"></div></section><section class="panel" id="orders"><h2>📦 Мои заказы</h2><p class="hint">История заказов твоего аккаунта.</p><div id="orderList"><p class="hint">Пока заказов нет. Выбери пакет звёзд в каталоге.</p></div></section>
+<section class="panel" id="adminPanel" hidden><h2>🛠 Админ-панель</h2><p class="hint">Управление заказами и просмотр зарегистрированных пользователей.</p><h3>Заказы</h3><div id="adminOrders"></div><h3 style="margin-top:22px">Пользователи</h3><div id="adminUsers"></div></section><section class="panel account-panel" id="account"><h2>👤 Личный кабинет</h2><p class="hint" id="accountStatus">Войди или зарегистрируйся, чтобы заказы сохранялись и открывались на любом устройстве.</p><div class="account-row"><strong id="accountEmail">Гость</strong><div class="account-actions"><button class="account-button" id="accountOpenAuth" type="button">Войти / регистрация</button><button class="account-button logout" id="accountLogout" type="button" hidden>Выйти</button></div></div><p class="note">Один аккаунт — одна история заказов на телефоне, планшете и компьютере.</p></section><section class="panel" id="orders"><h2>📦 Мои заказы</h2><p class="hint">История заказов твоего аккаунта.</p><div id="orderList"><p class="hint">Пока заказов нет. Выбери пакет звёзд в каталоге.</p></div></section>
 <section class="panel" id="faq"><h2>❔ Частые вопросы</h2><details><summary>Когда нужно оплачивать?</summary><p>Сначала отправь заявку и дождись подтверждения продавца. Перед оплатой проверь получателя и сумму.</p></details><details><summary>Как проходит оплата?</summary><p>Можно выбрать СБП через защищённую страницу Ozon Банка или запросить QR-код у продавца в Telegram.</p></details><details><summary>Где узнать статус заявки?</summary><p>Заказы сохраняются в аккаунте. Статус можно посмотреть в разделе «Мои заказы».</p></details><details><summary>Нужно ли указывать номер телефона?</summary><p>Нет. Для заказа нужен только аккаунт сайта. Telegram используется только для поддержки.</p></details></section>
 </main><footer class="site-footer"><div class="footer-main"><div><div class="brand">⭐ STAR <span>MARKET</span></div><p>Магазин цифровых товаров для Telegram.</p></div><div class="footer-links"><a href="#catalog">Каталог</a><a href="#how">Как купить</a><a href="#faq">Вопросы</a><a href="https://t.me/PAVEL_DuROv014" target="_blank" rel="noopener">Поддержка ↗</a></div></div><div class="footer-bottom"><span>© 2026 STAR MARKET</span><span>Наличие и итоговая стоимость подтверждаются продавцом до оплаты.</span></div></footer></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="dialog"><div class="head"><h2>Оформление заказа</h2><button class="close" id="close" aria-label="Закрыть">×</button></div><div class="summary"><span>Пакет</span><b id="chosen">—</b></div><p class="note" id="orderAuthHint">Регистрация не нужна. Заявка откроется в Telegram — проверь товар и отправь сообщение продавцу.</p><label for="wish">Пожелания (необязательно)</label><input id="wish" placeholder="Например, конкретная модель"><label for="payment">Способ оплаты</label><select id="payment" style="width:100%;background:#0b191e;border:1px solid #35555d;border-radius:11px;padding:13px;color:white;font:inherit"><option value="СБП">СБП — через защищённые реквизиты</option><option value="QR-код">QR-код — оплата сканированием</option></select><div class="details" id="paymentInfo"><b style="color:#7cf2dc">Оплата через СБП</b><p style="margin:8px 0">Реквизиты для оплаты продавец пришлёт лично после подтверждения заказа.</p><p class="note" style="margin:10px 0 0">Номер телефона на сайте не отображается.</p></div><button class="primary" id="send">Отправить заявку в Telegram</button><button class="secondary" id="cancel">Закрыть</button></div></div>
+<div class="modal auth-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="dialog"><div class="head"><h2 id="authTitle">Создать аккаунт</h2><button class="close" id="authClose" type="button" aria-label="Закрыть">×</button></div><div class="auth-switch"><button type="button" id="authLoginTab">Войти</button><button type="button" id="authSignupTab" class="active">Регистрация</button></div><form id="authForm"><label for="authEmail">Электронная почта</label><input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com" required><label for="authPassword">Пароль</label><input id="authPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Минимум 8 символов" required><p class="note auth-message" id="authMessage" aria-live="polite">После регистрации может прийти письмо для подтверждения почты.</p><button class="primary" id="authSubmit" type="submit">Зарегистрироваться</button></form><button class="secondary" id="authModeToggle" type="button">Уже есть аккаунт? Войти</button></div></div>
 <a class="support" href="https://t.me/PAVEL_DuROv014" target="_blank" rel="noopener">Поддержка</a>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
 <script>
 (() => {
   const supportUsername = "PAVEL_DuROv014";
@@ -809,29 +832,40 @@ header{backdrop-filter:blur(6px)}
   if (search) search.addEventListener("input", updateCatalog);
   if (paymentSelect) paymentSelect.addEventListener("change", renderPayment);
 
-  document.getElementById("send").addEventListener("click", () => {
+  document.getElementById("send").addEventListener("click", async () => {
     if (!selectedProduct) return;
+    if (!sbClient || !currentUser) {
+      openAuth("login");
+      setAuthMessage("Сначала войди в аккаунт. После входа вернись к заказу и нажми отправить ещё раз.", false);
+      return;
+    }
     const wish = document.getElementById("wish").value.trim();
     const payment = paymentSelect?.value || "СБП";
-    const order = {
-      product: selectedProduct,
-      price: selectedPrice,
-      payment,
-      wish,
-      date: new Date().toLocaleString("ru-RU"),
-      status: "Заявка отправлена в Telegram"
-    };
-    const orders = readOrders();
-    orders.push(order);
-    saveOrders(orders);
-    renderOrders();
-
+    const saveButton = document.getElementById("send");
+    saveButton.disabled = true;
+    saveButton.textContent = "Сохраняем заказ…";
+    const { error } = await sbClient.from("orders").insert({
+      user_id: currentUser.id,
+      product_title: selectedProduct,
+      quantity: 1,
+      total_rub: selectedPrice,
+      payment_method: payment,
+      customer_note: wish || null
+    });
+    saveButton.disabled = false;
+    saveButton.textContent = "Отправить заявку в Telegram";
+    if (error) {
+      alert("Не удалось сохранить заказ: " + error.message);
+      return;
+    }
+    await renderCloudOrders();
     const lines = [
       "Здравствуйте! Хочу оформить заказ в STAR MARKET.",
       "Товар: " + selectedProduct,
       "Стоимость: " + (selectedPrice ? selectedPrice + " ₽" : "уточнить"),
       "Оплата: " + payment,
-      wish ? "Пожелания: " + wish : ""
+      wish ? "Пожелания: " + wish : "",
+      "Аккаунт: " + (currentUser.email || "")
     ].filter(Boolean);
     const telegramUrl = "https://t.me/" + supportUsername + "?text=" + encodeURIComponent(lines.join("\n"));
     window.open(telegramUrl, "_blank", "noopener");
@@ -847,5 +881,182 @@ header{backdrop-filter:blur(6px)}
   renderOrders();
   renderPayment();
   updateCatalog();
+
+  // Supabase Auth: accounts and orders are shared across devices.
+  let sbClient = null;
+  let currentUser = null;
+  let authMode = "signup";
+  const authModal = document.getElementById("authModal");
+  const authForm = document.getElementById("authForm");
+  const authMessage = document.getElementById("authMessage");
+  const authSubmit = document.getElementById("authSubmit");
+  const accountStatus = document.getElementById("accountStatus");
+  const accountEmail = document.getElementById("accountEmail");
+  const accountOpenAuth = document.getElementById("accountOpenAuth");
+  const accountLogout = document.getElementById("accountLogout");
+
+  function setAuthMessage(message, isError) {
+    if (!authMessage) return;
+    authMessage.textContent = message;
+    authMessage.style.color = isError ? "#ffaaa5" : "";
+  }
+  function openAuth(mode) {
+    authMode = mode || "signup";
+    updateAuthMode();
+    setAuthMessage("После регистрации может прийти письмо для подтверждения почты.", false);
+    authModal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("authEmail").focus();
+  }
+  function closeAuth() {
+    authModal.classList.remove("open");
+    if (!modal.classList.contains("open")) document.body.style.overflow = "";
+  }
+  function updateAuthMode() {
+    const signup = authMode === "signup";
+    document.getElementById("authTitle").textContent = signup ? "Создать аккаунт" : "Войти в аккаунт";
+    authSubmit.textContent = signup ? "Зарегистрироваться" : "Войти";
+    document.getElementById("authPassword").autocomplete = signup ? "new-password" : "current-password";
+    document.getElementById("authModeToggle").textContent = signup ? "Уже есть аккаунт? Войти" : "Нет аккаунта? Зарегистрироваться";
+    document.getElementById("authLoginTab").classList.toggle("active", !signup);
+    document.getElementById("authSignupTab").classList.toggle("active", signup);
+  }
+  function updateAccountUI() {
+    if (currentUser) {
+      accountStatus.textContent = "Ты вошёл. История заказов синхронизируется с аккаунтом.";
+      accountEmail.textContent = currentUser.email || "Аккаунт STAR MARKET";
+      accountOpenAuth.hidden = true;
+      accountLogout.hidden = false;
+      const headerButton = document.getElementById("headerRegister");
+      if (headerButton) headerButton.textContent = "Мой аккаунт";
+    } else {
+      accountStatus.textContent = "Войди или зарегистрируйся, чтобы заказы сохранялись и открывались на любом устройстве.";
+      accountEmail.textContent = "Гость";
+      accountOpenAuth.hidden = false;
+      accountLogout.hidden = true;
+      const headerButton = document.getElementById("headerRegister");
+      if (headerButton) headerButton.textContent = "Регистрация";
+    }
+  }
+  async function renderCloudOrders() {
+    if (!sbClient || !currentUser || !orderList) return;
+    const { data, error } = await sbClient.from("orders")
+      .select("product_title,status,created_at,total_rub")
+      .eq("user_id", currentUser.id)
+      .order("created_at", { ascending: false })
+      .limit(30);
+    if (error) {
+      orderList.textContent = "Не удалось загрузить заказы. Попробуй обновить страницу.";
+      return;
+    }
+    orderList.replaceChildren();
+    if (!data || !data.length) {
+      const p = document.createElement("p");
+      p.className = "hint";
+      p.textContent = "Пока заказов нет. Выбери товар в каталоге.";
+      orderList.append(p);
+      return;
+    }
+    const labels = {new:"Новая заявка",pending:"В обработке",paid:"Оплачено",completed:"Выполнен",cancelled:"Отменён"};
+    data.forEach(order => {
+      const row = document.createElement("div");
+      row.className = "order-row";
+      const title = document.createElement("span");
+      title.textContent = order.product_title + " · " + new Date(order.created_at).toLocaleString("ru-RU");
+      const status = document.createElement("span");
+      status.className = "status";
+      status.textContent = labels[order.status] || order.status || "Новая заявка";
+      row.append(title, status);
+      orderList.append(row);
+    });
+  }
+  async function refreshAuthState() {
+    if (!sbClient) {
+      accountStatus.textContent = "Сервис аккаунтов временно недоступен. Обнови страницу позже.";
+      accountOpenAuth.disabled = true;
+      return;
+    }
+    const { data, error } = await sbClient.auth.getSession();
+    if (error) setAuthMessage(error.message, true);
+    currentUser = data?.session?.user || null;
+    updateAccountUI();
+    if (currentUser) await renderCloudOrders();
+    else renderOrders();
+  }
+
+  try {
+    const createClient = window.supabase && window.supabase.createClient;
+    if (createClient) {
+      sbClient = createClient(
+        "https://znyymbfcjekjucirauxq.supabase.co",
+        "sb_publishable_ebjqKBF8hCg2-uxuAY7tlg_HIOPLUSY"
+      );
+      sbClient.auth.onAuthStateChange((_event, session) => {
+        currentUser = session?.user || null;
+        updateAccountUI();
+        setTimeout(() => {
+          if (currentUser) renderCloudOrders();
+          else renderOrders();
+        }, 0);
+      });
+    }
+  } catch (authInitError) {
+    console.error("STAR MARKET auth init:", authInitError);
+  }
+
+  document.getElementById("headerRegister").addEventListener("click", event => {
+    event.preventDefault();
+    if (currentUser) {
+      document.getElementById("account").scrollIntoView({behavior:"smooth",block:"center"});
+    } else openAuth("signup");
+  });
+  accountOpenAuth.addEventListener("click", () => openAuth("login"));
+  accountLogout.addEventListener("click", async () => {
+    if (!sbClient) return;
+    const { error } = await sbClient.auth.signOut();
+    if (error) alert("Не удалось выйти: " + error.message);
+  });
+  document.getElementById("authClose").addEventListener("click", closeAuth);
+  document.getElementById("authLoginTab").addEventListener("click", () => { authMode="login"; updateAuthMode(); setAuthMessage("",false); });
+  document.getElementById("authSignupTab").addEventListener("click", () => { authMode="signup"; updateAuthMode(); setAuthMessage("После регистрации может прийти письмо для подтверждения почты.",false); });
+  document.getElementById("authModeToggle").addEventListener("click", () => { authMode = authMode==="signup" ? "login" : "signup"; updateAuthMode(); setAuthMessage("",false); });
+  authModal.addEventListener("click", event => { if (event.target === authModal) closeAuth(); });
+  authForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!sbClient) { setAuthMessage("Сервис аккаунтов не загрузился. Обнови страницу и попробуй снова.",true); return; }
+    const email = document.getElementById("authEmail").value.trim();
+    const password = document.getElementById("authPassword").value;
+    authSubmit.disabled = true;
+    authSubmit.textContent = "Подожди…";
+    setAuthMessage("",false);
+    try {
+      if (authMode === "signup") {
+        const { data, error } = await sbClient.auth.signUp({ email, password });
+        if (error) throw error;
+        if (data.session) {
+          currentUser = data.user;
+          updateAccountUI();
+          closeAuth();
+          await renderCloudOrders();
+        } else {
+          setAuthMessage("Аккаунт создан. Проверь почту и подтверди адрес, затем войди здесь.",false);
+        }
+      } else {
+        const { data, error } = await sbClient.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        currentUser = data.user;
+        updateAccountUI();
+        closeAuth();
+        await renderCloudOrders();
+      }
+    } catch (error) {
+      setAuthMessage(error.message || "Не удалось выполнить вход. Проверь данные.",true);
+    } finally {
+      authSubmit.disabled = false;
+      updateAuthMode();
+    }
+  });
+  refreshAuthState();
+
 })();
 </script></body></html>
