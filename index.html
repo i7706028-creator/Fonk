@@ -1014,8 +1014,10 @@ body.auth-locked{overflow:hidden}
     document.getElementById("authTitle").textContent = verifying ? "Подтверди почту" : signup ? "Создать аккаунт" : "Войти в аккаунт";
     authSubmit.textContent = verifying ? "Подтвердить код" : signup ? "Получить код на email" : "Войти";
     document.getElementById("authPassword").hidden = verifying;
+    document.getElementById("authPassword").required = !verifying;
     document.querySelector('label[for="authPassword"]').hidden = verifying;
     document.getElementById("otpWrap").hidden = !verifying;
+    document.getElementById("authOtp").required = verifying;
     document.getElementById("authEmail").readOnly = verifying;
     document.getElementById("authModeToggle").hidden = verifying;
     document.getElementById("authLoginTab").hidden = verifying;
@@ -1262,7 +1264,7 @@ body.auth-locked{overflow:hidden}
         if (!data.user?.email_confirmed_at) throw new Error("Сначала подтверди почту по коду из письма.");
         currentUser = data.user;
         document.body.classList.remove("auth-locked");
-        updateAccountUI(); closeAuth(); await renderCloudOrders();
+        updateAccountUI(); closeAuth(); await renderCloudOrders(); showTutorial();
       }
     } catch (error) {
       setAuthMessage(error.message || "Не удалось выполнить вход. Проверь данные.",true);
