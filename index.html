@@ -802,6 +802,7 @@ body.auth-locked{overflow:hidden}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
 <script>
 (() => {
+  document.body.classList.add("auth-locked");
   const supportUsername = "PAVEL_DuROv014";
   const modal = document.getElementById("modal");
   const search = document.getElementById("search");
@@ -1003,6 +1004,7 @@ body.auth-locked{overflow:hidden}
     document.getElementById("authEmail").focus();
   }
   function closeAuth() {
+    if (document.body.classList.contains("auth-locked")) return;
     authModal.classList.remove("open");
     if (!modal.classList.contains("open")) document.body.style.overflow = "";
   }
@@ -1221,7 +1223,7 @@ body.auth-locked{overflow:hidden}
   document.getElementById("authLoginTab").addEventListener("click", () => { authMode="login"; updateAuthMode(); setAuthMessage("",false); });
   document.getElementById("authSignupTab").addEventListener("click", () => { authMode="signup"; updateAuthMode(); setAuthMessage("После регистрации может прийти письмо для подтверждения почты.",false); });
   document.getElementById("authModeToggle").addEventListener("click", () => { authMode = authMode==="signup" ? "login" : "signup"; updateAuthMode(); setAuthMessage("",false); });
-  authModal.addEventListener("click", event => { if (event.target === authModal) closeAuth(); });
+  authModal.addEventListener("click", event => { if (event.target === authModal && !document.body.classList.contains("auth-locked")) closeAuth(); });
   authForm.addEventListener("submit", async event => {
     event.preventDefault();
     if (!sbClient) { setAuthMessage("Сервис аккаунтов не загрузился. Обнови страницу и попробуй снова.",true); return; }
