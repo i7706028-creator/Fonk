@@ -1279,10 +1279,13 @@ footer{border-color:#ffffff14;color:#9da99c}
     card.dataset.dbActive = String(!!product.active);
     if (product.amount != null) card.dataset.price = String(product.amount);
     const priceEl = card.querySelector(".price");
-    if (priceEl) priceEl.textContent = Number(product.price_rub) > 0
-      ? Number(product.price_rub).toLocaleString("ru-RU") + " ₽" : "Уточнить цену";
+    const isGift = String(product.category || "").toLowerCase() === "gifts";
+    const shownPrice = isGift
+      ? (Number(product.amount) > 0 ? Number(product.amount).toLocaleString("ru-RU") + " ⭐" : "Уточнить цену")
+      : (Number(product.price_rub) > 0 ? Number(product.price_rub).toLocaleString("ru-RU") + " ₽" : "Уточнить цену");
+    if (priceEl) priceEl.textContent = shownPrice;
     const buy = card.querySelector("[data-gift]");
-    if (buy) buy.dataset.gift = product.title + (Number(product.price_rub) > 0 ? " — " + Number(product.price_rub).toLocaleString("ru-RU") + " ₽" : " — цена уточняется");
+    if (buy) buy.dataset.gift = product.title + " — " + shownPrice;
     updateCatalog();
   }
   async function syncPublicCatalog() {
@@ -1347,7 +1350,8 @@ footer{border-color:#ffffff14;color:#9da99c}
       const row=adminNode("div","admin-product");
       const name=adminNode("div","admin-product-name");
       name.append(adminNode("strong","",product.title),adminNode("small","",product.category));
-      const price=document.createElement("input"); price.type="number"; price.min="0"; price.step="1"; price.inputMode="numeric"; price.value=product.price_rub ?? ""; price.placeholder="Цена ₽"; price.setAttribute("aria-label","Цена "+product.title);
+      const isGiftProduct=String(product.category||"").toLowerCase()==="gifts";
+      const price=document.createElement("input"); price.type="number"; price.min="0"; price.step="1"; price.inputMode="numeric"; price.value=isGiftProduct?(product.amount??""):(product.price_rub??""); price.placeholder=isGiftProduct?"Цена ⭐":"Цена ₽"; price.setAttribute("aria-label",(isGiftProduct?"Цена в звёздах ":"Цена в рублях ")+product.title);
       const activeLabel=adminNode("label","admin-active");
       const active=document.createElement("input"); active.type="checkbox"; active.checked=!!product.active;
       activeLabel.append(active,document.createTextNode("В продаже"));
@@ -1357,12 +1361,15 @@ footer{border-color:#ffffff14;color:#9da99c}
         const value=price.value.trim()===""?null:Number(price.value);
         if(value!==null && (!Number.isInteger(value)||value<0)){alert("Укажи корректную цену в рублях.");return;}
         save.disabled=true;save.textContent="Сохраняю…";
-        const {data:saved,error}=await sbClient.from("products").update({price_rub:value,active:active.checked}).eq("id",product.id).select("id,price_rub,active").maybeSingle();
+        const patch=isGiftProduct?{amount:value,active:active.checked}:{price_rub:value,active:active.checked};
+        const columns=isGiftProduct?"id,amount,active":"id,price_rub,active";
+        const {data:saved,error}=await sbClient.from("products").update(patch).eq("id",product.id).select(columns).maybeSingle();
         save.disabled=false;save.textContent="Сохранить";
         if(error){alert("Не удалось сохранить товар: "+error.message);return;}
         if(!saved){alert("База не подтвердила изменение. Проверь вход администратора и права доступа, затем обнови страницу.");return;}
-        product.price_rub=saved.price_rub;product.active=saved.active;
-        price.value=saved.price_rub ?? "";
+        if(isGiftProduct) product.amount=saved.amount; else product.price_rub=saved.price_rub;
+        product.active=saved.active;
+        price.value=isGiftProduct?(saved.amount??""):(saved.price_rub??"");
         active.checked=!!saved.active;
         applyProductToCatalog(product);
         save.textContent="✓ Сохранено";setTimeout(()=>{save.textContent="Сохранить";},1500);
