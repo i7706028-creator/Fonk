@@ -739,7 +739,27 @@ header{background:rgba(10,14,11,.78);border-bottom-color:rgba(255,255,255,.08);b
  .admin-heading{align-items:flex-start}.admin-heading .account-button{padding:9px 11px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body><div class="wrap"><header><div class="brand">⭐ STAR <span>MARKET</span></div><nav class="top-nav" aria-label="Главная навигация"><a href="#catalog">Каталог</a><a href="#how">Как купить</a><a href="#faq">FAQ</a></nav><div class="header-actions"><a class="header-register" id="headerRegister" href="#account">Регистрация</a><a class="header-cta" href="#catalog">Выбрать товар <span>↗</span></a></div></header><main><div class="hero"><div class="hero-copy"><div class="tag"><span class="live-dot"></span> STAR MARKET · TELEGRAM STORE</div><h1>Твой Telegram.<br><span>Твои правила.</span></h1><p class="intro">Звёзды, Premium и подарки в одном месте. Выбирай товар, оформляй заказ и следи за статусом в личном кабинете.</p><div class="hero-actions"><a class="hero-primary" href="#catalog">Открыть каталог <span>↘</span></a><a class="hero-secondary" href="https://t.me/PAVEL_DuROv014" target="_blank" rel="noopener">Задать вопрос</a></div><div class="hero-meta"><span>✦ Понятные цены</span><span>✦ Без регистрации</span><span>✦ Поддержка в Telegram</span></div></div><div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="star-card"><div class="star-card-top"><span>STAR MARKET</span><span>✦ 01</span></div><div class="big-star">⭐</div><strong>Telegram Stars</strong><small>Пополняй возможности</small><div class="star-card-bottom"><span>FAST ORDER</span><span>● ONLINE</span></div></div><div class="floating-chip chip-one">💎 Premium</div><div class="floating-chip chip-two">🎁 Gifts</div></div></div>
+
+/* Required verified account gate + guided first visit */
+body.auth-locked main,body.auth-locked .site-footer{filter:blur(5px);pointer-events:none;user-select:none}
+body.auth-locked{overflow:hidden}
+.auth-modal{z-index:1001}
+.auth-modal .dialog{animation:authPop .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes authPop{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+#otpWrap{margin-top:12px}
+#authOtp{font-size:26px;letter-spacing:10px;text-align:center;font-weight:900}
+.tutorial-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:#050807c9;backdrop-filter:blur(12px)}
+.tutorial-card{width:min(420px,100%);padding:24px;border:1px solid #435438;border-radius:22px;background:linear-gradient(145deg,#1b241a,#0d120e);color:#f4f6ef;box-shadow:0 28px 90px #000b;animation:authPop .35s ease}
+.tutorial-top{display:flex;justify-content:space-between;color:#c6ff4d;font-size:11px;font-weight:900;letter-spacing:1px}
+.tutorial-progress{height:5px;border-radius:9px;background:#30392d;margin:13px 0 23px;overflow:hidden}
+.tutorial-progress i{display:block;width:25%;height:100%;background:#c6ff4d;border-radius:9px;transition:width .25s}
+.tutorial-icon{width:62px;height:62px;display:grid;place-items:center;border-radius:18px;background:#27331b;font-size:32px;margin-bottom:16px}
+.tutorial-card h2{color:#f4f6ef;margin:0 0 8px;font-size:25px}
+.tutorial-card p{color:#aeb8a7;line-height:1.65;min-height:54px}
+.tutorial-actions{display:flex;gap:10px;margin-top:22px}
+.tutorial-actions button{flex:1}
+@media(max-width:560px){.tutorial-card{padding:20px}.tutorial-card h2{font-size:23px}}
+</style></head><body><div class="wrap"><header><div class="brand">⭐ STAR <span>MARKET</span></div><nav class="top-nav" aria-label="Главная навигация"><a href="#catalog">Каталог</a><a href="#how">Как купить</a><a href="#faq">FAQ</a></nav><div class="header-actions"><a class="header-register" id="headerRegister" href="#account">Регистрация</a><a class="header-cta" href="#catalog">Выбрать товар <span>↗</span></a></div></header><main><div class="hero"><div class="hero-copy"><div class="tag"><span class="live-dot"></span> STAR MARKET · TELEGRAM STORE</div><h1>Твой Telegram.<br><span>Твои правила.</span></h1><p class="intro">Звёзды, Premium и подарки в одном месте. Выбирай товар, оформляй заказ и следи за статусом в личном кабинете.</p><div class="hero-actions"><a class="hero-primary" href="#catalog">Открыть каталог <span>↘</span></a><a class="hero-secondary" href="https://t.me/PAVEL_DuROv014" target="_blank" rel="noopener">Задать вопрос</a></div><div class="hero-meta"><span>✦ Понятные цены</span><span>✦ Заказы в личном кабинете</span><span>✦ Поддержка в Telegram</span></div></div><div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="star-card"><div class="star-card-top"><span>STAR MARKET</span><span>✦ 01</span></div><div class="big-star">⭐</div><strong>Telegram Stars</strong><small>Пополняй возможности</small><div class="star-card-bottom"><span>FAST ORDER</span><span>● ONLINE</span></div></div><div class="floating-chip chip-one">💎 Premium</div><div class="floating-chip chip-two">🎁 Gifts</div></div></div>
 <div class="newyear-banner"><span class="newyear-spark">✦</span><div><strong>🎄 Завтра Новый год!</strong><p>Самое время подготовить праздничный сюрприз — подари близким немного Telegram Stars ⭐</p></div><span class="newyear-spark">✦</span></div>
 <section id="catalog"><h2>⭐ Купить Telegram Stars</h2><p class="hint">Выбери пакет звёзд. Цена рассчитана по курсу 1 ⭐ = 1,40 ₽.</p><div class="tools"><input class="search" id="search" type="search" placeholder="🔎 Найти пакет..." aria-label="Поиск пакета звёзд"><span class="count" id="count" aria-live="polite">Пакетов: 8</span></div><nav class="shop-categories" id="shopCategories" aria-label="Категории магазина"><button class="shop-category active" data-category="all">Все товары <span class="tab-count">15</span></button><button class="shop-category" data-category="stars">⭐ Stars <span class="tab-count">8</span></button><button class="shop-category" data-category="premium">💎 Premium <span class="tab-count">3</span></button><button class="shop-category" data-category="gifts">🎁 Подарки <span class="tab-count">4</span></button></nav><div class="grid category-grid category-section" id="gifts" data-section="stars"><article class="gift" data-price="50"><div class="emoji">⭐</div><h3>50 Stars</h3><p>Telegram Stars</p><div class="price">70 ₽</div><button class="buy" data-gift="50 Telegram Stars — 70 ₽">Купить звёзды</button></article><article class="gift" data-price="100"><div class="emoji">⭐</div><h3>100 Stars</h3><p>Telegram Stars</p><div class="price">140 ₽</div><button class="buy" data-gift="100 Telegram Stars — 140 ₽">Купить звёзды</button></article><article class="gift featured-gift" data-price="250"><div class="emoji">⭐</div><h3>250 Stars</h3><p>Telegram Stars</p><div class="price">350 ₽</div><button class="buy" data-gift="250 Telegram Stars — 350 ₽">Купить звёзды</button></article><article class="gift" data-price="500"><div class="emoji">⭐</div><h3>500 Stars</h3><p>Telegram Stars</p><div class="price">700 ₽</div><button class="buy" data-gift="500 Telegram Stars — 700 ₽">Купить звёзды</button></article><article class="gift" data-price="750"><div class="emoji">⭐</div><h3>750 Stars</h3><p>Telegram Stars</p><div class="price">1 050 ₽</div><button class="buy" data-gift="750 Telegram Stars — 1050 ₽">Купить звёзды</button></article><article class="gift" data-price="1000"><div class="emoji">⭐</div><h3>1 000 Stars</h3><p>Telegram Stars</p><div class="price">1 400 ₽</div><button class="buy" data-gift="1000 Telegram Stars — 1400 ₽">Купить звёзды</button></article><article class="gift" data-price="2500"><div class="emoji">⭐</div><h3>2 500 Stars</h3><p>Telegram Stars</p><div class="price">3 500 ₽</div><button class="buy" data-gift="2500 Telegram Stars — 3500 ₽">Купить звёзды</button></article><article class="gift" data-price="5000"><div class="emoji">⭐</div><h3>5 000 Stars</h3><p>Telegram Stars</p><div class="price">7 000 ₽</div><button class="buy" data-gift="5000 Telegram Stars — 7000 ₽">Купить звёзды</button></article></div>
 <div class="extra-catalog">
@@ -777,8 +797,8 @@ header{background:rgba(10,14,11,.78);border-bottom-color:rgba(255,255,255,.08);b
 <section class="panel" id="faq"><h2>❔ Частые вопросы</h2><details><summary>Когда нужно оплачивать?</summary><p>Сначала отправь заявку и дождись подтверждения продавца. Перед оплатой проверь получателя и сумму.</p></details><details><summary>Как проходит оплата?</summary><p>Можно выбрать СБП через защищённую страницу Ozon Банка или запросить QR-код у продавца в Telegram.</p></details><details><summary>Где узнать статус заявки?</summary><p>Заказы сохраняются в аккаунте. Статус можно посмотреть в разделе «Мои заказы».</p></details><details><summary>Нужно ли указывать номер телефона?</summary><p>Нет. Для заказа нужен только аккаунт сайта. Telegram используется только для поддержки.</p></details></section>
 </main><footer class="site-footer"><div class="footer-main"><div><div class="brand">⭐ STAR <span>MARKET</span></div><p>Магазин цифровых товаров для Telegram.</p></div><div class="footer-links"><a href="#catalog">Каталог</a><a href="#how">Как купить</a><a href="#faq">Вопросы</a><a href="https://t.me/PAVEL_DuROv014" target="_blank" rel="noopener">Поддержка ↗</a></div></div><div class="footer-bottom"><span>© 2026 STAR MARKET</span><span>Наличие и итоговая стоимость подтверждаются продавцом до оплаты.</span></div></footer></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="dialog"><div class="head"><h2>Оформление заказа</h2><button class="close" id="close" aria-label="Закрыть">×</button></div><div class="summary"><span>Пакет</span><b id="chosen">—</b></div><p class="note" id="orderAuthHint">Регистрация не нужна. Заявка откроется в Telegram — проверь товар и отправь сообщение продавцу.</p><label for="wish">Пожелания (необязательно)</label><input id="wish" placeholder="Например, конкретная модель"><label for="payment">Способ оплаты</label><select id="payment" style="width:100%;background:#0b191e;border:1px solid #35555d;border-radius:11px;padding:13px;color:white;font:inherit"><option value="СБП">СБП — через защищённые реквизиты</option><option value="QR-код">QR-код — оплата сканированием</option></select><div class="details" id="paymentInfo"><b style="color:#7cf2dc">Оплата через СБП</b><p style="margin:8px 0">Реквизиты для оплаты продавец пришлёт лично после подтверждения заказа.</p><p class="note" style="margin:10px 0 0">Номер телефона на сайте не отображается.</p></div><button class="primary" id="send">Отправить заявку в Telegram</button><button class="secondary" id="cancel">Закрыть</button></div></div>
-<div class="modal auth-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="dialog"><div class="head"><h2 id="authTitle">Создать аккаунт</h2><button class="close" id="authClose" type="button" aria-label="Закрыть">×</button></div><div class="auth-switch"><button type="button" id="authLoginTab">Войти</button><button type="button" id="authSignupTab" class="active">Регистрация</button></div><form id="authForm"><label for="authEmail">Электронная почта</label><input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com" required><label for="authPassword">Пароль</label><input id="authPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Минимум 8 символов" required><p class="note auth-message" id="authMessage" aria-live="polite">После регистрации может прийти письмо для подтверждения почты.</p><button class="primary" id="authSubmit" type="submit">Зарегистрироваться</button></form><button class="secondary" id="authModeToggle" type="button">Уже есть аккаунт? Войти</button></div></div>
-<a class="support" href="https://t.me/PAVEL_DuROv014" target="_blank" rel="noopener">Поддержка</a>
+<div class="modal auth-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="dialog"><div class="head"><h2 id="authTitle">Создать аккаунт</h2><button class="close" id="authClose" type="button" aria-label="Закрыть">×</button></div><div class="auth-switch"><button type="button" id="authLoginTab">Войти</button><button type="button" id="authSignupTab" class="active">Регистрация</button></div><form id="authForm"><label for="authEmail">Электронная почта</label><input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com" required><label for="authPassword">Пароль</label><input id="authPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Минимум 8 символов" required><div id="otpWrap" hidden><label for="authOtp">Код из письма</label><input id="authOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000"></div><p class="note auth-message" id="authMessage" aria-live="polite">Для доступа к магазину зарегистрируйся и подтверди почту.</p><button class="primary" id="authSubmit" type="submit">Зарегистрироваться</button></form><button class="secondary" id="authModeToggle" type="button">Уже есть аккаунт? Войти</button></div></div>
+<div class="tutorial-modal" id="tutorialModal" hidden><div class="tutorial-card"><div class="tutorial-top"><span class="tutorial-kicker">БЫСТРЫЙ СТАРТ</span><span id="tutorialCount">1 / 4</span></div><div class="tutorial-progress"><i id="tutorialProgress"></i></div><div class="tutorial-icon" id="tutorialIcon">⭐</div><h2 id="tutorialTitle">Выбирай товар</h2><p id="tutorialText">Открой каталог и выбери Stars, Premium или подарок.</p><div class="tutorial-actions"><button class="secondary" id="tutorialSkip" type="button">Пропустить</button><button class="primary" id="tutorialNext" type="button">Далее</button></div></div></div><a class="support" href="https://t.me/PAVEL_DuROv014" target="_blank" rel="noopener">Поддержка</a>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
 <script>
 (() => {
@@ -975,6 +995,7 @@ header{background:rgba(10,14,11,.78);border-bottom-color:rgba(255,255,255,.08);b
   }
   function openAuth(mode) {
     authMode = mode || "signup";
+    document.getElementById("authOtp").required = false;
     updateAuthMode();
     setAuthMessage("После регистрации может прийти письмо для подтверждения почты.", false);
     authModal.classList.add("open");
@@ -987,16 +1008,25 @@ header{background:rgba(10,14,11,.78);border-bottom-color:rgba(255,255,255,.08);b
   }
   function updateAuthMode() {
     const signup = authMode === "signup";
-    document.getElementById("authTitle").textContent = signup ? "Создать аккаунт" : "Войти в аккаунт";
-    authSubmit.textContent = signup ? "Зарегистрироваться" : "Войти";
+    const verifying = authMode === "verify";
+    document.getElementById("authTitle").textContent = verifying ? "Подтверди почту" : signup ? "Создать аккаунт" : "Войти в аккаунт";
+    authSubmit.textContent = verifying ? "Подтвердить код" : signup ? "Получить код на email" : "Войти";
+    document.getElementById("authPassword").hidden = verifying;
+    document.querySelector('label[for="authPassword"]').hidden = verifying;
+    document.getElementById("otpWrap").hidden = !verifying;
+    document.getElementById("authEmail").readOnly = verifying;
+    document.getElementById("authModeToggle").hidden = verifying;
+    document.getElementById("authLoginTab").hidden = verifying;
+    document.getElementById("authSignupTab").hidden = verifying;
     document.getElementById("authPassword").autocomplete = signup ? "new-password" : "current-password";
     document.getElementById("authModeToggle").textContent = signup ? "Уже есть аккаунт? Войти" : "Нет аккаунта? Зарегистрироваться";
-    document.getElementById("authLoginTab").classList.toggle("active", !signup);
+    document.getElementById("authLoginTab").classList.toggle("active", !signup && !verifying);
     document.getElementById("authSignupTab").classList.toggle("active", signup);
   }
   function updateAccountUI() {
     const isAdmin = currentUser?.app_metadata?.role === "admin";
-    if (currentUser) {
+    if (currentUser?.email_confirmed_at) {
+      document.body.classList.remove("auth-locked");
       accountStatus.textContent = isAdmin ? "Ты вошёл как администратор. Все инструменты управления доступны ниже." : "Ты вошёл. История заказов синхронизируется с аккаунтом.";
       accountEmail.textContent = currentUser.email || "Аккаунт STAR MARKET";
       accountOpenAuth.hidden = true;
@@ -1010,7 +1040,8 @@ header{background:rgba(10,14,11,.78);border-bottom-color:rgba(255,255,255,.08);b
       if (headerButton) headerButton.textContent = isAdmin ? "Админ · Профиль" : "Мой профиль";
       if (isAdmin) loadAdminDashboard();
     } else {
-      accountStatus.textContent = "Войди или зарегистрируйся, чтобы заказы сохранялись на всех устройствах.";
+      document.body.classList.add("auth-locked");
+      accountStatus.textContent = "Зарегистрируйся и подтверди email, чтобы пользоваться магазином.";
       accountEmail.textContent = "Гость";
       accountOpenAuth.hidden = false;
       accountLogout.hidden = true;
@@ -1144,6 +1175,7 @@ header{background:rgba(10,14,11,.78);border-bottom-color:rgba(255,255,255,.08);b
     const { data, error } = await sbClient.auth.getSession();
     if (error) setAuthMessage(error.message, true);
     currentUser = data?.session?.user || null;
+    if (!currentUser?.email_confirmed_at) { currentUser = null; openAuth("signup"); }
     updateAccountUI();
     if (currentUser) await renderCloudOrders();
     else renderOrders();
@@ -1157,7 +1189,9 @@ header{background:rgba(10,14,11,.78);border-bottom-color:rgba(255,255,255,.08);b
         "sb_publishable_ebjqKBF8hCg2-uxuAY7tlg_HIOPLUSY"
       );
       sbClient.auth.onAuthStateChange((_event, session) => {
-        currentUser = session?.user || null;
+        currentUser = session?.user?.email_confirmed_at ? session.user : null;
+        if (!currentUser) document.body.classList.add("auth-locked");
+        else document.body.classList.remove("auth-locked");
         updateAccountUI();
         setTimeout(() => {
           if (currentUser) renderCloudOrders();
@@ -1171,7 +1205,7 @@ header{background:rgba(10,14,11,.78);border-bottom-color:rgba(255,255,255,.08);b
 
   document.getElementById("headerRegister").addEventListener("click", event => {
     event.preventDefault();
-    if (currentUser) {
+    if (currentUser?.email_confirmed_at) {
       document.getElementById("account").scrollIntoView({behavior:"smooth",block:"center"});
     } else openAuth("signup");
   });
@@ -1200,21 +1234,33 @@ header{background:rgba(10,14,11,.78);border-bottom-color:rgba(255,255,255,.08);b
       if (authMode === "signup") {
         const { data, error } = await sbClient.auth.signUp({ email, password });
         if (error) throw error;
-        if (data.session) {
+        if (data.session && data.user?.email_confirmed_at) {
           currentUser = data.user;
-          updateAccountUI();
-          closeAuth();
-          await renderCloudOrders();
+          document.body.classList.remove("auth-locked");
+          updateAccountUI(); closeAuth(); await renderCloudOrders(); showTutorial();
         } else {
-          setAuthMessage("Аккаунт создан. Проверь почту и подтверди адрес, затем войди здесь.",false);
+          authMode = "verify";
+          updateAuthMode();
+          document.getElementById("authOtp").required = true;
+          setAuthMessage("Отправили 6-значный код на " + email + ". Введи его сюда. Если письма нет — проверь «Спам».",false);
+          document.getElementById("authOtp").focus();
         }
+      } else if (authMode === "verify") {
+        const token = document.getElementById("authOtp").value.trim();
+        if (!/^\\d{6}$/.test(token)) throw new Error("Введи шестизначный код из письма.");
+        const { data, error } = await sbClient.auth.verifyOtp({ email, token, type: "signup" });
+        if (error) throw error;
+        currentUser = data.user;
+        document.body.classList.remove("auth-locked");
+        document.getElementById("authOtp").required = false;
+        updateAccountUI(); closeAuth(); await renderCloudOrders(); showTutorial();
       } else {
         const { data, error } = await sbClient.auth.signInWithPassword({ email, password });
         if (error) throw error;
+        if (!data.user?.email_confirmed_at) throw new Error("Сначала подтверди почту по коду из письма.");
         currentUser = data.user;
-        updateAccountUI();
-        closeAuth();
-        await renderCloudOrders();
+        document.body.classList.remove("auth-locked");
+        updateAccountUI(); closeAuth(); await renderCloudOrders();
       }
     } catch (error) {
       setAuthMessage(error.message || "Не удалось выполнить вход. Проверь данные.",true);
@@ -1223,6 +1269,33 @@ header{background:rgba(10,14,11,.78);border-bottom-color:rgba(255,255,255,.08);b
       updateAuthMode();
     }
   });
+  const tutorialSteps = [
+    ["⭐","Выбирай товар","Открой каталог и выбери Telegram Stars, Premium или подарок."],
+    ["🧭","Фильтруй каталог","Переключай категории сверху или найди нужный пакет через поиск."],
+    ["🛒","Оформи заявку","Нажми «Купить», выбери способ оплаты и отправь заявку в Telegram."],
+    ["👤","Следи за заказом","В личном кабинете доступны профиль и история заказов. Поддержка всегда рядом."]
+  ];
+  let tutorialIndex = 0;
+  function showTutorial() {
+    if (localStorage.getItem("sm_tutorial_done") === "1") return;
+    tutorialIndex = 0; renderTutorialStep();
+    document.getElementById("tutorialModal").hidden = false;
+  }
+  function renderTutorialStep() {
+    const step = tutorialSteps[tutorialIndex];
+    document.getElementById("tutorialIcon").textContent = step[0];
+    document.getElementById("tutorialTitle").textContent = step[1];
+    document.getElementById("tutorialText").textContent = step[2];
+    document.getElementById("tutorialCount").textContent = (tutorialIndex+1)+" / "+tutorialSteps.length;
+    document.getElementById("tutorialProgress").style.width = ((tutorialIndex+1)/tutorialSteps.length*100)+"%";
+    document.getElementById("tutorialNext").textContent = tutorialIndex === tutorialSteps.length-1 ? "Начать пользоваться" : "Далее";
+  }
+  function finishTutorial() {
+    localStorage.setItem("sm_tutorial_done","1");
+    document.getElementById("tutorialModal").hidden = true;
+  }
+  document.getElementById("tutorialNext").addEventListener("click",()=>{if(tutorialIndex<tutorialSteps.length-1){tutorialIndex++;renderTutorialStep();}else finishTutorial();});
+  document.getElementById("tutorialSkip").addEventListener("click",finishTutorial);
   refreshAuthState();
 
 })();
