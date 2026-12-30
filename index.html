@@ -1063,7 +1063,7 @@ header{background:rgba(10,14,11,.78);border-bottom-color:rgba(255,255,255,.08);b
       document.body.classList.remove("auth-locked");
       accountStatus.textContent = isAdmin ? "Ты вошёл как администратор. Все инструменты управления доступны ниже." : "Ты вошёл. История заказов синхронизируется с аккаунтом.";
       accountEmail.textContent = currentUser.email || "Аккаунт STAR MARKET";
-      accountOpenAuth.hidden = true;
+
       accountLogout.hidden = false;
       document.getElementById("profileAvatar").textContent = isAdmin ? "👑" : "⭐";
       document.getElementById("profileBadge").textContent = isAdmin ? "ADMIN" : "АКТИВЕН";
@@ -1077,7 +1077,7 @@ header{background:rgba(10,14,11,.78);border-bottom-color:rgba(255,255,255,.08);b
       document.body.classList.remove("auth-locked");
       accountStatus.textContent = "Ты просматриваешь магазин как гость. Для покупки создай аккаунт и подтверди email.";
       accountEmail.textContent = "Гость";
-      accountOpenAuth.hidden = false;
+
       accountLogout.hidden = true;
       document.getElementById("profileAvatar").textContent = "👤";
       document.getElementById("profileBadge").textContent = "ГОСТЬ";
@@ -1203,7 +1203,7 @@ header{background:rgba(10,14,11,.78);border-bottom-color:rgba(255,255,255,.08);b
   async function refreshAuthState() {
     if (!sbClient) {
       accountStatus.textContent = "Сервис аккаунтов временно недоступен. Обнови страницу позже.";
-      accountOpenAuth.disabled = true;
+
       return;
     }
     const { data, error } = await sbClient.auth.getSession();
@@ -1244,7 +1244,7 @@ header{background:rgba(10,14,11,.78);border-bottom-color:rgba(255,255,255,.08);b
   });
   document.getElementById("adminJump").addEventListener("click",()=>adminPanel.scrollIntoView({behavior:"smooth",block:"start"}));
   document.getElementById("adminRefresh").addEventListener("click",()=>{adminLoading=false;loadAdminDashboard();});
-  accountOpenAuth.addEventListener("click", () => openAuth("login"));
+
   accountLogout.addEventListener("click", async () => {
     if (!sbClient) return;
     const { error } = await sbClient.auth.signOut();
