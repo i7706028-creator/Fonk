@@ -102,6 +102,60 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){header{height:66px;padding:0 5px}.hero{padding:53px 0 30px}h1{font-size:39px;letter-spacing:-1.8px}.intro{font-size:14px}.grid{gap:10px}.gift{min-height:210px;padding:14px;border-radius:17px}.gift .emoji{width:52px;height:52px;font-size:30px}.price{font-size:19px}.market,.panel{padding:16px}.trust-strip>div{border-radius:14px}.support{right:12px;bottom:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+/* New direction: graphite + electric lime, compact multi-column shop */
+:root{color-scheme:dark;--bg:#090b0d;--line:#292f2b;--mint:#c6ff4d;--text:#f4f6ef;--muted:#a0a69a}
+body{background:radial-gradient(ellipse at 75% -15%,#34421d 0,transparent 38%),#090b0d;color:#f4f6ef}
+header{height:70px;background:#0b0e0deF;border-bottom:1px solid #252b24;padding:0 18px}
+.brand{color:#f5f6ef;font-size:20px;letter-spacing:-.8px}.brand span{color:#c6ff4d}
+header a,.support{background:#c6ff4d;color:#11170a;box-shadow:0 8px 24px #c6ff4d24;border-radius:12px}
+.hero{padding:62px 0 42px;text-align:left;max-width:900px;margin:auto}
+.hero .tag{background:#1b2511;border:1px solid #526b2b;color:#d4ff8a;letter-spacing:1.6px}
+h1{color:#f6f7f1;background:none;font-size:clamp(42px,7vw,72px);line-height:.98;letter-spacing:-3.5px;margin:20px 0}
+h1 span{color:#c6ff4d;background:none}
+.intro{margin:0;max-width:540px;color:#aeb5a6;font-size:15px}
+section{padding:20px 0 36px}
+h2{color:#f3f5ec;font-size:25px;letter-spacing:-.8px}
+.hint{color:#9ba394}
+.tools{max-width:720px}
+.search{background:#141816;border:1px solid #343d32;color:#f5f7ef;border-radius:12px;box-shadow:none;padding:14px}
+.search::placeholder{color:#778071}
+.count{color:#a1a997}
+.filters{gap:7px;margin:14px 0 20px}
+.filter{background:#151a16;border:1px solid #303a2d;color:#c5cbbd;border-radius:9px;padding:9px 13px}
+.filter.active{background:#c6ff4d;border-color:#c6ff4d;color:#11170a;box-shadow:none}
+.grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;align-items:stretch}
+.gift{min-width:0;min-height:208px;padding:17px;background:linear-gradient(155deg,#1a201b,#111512);border:1px solid #30392e;border-radius:15px;box-shadow:0 10px 24px #0005;transition:transform .18s,border-color .18s}
+.gift:before{display:none}
+.gift .emoji{width:48px;height:48px;display:grid;place-items:center;background:#27331b;color:#c6ff4d;border-radius:13px;font-size:27px;box-shadow:none;margin-bottom:15px}
+.gift h3{font-size:17px;color:#f3f6eb}
+.gift p{color:#929b8b}
+.price{font-size:22px;color:#c6ff4d;margin-bottom:13px}
+.buy,.primary{background:#c6ff4d;color:#11170a;border-radius:9px;box-shadow:none;padding:12px;font-weight:950}
+.gift:hover{transform:translateY(-3px);border-color:#9acb38;box-shadow:0 15px 32px #0008}
+.buy:hover,.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.trust-strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.trust-strip>div{background:#141a15;border:1px solid #2c3629;border-radius:12px;box-shadow:none;padding:14px}
+.trust-strip b{color:#edf4e5}.trust-strip span{color:#929b8b}
+.market,.panel{background:#121713;border:1px solid #2d372b;border-radius:15px;color:#b8c0b1;box-shadow:none;padding:20px}
+.panel h2{color:#f3f5ec}
+.order-row{border-color:#293128;color:#c4cbbd}
+.status{color:#c6ff4d}
+details{border-color:#293128}summary{color:#edf4e5}details p{color:#a8b09f}
+footer{border-color:#262d25;color:#7f897b}
+.modal{background:#000c;backdrop-filter:blur(8px)}
+.dialog{background:#151b16;border:1px solid #394733;border-radius:17px;color:#f4f6ef;box-shadow:0 24px 80px #000a}
+.head h2{color:#f4f6ef}.close{background:#242d23;border-color:#3a4636;color:#f4f6ef}
+.summary,.details{background:#0d120e;border:1px solid #303b2d;color:#c6cdbd}
+.summary b{color:#c6ff4d}label{color:#b6c0ac}
+input,select{background:#0d120e!important;border:1px solid #394535!important;color:#f4f6ef!important;border-radius:9px}
+input::placeholder{color:#778071}.note{color:#9aa391}
+.secondary{background:#242d23;border-color:#3a4636;color:#f0f4e9;border-radius:9px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #c6ff4d;outline-offset:3px}
+@media(min-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}.hero{padding-top:76px}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.hero{padding:48px 0 30px}.trust-strip{grid-template-columns:1fr}}
+@media(max-width:380px){.wrap{padding:0 10px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.gift{padding:11px;min-height:195px}.gift h3{font-size:15px}.gift p{font-size:11px}.price{font-size:19px}.buy{font-size:12px;padding:10px}}
+
 </style></head><body><div class="wrap"><header><div class="brand">⭐ STAR <span>MARKET</span></div><a href="#catalog">Каталог ↓</a></header><main><div class="hero"><div class="tag">TELEGRAM STARS</div><h1>Покупай звёзды<br><span>Telegram Stars</span></h1><p class="intro">Пакеты Telegram Stars по понятному курсу. Выбери количество звёзд — мы уточним наличие и оформим заявку.</p></div>
 <section id="catalog"><h2>⭐ Купить Telegram Stars</h2><p class="hint">Выбери пакет звёзд. Цена рассчитана по курсу 1 ⭐ = 1,40 ₽.</p><div class="tools"><input class="search" id="search" type="search" placeholder="🔎 Найти пакет..." aria-label="Поиск пакета звёзд"><span class="count" id="count" aria-live="polite">Пакетов: 8</span></div><div class="filters" id="filters"><button class="filter active" data-filter="all">Все пакеты</button><button class="filter" data-filter="50">50 ⭐</button><button class="filter" data-filter="100">100 ⭐</button><button class="filter" data-filter="250">250 ⭐</button><button class="filter" data-filter="500">500 ⭐</button><button class="filter" data-filter="1000">1000 ⭐</button></div><div class="grid" id="gifts">
 <article class="gift" data-price="50"><div class="emoji">⭐</div><h3>50 Stars</h3><p>Telegram Stars</p><div class="price">70 ₽</div><button class="buy" data-gift="50 Telegram Stars — 70 ₽">Купить звёзды</button></article>
