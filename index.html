@@ -613,25 +613,154 @@ header{backdrop-filter:blur(6px)}
 </main><footer class="site-footer"><div class="footer-main"><div><div class="brand">⭐ STAR <span>MARKET</span></div><p>Магазин цифровых товаров для Telegram.</p></div><div class="footer-links"><a href="#catalog">Каталог</a><a href="#how">Как купить</a><a href="#faq">Вопросы</a><a href="https://t.me/PAVEL_DuROv014" target="_blank" rel="noopener">Поддержка ↗</a></div></div><div class="footer-bottom"><span>© 2026 STAR MARKET</span><span>Наличие и итоговая стоимость подтверждаются продавцом до оплаты.</span></div></footer></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="dialog"><div class="head"><h2>Оформление заказа</h2><button class="close" id="close" aria-label="Закрыть">×</button></div><div class="summary"><span>Пакет</span><b id="chosen">—</b></div><p class="note" id="orderAuthHint">Чтобы оформить заказ, войди в аккаунт или зарегистрируйся по email.</p><label for="wish">Пожелания (необязательно)</label><input id="wish" placeholder="Например, конкретная модель"><label for="payment">Способ оплаты</label><select id="payment" style="width:100%;background:#0b191e;border:1px solid #35555d;border-radius:11px;padding:13px;color:white;font:inherit"><option value="СБП">СБП — через защищённые реквизиты</option><option value="QR-код">QR-код — оплата сканированием</option></select><div class="details" id="paymentInfo"><b style="color:#7cf2dc">Оплата через СБП</b><p style="margin:8px 0">Реквизиты для оплаты продавец пришлёт лично после подтверждения заказа.</p><p class="note" style="margin:10px 0 0">Номер телефона на сайте не отображается.</p></div><button class="primary" id="send">Оформить заказ</button><button class="secondary" id="cancel">Закрыть</button></div></div>
 <a class="support" href="https://t.me/PAVEL_DuROv014" target="_blank" rel="noopener">Поддержка</a>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-const supabaseClient=window.supabase.createClient("https://znyymbfcjekjucirauxq.supabase.co","sb_publishable_ebjqKBF8hCg2-uxuAY7tlg_HIOPLUSY");
-let currentUser=null;
-function showAuthMessage(message,isError=false){const el=document.getElementById('authMessage');if(el){el.textContent=message;el.style.color=isError?'#d85b5b':'#9ba394'}}
-async function refreshAuth(){const {data:{session}}=await supabaseClient.auth.getSession();currentUser=session?.user||null;document.getElementById('authGuest').hidden=!!currentUser;document.getElementById('authUser').hidden=!currentUser;document.getElementById('signedEmail').textContent=currentUser?.email||'';document.getElementById('adminPanel').hidden=!(currentUser?.app_metadata?.role==='admin');await loadOrders();if(currentUser?.app_metadata?.role==='admin')await loadAdmin()}
-document.getElementById('registerBtn').addEventListener('click',async()=>{const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value;if(!email||password.length<8){showAuthMessage('Укажи email и пароль не короче 8 символов.',true);return}const {data,error}=await supabaseClient.auth.signUp({email,password});if(error){showAuthMessage(error.message,true);return}showAuthMessage(data.session?'Аккаунт создан. Ты вошёл.':'Проверь почту и подтверди email, затем войди.');await refreshAuth()});
-document.getElementById('loginBtn').addEventListener('click',async()=>{const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value;const {error}=await supabaseClient.auth.signInWithPassword({email,password});if(error){showAuthMessage(error.message,true);return}showAuthMessage('Вход выполнен.');await refreshAuth()});
-document.getElementById('logoutBtn').addEventListener('click',async()=>{await supabaseClient.auth.signOut();await refreshAuth()});
-supabaseClient.auth.onAuthStateChange(()=>{setTimeout(refreshAuth,0)});
-async function loadOrders(){const root=document.getElementById('orderList');root.innerHTML='';if(!currentUser){root.innerHTML='<p class="hint">Войди в аккаунт, чтобы видеть свои заказы.</p>';return}const {data,error}=await supabaseClient.from('orders').select('id,product_title,total_rub,status,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false});if(error){root.textContent='Не удалось загрузить заказы.';return}if(!data?.length){root.innerHTML='<p class="hint">Пока заказов нет. Выбери товар в каталоге.</p>';return}data.forEach(o=>{const row=document.createElement('div');row.className='order-row';const left=document.createElement('span');left.textContent=o.product_title+' · '+new Date(o.created_at).toLocaleDateString('ru-RU')+(o.total_rub?' · '+o.total_rub+' ₽':'');const right=document.createElement('span');right.className='status';right.textContent=o.status;row.append(left,right);root.append(row)})}
-async function loadAdmin(){const ordersRoot=document.getElementById('adminOrders'),usersRoot=document.getElementById('adminUsers');ordersRoot.textContent='Загрузка…';usersRoot.textContent='Загрузка…';const [{data:orders,error:oe},{data:users,error:ue}]=await Promise.all([supabaseClient.from('orders').select('id,product_title,total_rub,status,created_at,user_id').order('created_at',{ascending:false}).limit(100),supabaseClient.from('profiles').select('id,email,created_at').order('created_at',{ascending:false}).limit(100)]);ordersRoot.innerHTML='';usersRoot.innerHTML='';if(oe)ordersRoot.textContent='Ошибка загрузки заказов.';else if(!orders?.length)ordersRoot.textContent='Заказов пока нет.';else orders.forEach(o=>{const row=document.createElement('div');row.className='order-row';const info=document.createElement('span');info.textContent=o.product_title+' · '+(o.total_rub?o.total_rub+' ₽':'цена уточняется')+' · '+new Date(o.created_at).toLocaleString('ru-RU');const select=document.createElement('select');['Ожидает подтверждения','Оплачен','Выполнен','Отменён'].forEach(v=>{const opt=document.createElement('option');opt.value=v;opt.textContent=v;select.append(opt)});select.value=o.status;select.addEventListener('change',async()=>{const {error}=await supabaseClient.from('orders').update({status:select.value,updated_at:new Date().toISOString()}).eq('id',o.id);if(error)alert('Не удалось изменить статус');else await loadOrders()});row.append(info,select);ordersRoot.append(row)});if(ue)usersRoot.textContent='Ошибка загрузки пользователей.';else if(!users?.length)usersRoot.textContent='Пользователей пока нет.';else users.forEach(u=>{const row=document.createElement('div');row.className='order-row';row.textContent=(u.email||'Без email')+' · '+new Date(u.created_at).toLocaleDateString('ru-RU');usersRoot.append(row)})}
+(() => {
+  const supportUsername = "PAVEL_DuROv014";
+  const modal = document.getElementById("modal");
+  const search = document.getElementById("search");
+  const categoryNav = document.getElementById("shopCategories");
+  const catalog = document.getElementById("catalog");
+  const orderList = document.getElementById("orderList");
+  const paymentSelect = document.getElementById("payment");
+  const paymentInfo = document.getElementById("paymentInfo");
+  const count = document.getElementById("count");
+  let activeCategory = "all";
+  let selectedProduct = "";
+  let selectedPrice = null;
 
-function loadReviews(){let a=[];try{a=JSON.parse(localStorage.getItem('sm_orders')||'[]')}catch(e){}const root=document.getElementById('orderList');root.innerHTML='';if(!a.length){root.innerHTML='<p class="hint">Пока заказов нет. Выбери подарок в каталоге.</p>';return}a.slice().reverse().forEach(o=>{const row=document.createElement('div');row.className='order-row';const left=document.createElement('span');left.textContent=o.gift+' · '+o.date;const right=document.createElement('span');right.className='status';right.textContent=o.status;row.append(left,right);root.append(row)})}
-function loadReviews(){let a=[];try{a=JSON.parse(localStorage.getItem('sm_reviews')||'[]')}catch(e){}const root=document.getElementById('reviewList');a.slice().reverse().forEach(o=>{const card=document.createElement('div');card.className='review';const name=document.createElement('strong');name.textContent=o.name;const rating=document.createElement('small');rating.textContent=' · '+'★'.repeat(o.rating)+'☆'.repeat(5-o.rating);const body=document.createElement('p');body.textContent=o.text;card.append(name,rating,body);root.append(card)})}
-refreshAuth();
+  function readOrders() {
+    try {
+      const value = JSON.parse(localStorage.getItem("sm_orders") || "[]");
+      return Array.isArray(value) ? value : [];
+    } catch (_) { return []; }
+  }
 
-const modal=document.getElementById('modal');let selected='';function openGift(name){selected=name;document.getElementById('chosen').textContent=name;document.getElementById('wish').value='';modal.classList.add('open');document.body.style.overflow='hidden'}function closeGift(){modal.classList.remove('open');document.body.style.overflow=''}
-document.getElementById('catalog').addEventListener('click',e=>{const b=e.target.closest('[data-gift]');if(b)openGift(b.dataset.gift)});
-let activeCategory='all';const search=document.getElementById('search');function updateCatalog(){const q=search.value.trim().toLocaleLowerCase('ru').replace(/\s/g,'');let shown=0;document.querySelectorAll('.category-section').forEach(section=>{const categoryMatch=activeCategory==='all'||section.dataset.section===activeCategory;let sectionShown=0;section.querySelectorAll('.gift').forEach(card=>{const matchesText=card.textContent.toLocaleLowerCase('ru').replace(/\s/g,'').includes(q);card.hidden=!(categoryMatch&&matchesText);if(!card.hidden){shown++;sectionShown++}});section.hidden=!categoryMatch||sectionShown===0});document.getElementById('count').textContent='Найдено позиций: '+shown}document.getElementById('shopCategories').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(!b)return;activeCategory=b.dataset.category;document.querySelectorAll('.shop-category').forEach(x=>x.classList.toggle('active',x===b));updateCatalog()});search.addEventListener('input',updateCatalog);updateCatalog();
-const paymentSelect=document.getElementById('payment');const paymentInfo=document.getElementById('paymentInfo');function renderPayment(){if(paymentSelect.value==='СБП'){paymentInfo.innerHTML='<b style="color:#7cf2dc">Оплата через СБП · Ozon Банк</b><p style="margin:8px 0">Нажми кнопку ниже, чтобы открыть защищённую страницу оплаты.</p><a class="primary" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/01a2be1e-f63a-7cc5-bf18-1a3fd3076df3" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none;margin:12px 0">Оплатить через СБП</a><p class="note">Перед подтверждением проверь получателя и сумму. Номер телефона на сайте не отображается.</p>'}else{paymentInfo.innerHTML='<b style="color:#7cf2dc">Оплата по QR-коду</b><p style="margin:8px 0">Продавец пришлёт персональный платёжный QR-код в Telegram после подтверждения заказа.</p><p class="note">Проверь получателя и сумму перед оплатой.</p>'}}paymentSelect.addEventListener('change',renderPayment);renderPayment();document.getElementById('send').addEventListener('click',async()=>{if(!currentUser){alert('Сначала войди в аккаунт или зарегистрируйся по email.');closeGift();document.getElementById('account').scrollIntoView({behavior:'smooth'});return}const wish=document.getElementById('wish').value.trim();const payment=document.getElementById('payment').value;const card=[...document.querySelectorAll('.gift')].find(x=>x.querySelector('button[data-gift]')?.dataset.gift===selected);const priceText=card?.querySelector('.price')?.textContent||'';const parsedPrice=parseInt(priceText.replace(/[^0-9]/g,''),10);const {error}=await supabaseClient.from('orders').insert({user_id:currentUser.id,product_title:selected,quantity:1,total_rub:Number.isFinite(parsedPrice)?parsedPrice:null,payment_method:payment,status:'Ожидает подтверждения',customer_note:wish||null});if(error){alert('Не удалось оформить заказ: '+error.message);return}closeGift();await loadOrders();document.getElementById('orders').scrollIntoView({behavior:'smooth'});alert('Заказ сохранён в личном кабинете. Ожидай подтверждения продавца.')});document.getElementById('close').addEventListener('click',closeGift);document.getElementById('cancel').addEventListener('click',closeGift);modal.addEventListener('click',e=>{if(e.target===modal)closeGift()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGift()});
+  function saveOrders(orders) {
+    try { localStorage.setItem("sm_orders", JSON.stringify(orders.slice(-30))); }
+    catch (_) {}
+  }
+
+  function renderOrders() {
+    if (!orderList) return;
+    const orders = readOrders();
+    orderList.replaceChildren();
+    if (!orders.length) {
+      const p = document.createElement("p");
+      p.className = "hint";
+      p.textContent = "Пока заказов нет. Выбери товар в каталоге.";
+      orderList.append(p);
+      return;
+    }
+    orders.slice().reverse().forEach(order => {
+      const row = document.createElement("div");
+      row.className = "order-row";
+      const title = document.createElement("span");
+      title.textContent = order.product + " · " + order.date;
+      const status = document.createElement("span");
+      status.className = "status";
+      status.textContent = order.status || "Заявка создана";
+      row.append(title, status);
+      orderList.append(row);
+    });
+  }
+
+  function updateCatalog() {
+    if (!catalog || !search) return;
+    const query = search.value.trim().toLocaleLowerCase("ru").replace(/\s/g, "");
+    let shown = 0;
+    catalog.querySelectorAll(".category-section").forEach(section => {
+      const categoryMatches = activeCategory === "all" || section.dataset.section === activeCategory;
+      let sectionShown = 0;
+      section.querySelectorAll(".gift").forEach(card => {
+        const matchesText = card.textContent.toLocaleLowerCase("ru").replace(/\s/g, "").includes(query);
+        card.hidden = !(categoryMatches && matchesText);
+        if (!card.hidden) { shown++; sectionShown++; }
+      });
+      section.hidden = !categoryMatches || sectionShown === 0;
+    });
+    if (count) count.textContent = "Найдено позиций: " + shown;
+  }
+
+  function openProduct(name, card) {
+    selectedProduct = name;
+    const raw = card?.querySelector(".price")?.textContent || "";
+    const digits = raw.replace(/[^0-9]/g, "");
+    selectedPrice = digits ? Number(digits) : null;
+    document.getElementById("chosen").textContent = name;
+    document.getElementById("wish").value = "";
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("close").focus();
+  }
+
+  function closeProduct() {
+    modal.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  function renderPayment() {
+    if (!paymentSelect || !paymentInfo) return;
+    if (paymentSelect.value === "СБП") {
+      paymentInfo.innerHTML = '<b style="color:#c6ff4d">Оплата через СБП · Ozon Банк</b><p style="margin:8px 0">После отправки заявки можно открыть защищённую страницу оплаты.</p><a class="primary" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/01a2be1e-f63a-7cc5-bf18-1a3fd3076df3" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none;margin:12px 0">Открыть оплату СБП</a><p class="note">Перед оплатой дождись подтверждения продавца и проверь сумму.</p>';
+    } else {
+      paymentInfo.innerHTML = '<b style="color:#c6ff4d">Оплата по QR-коду</b><p style="margin:8px 0">Продавец отправит персональный QR-код в Telegram после подтверждения заявки.</p><p class="note">Проверь получателя и сумму перед оплатой.</p>';
+    }
+  }
+
+  if (catalog) catalog.addEventListener("click", event => {
+    const button = event.target.closest("[data-gift]");
+    if (button) openProduct(button.dataset.gift, button.closest(".gift"));
+  });
+
+  if (categoryNav) categoryNav.addEventListener("click", event => {
+    const button = event.target.closest("[data-category]");
+    if (!button) return;
+    activeCategory = button.dataset.category;
+    categoryNav.querySelectorAll("[data-category]").forEach(tab => tab.classList.toggle("active", tab === button));
+    updateCatalog();
+  });
+
+  if (search) search.addEventListener("input", updateCatalog);
+  if (paymentSelect) paymentSelect.addEventListener("change", renderPayment);
+
+  document.getElementById("send").addEventListener("click", () => {
+    if (!selectedProduct) return;
+    const wish = document.getElementById("wish").value.trim();
+    const payment = paymentSelect?.value || "СБП";
+    const order = {
+      product: selectedProduct,
+      price: selectedPrice,
+      payment,
+      wish,
+      date: new Date().toLocaleString("ru-RU"),
+      status: "Заявка отправлена в Telegram"
+    };
+    const orders = readOrders();
+    orders.push(order);
+    saveOrders(orders);
+    renderOrders();
+
+    const lines = [
+      "Здравствуйте! Хочу оформить заказ в STAR MARKET.",
+      "Товар: " + selectedProduct,
+      "Стоимость: " + (selectedPrice ? selectedPrice + " ₽" : "уточнить"),
+      "Оплата: " + payment,
+      wish ? "Пожелания: " + wish : ""
+    ].filter(Boolean);
+    const telegramUrl = "https://t.me/" + supportUsername + "?text=" + encodeURIComponent(lines.join("\n"));
+    window.open(telegramUrl, "_blank", "noopener");
+    closeProduct();
+    document.getElementById("orders").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  document.getElementById("close").addEventListener("click", closeProduct);
+  document.getElementById("cancel").addEventListener("click", closeProduct);
+  modal.addEventListener("click", event => { if (event.target === modal) closeProduct(); });
+  document.addEventListener("keydown", event => { if (event.key === "Escape" && modal.classList.contains("open")) closeProduct(); });
+
+  renderOrders();
+  renderPayment();
+  updateCatalog();
+})();
 </script></body></html>
