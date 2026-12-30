@@ -1304,7 +1304,7 @@ footer{border-color:#ffffff14;color:#9da99c}
     const [ordersRes, usersRes, productsRes] = await Promise.all([
       sbClient.from("orders").select("id,user_id,product_title,total_rub,payment_method,status,customer_note,created_at").order("created_at",{ascending:false}).limit(100),
       sbClient.from("profiles").select("id,email,created_at").order("created_at",{ascending:false}).limit(100),
-      sbClient.from("products").select("id,category,title,price_rub,active,sort_order").order("sort_order",{ascending:true}).limit(100)
+      sbClient.from("products").select("id,category,title,amount,price_rub,active,sort_order").order("sort_order",{ascending:true}).limit(100)
     ]);
     adminLoading = false;
     const orderCount = document.getElementById("adminOrderCount");
