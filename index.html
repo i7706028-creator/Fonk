@@ -40,6 +40,68 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .status{color:#f5d58b;font-weight:800;white-space:nowrap}
 .small-btn{border:1px solid #3b5d68;background:#1a3441;color:#e8f7f8;border-radius:9px;padding:8px 10px;font-weight:750}
 @media(max-width:650px){.review-list{grid-template-columns:1fr}.hero{padding:50px 0 32px}.panel{padding:15px}}
+
+/* New visual direction: clean light premium storefront */
+:root{color-scheme:light;--bg:#f4f5fb;--line:#e4e6f0;--mint:#6748f5;--text:#17172b;--muted:#72758d}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 50% -18%,#e2ddff 0,transparent 48%),#f5f6fb;color:#17172b}
+header{height:76px;border-bottom:1px solid #e8e8f1;background:#ffffffdf;backdrop-filter:blur(18px);padding:0 18px}
+.brand{font-size:19px;color:#17172b;letter-spacing:-.5px}
+.brand span{color:#6748f5}
+header a,.support{background:#6748f5;color:#fff;box-shadow:0 8px 22px #6748f533}
+.hero{padding:82px 0 52px}
+.tag{background:#eeebff;border:1px solid #d9d2ff;color:#6245df;box-shadow:none;letter-spacing:1.5px}
+h1{background:none;color:#18182b;letter-spacing:-2.7px;font-weight:950}
+h1 span{background:linear-gradient(100deg,#6548ef,#a24de5);background-clip:text;-webkit-background-clip:text;color:transparent}
+.intro{color:#666a82;font-size:16px}
+section{padding:25px 0 40px}
+h2{font-size:27px;letter-spacing:-.8px;color:#19192d}
+.hint{color:#777b91}
+.search{background:#fff;border:1px solid #e1e3ee;color:#17172b;border-radius:14px;box-shadow:0 5px 18px #25204a08}
+.search::placeholder{color:#999bb0}
+.count{color:#777b91}
+.filter{background:#fff;border:1px solid #e1e3ee;color:#5f6279;border-radius:12px;padding:9px 14px}
+.filter.active{background:#6748f5;color:white;border-color:#6748f5;box-shadow:0 6px 16px #6748f52b}
+.filter:hover{border-color:#9b88ff}
+.grid{gap:15px}
+.gift{background:#fff;border:1px solid #e8e8f1;border-radius:21px;padding:19px;min-height:222px;box-shadow:0 8px 25px #25204a0a}
+.gift:before{display:none}
+.gift .emoji{width:60px;height:60px;border-radius:19px;background:linear-gradient(145deg,#f1edff,#e6e2ff);box-shadow:none;color:#6748f5}
+.gift h3{font-size:17px;color:#202039}
+.gift p{color:#85879a}
+.price{color:#6748f5;font-size:21px;letter-spacing:-.5px}
+.buy,.primary{background:linear-gradient(105deg,#6748f5,#8b55e9);color:#fff;border-radius:12px;box-shadow:0 8px 18px #6748f52b;padding:13px}
+.buy:hover,.primary:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.gift:hover{border-color:#c8bfff;box-shadow:0 18px 36px #4330a51c}
+.trust-strip{gap:12px}
+.trust-strip>div{background:#fff;border:1px solid #e8e8f1;border-radius:16px;padding:16px;box-shadow:0 7px 22px #25204a08}
+.trust-strip b{color:#282640}.trust-strip span{color:#81849a}
+.market,.panel{background:#fff;border:1px solid #e8e8f1;border-radius:20px;padding:22px;color:#62667d;box-shadow:0 8px 25px #25204a08}
+.panel h2{color:#19192d}
+#orders .hint{color:#7b7e93}
+.order-row{border-color:#eeeef5;color:#4f5269}
+.status{color:#6748f5}
+details{border-color:#eeeef5}
+summary{color:#292842}
+details p{color:#6e7187}
+footer{border-color:#e7e8f0;color:#85889c}
+.modal{background:#24203f77;backdrop-filter:blur(9px)}
+.dialog{background:#fff;border:1px solid #e7e5f0;border-radius:24px;color:#1b1a31;box-shadow:0 24px 80px #1c164033}
+.head h2{color:#1b1a31}
+.close{background:#f1eff8;border-color:#e6e3f0;color:#393653}
+.summary,.details{background:#f7f6fc;border:1px solid #e9e6f3;color:#4f4c67}
+.summary b{color:#6748f5}
+label{color:#66647d}
+input{background:#fff;border-color:#deddea;color:#19182d}
+input::placeholder{color:#a1a1b1}
+select{background:#fff!important;border-color:#deddea!important;color:#19182d!important}
+.note{color:#7e7d91}
+.secondary{background:#f4f2fa;border-color:#e5e2ef;color:#514e68}
+.support{box-shadow:0 10px 28px #6748f544}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #9c8bff;outline-offset:3px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){header{height:66px;padding:0 5px}.hero{padding:53px 0 30px}h1{font-size:39px;letter-spacing:-1.8px}.intro{font-size:14px}.grid{gap:10px}.gift{min-height:210px;padding:14px;border-radius:17px}.gift .emoji{width:52px;height:52px;font-size:30px}.price{font-size:19px}.market,.panel{padding:16px}.trust-strip>div{border-radius:14px}.support{right:12px;bottom:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 </style></head><body><div class="wrap"><header><div class="brand">⭐ STAR <span>MARKET</span></div><a href="#catalog">Каталог ↓</a></header><main><div class="hero"><div class="tag">TELEGRAM STARS</div><h1>Покупай звёзды<br><span>Telegram Stars</span></h1><p class="intro">Пакеты Telegram Stars по понятному курсу. Выбери количество звёзд — мы уточним наличие и оформим заявку.</p></div>
 <section id="catalog"><h2>⭐ Купить Telegram Stars</h2><p class="hint">Выбери пакет звёзд. Цена рассчитана по курсу 1 ⭐ = 1,40 ₽.</p><div class="tools"><input class="search" id="search" type="search" placeholder="🔎 Найти пакет..." aria-label="Поиск пакета звёзд"><span class="count" id="count" aria-live="polite">Пакетов: 8</span></div><div class="filters" id="filters"><button class="filter active" data-filter="all">Все пакеты</button><button class="filter" data-filter="50">50 ⭐</button><button class="filter" data-filter="100">100 ⭐</button><button class="filter" data-filter="250">250 ⭐</button><button class="filter" data-filter="500">500 ⭐</button><button class="filter" data-filter="1000">1000 ⭐</button></div><div class="grid" id="gifts">
 <article class="gift" data-price="50"><div class="emoji">⭐</div><h3>50 Stars</h3><p>Telegram Stars</p><div class="price">70 ₽</div><button class="buy" data-gift="50 Telegram Stars — 70 ₽">Купить звёзды</button></article>
