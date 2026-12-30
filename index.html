@@ -683,6 +683,62 @@ header{backdrop-filter:blur(6px)}
   header .header-cta{display:none!important}
   header .header-register{font-size:10px!important}
 }
+
+/* iOS-inspired motion, profile and admin workspace */
+:root{--ios-glass:rgba(25,31,26,.76);--ios-stroke:rgba(255,255,255,.09)}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{background:radial-gradient(ellipse at 18% -10%,#35451f 0,transparent 34%),radial-gradient(ellipse at 92% 18%,#1e2d38 0,transparent 35%),#090c0a}
+header{background:rgba(10,14,11,.78);border-bottom-color:rgba(255,255,255,.08);backdrop-filter:blur(24px) saturate(1.45);-webkit-backdrop-filter:blur(24px) saturate(1.45)}
+.gift,.panel,.market,.trust-strip>div{background:linear-gradient(145deg,rgba(31,39,32,.92),rgba(17,22,18,.94));border-color:rgba(255,255,255,.09);box-shadow:0 12px 34px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.045);backdrop-filter:blur(12px)}
+.gift{border-radius:20px;animation:cardIn .55s both;animation-delay:calc(var(--card-index,0)*35ms)}
+.gift:nth-child(2){--card-index:1}.gift:nth-child(3){--card-index:2}.gift:nth-child(4){--card-index:3}
+.gift .emoji{border-radius:16px;background:linear-gradient(145deg,#303e25,#1d281a);box-shadow:inset 0 1px rgba(255,255,255,.08)}
+.buy,.primary,.account-button,.category-tab,.filter{transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s,background .2s,border-color .2s}
+.buy:active,.primary:active,.account-button:active,.category-tab:active,.filter:active{transform:scale(.97)}
+.hero .tag{border-radius:999px;box-shadow:0 0 28px rgba(198,255,77,.08)}
+.newyear-banner{backdrop-filter:blur(16px);border-radius:20px}
+.account-panel,.admin-panel{position:relative;overflow:hidden;border-radius:24px;padding:clamp(17px,3vw,26px)}
+.account-panel:before,.admin-panel:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(198,255,77,.5),transparent)}
+.profile-top{display:flex;align-items:center;gap:15px;position:relative}
+.profile-avatar{width:62px;height:62px;flex:none;display:grid;place-items:center;border-radius:20px;background:linear-gradient(145deg,#34452a,#1b281b);font-size:29px;box-shadow:inset 0 1px rgba(255,255,255,.12),0 8px 20px #0004}
+.profile-info{min-width:0;flex:1}.profile-info h2{margin:2px 0 0;font-size:23px}.profile-info .hint{margin:3px 0 0}
+.profile-kicker{display:block;color:#c6ff4d;font-size:10px;font-weight:950;letter-spacing:1.8px}
+.profile-badge{flex:none;padding:7px 10px;border:1px solid #495043;border-radius:999px;background:#1a211a;color:#aab39f;font-size:10px;font-weight:950;letter-spacing:1px}
+.profile-badge.is-admin{color:#c6ff4d;border-color:#617b38;background:#26331b}
+.profile-email{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:20px 0 14px;padding:14px 15px;border:1px solid rgba(255,255,255,.08);border-radius:15px;background:rgba(0,0,0,.18)}
+.profile-email span{color:#9ba394;font-size:12px}.profile-email strong{overflow-wrap:anywhere;text-align:right;color:#f3f6eb;font-size:13px}
+.account-actions{display:flex;flex-wrap:wrap;gap:9px}
+.account-button{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#f3f6eb;border-radius:12px;padding:11px 15px;font-weight:850;cursor:pointer}
+.account-button:hover{border-color:#9bbf52;background:rgba(198,255,77,.09)}
+.account-button.logout{color:#ffb5a9}.account-button.admin-jump{background:#c6ff4d;color:#10170b;border-color:#c6ff4d}
+.profile-note{margin:14px 0 0}
+.admin-heading{display:flex;justify-content:space-between;align-items:center;gap:14px}.admin-heading h2{margin:3px 0}.admin-heading .hint{margin:0}
+.admin-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 24px}
+.admin-stats>div{padding:15px;border:1px solid rgba(255,255,255,.09);border-radius:16px;background:rgba(0,0,0,.18)}
+.admin-stats span,.admin-stats strong{display:block}.admin-stats span{font-size:11px;color:#9ba394}.admin-stats strong{font-size:26px;color:#c6ff4d;letter-spacing:-1px;margin-top:3px}
+.admin-section{margin-top:22px}.admin-section h3{margin:0 0 12px;color:#f1f5e9;font-size:17px}
+.admin-order,.admin-user,.admin-product{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.admin-order-info,.admin-product-name{flex:1;min-width:0}.admin-order-info strong,.admin-order-info small,.admin-user strong,.admin-user small,.admin-product-name strong,.admin-product-name small{display:block;overflow-wrap:anywhere}
+.admin-order-info strong,.admin-user strong,.admin-product-name strong{font-size:13px;color:#f1f5e9}.admin-order-info small,.admin-user small,.admin-product-name small{font-size:11px;color:#9ba394;margin-top:3px}
+.admin-note{color:#c7cdbd!important}
+.admin-status,.admin-product input[type=number]{min-width:0;width:125px;padding:9px 10px;border:1px solid #3b4736;border-radius:10px;background:#111711;color:#eff4e8;font:inherit;font-size:12px}
+.admin-product input[type=number]{width:90px}
+.admin-active{display:flex;align-items:center;gap:6px;margin:0;color:#aeb8a4;font-size:11px;white-space:nowrap}
+.admin-active input{width:16px;height:16px;accent-color:#c6ff4d}
+.admin-save{border:0;border-radius:10px;padding:9px 11px;background:#c6ff4d;color:#10170b;font-weight:900;font-size:11px;cursor:pointer}
+.admin-save:disabled{opacity:.55}
+.admin-footnote{margin:18px 0 0;padding-top:13px;border-top:1px solid rgba(255,255,255,.08)}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes softFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.hero .tag{animation:softFloat 5s ease-in-out infinite}
+@media(max-width:560px){
+ .profile-top{gap:11px;align-items:flex-start}.profile-avatar{width:52px;height:52px;border-radius:17px;font-size:24px}.profile-info h2{font-size:20px}.profile-badge{font-size:9px;padding:6px 8px}
+ .admin-stats{gap:7px}.admin-stats>div{padding:11px}.admin-stats strong{font-size:22px}
+ .admin-order{align-items:flex-start;flex-direction:column}.admin-status{width:100%}
+ .admin-product{display:grid;grid-template-columns:minmax(0,1fr) 82px;gap:8px}.admin-product-name{grid-column:1/-1}.admin-product input[type=number]{width:100%}.admin-active{justify-self:start}.admin-save{justify-self:end}
+ .admin-heading{align-items:flex-start}.admin-heading .account-button{padding:9px 11px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body><div class="wrap"><header><div class="brand">⭐ STAR <span>MARKET</span></div><nav class="top-nav" aria-label="Главная навигация"><a href="#catalog">Каталог</a><a href="#how">Как купить</a><a href="#faq">FAQ</a></nav><div class="header-actions"><a class="header-register" id="headerRegister" href="#account">Регистрация</a><a class="header-cta" href="#catalog">Выбрать товар <span>↗</span></a></div></header><main><div class="hero"><div class="hero-copy"><div class="tag"><span class="live-dot"></span> STAR MARKET · TELEGRAM STORE</div><h1>Твой Telegram.<br><span>Твои правила.</span></h1><p class="intro">Звёзды, Premium и подарки в одном месте. Выбирай товар, оформляй заказ и следи за статусом в личном кабинете.</p><div class="hero-actions"><a class="hero-primary" href="#catalog">Открыть каталог <span>↘</span></a><a class="hero-secondary" href="https://t.me/PAVEL_DuROv014" target="_blank" rel="noopener">Задать вопрос</a></div><div class="hero-meta"><span>✦ Понятные цены</span><span>✦ Без регистрации</span><span>✦ Поддержка в Telegram</span></div></div><div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="star-card"><div class="star-card-top"><span>STAR MARKET</span><span>✦ 01</span></div><div class="big-star">⭐</div><strong>Telegram Stars</strong><small>Пополняй возможности</small><div class="star-card-bottom"><span>FAST ORDER</span><span>● ONLINE</span></div></div><div class="floating-chip chip-one">💎 Premium</div><div class="floating-chip chip-two">🎁 Gifts</div></div></div>
 <div class="newyear-banner"><span class="newyear-spark">✦</span><div><strong>🎄 Завтра Новый год!</strong><p>Самое время подготовить праздничный сюрприз — подари близким немного Telegram Stars ⭐</p></div><span class="newyear-spark">✦</span></div>
 <section id="catalog"><h2>⭐ Купить Telegram Stars</h2><p class="hint">Выбери пакет звёзд. Цена рассчитана по курсу 1 ⭐ = 1,40 ₽.</p><div class="tools"><input class="search" id="search" type="search" placeholder="🔎 Найти пакет..." aria-label="Поиск пакета звёзд"><span class="count" id="count" aria-live="polite">Пакетов: 8</span></div><nav class="shop-categories" id="shopCategories" aria-label="Категории магазина"><button class="shop-category active" data-category="all">Все товары <span class="tab-count">15</span></button><button class="shop-category" data-category="stars">⭐ Stars <span class="tab-count">8</span></button><button class="shop-category" data-category="premium">💎 Premium <span class="tab-count">3</span></button><button class="shop-category" data-category="gifts">🎁 Подарки <span class="tab-count">4</span></button></nav><div class="grid category-grid category-section" id="gifts" data-section="stars"><article class="gift" data-price="50"><div class="emoji">⭐</div><h3>50 Stars</h3><p>Telegram Stars</p><div class="price">70 ₽</div><button class="buy" data-gift="50 Telegram Stars — 70 ₽">Купить звёзды</button></article><article class="gift" data-price="100"><div class="emoji">⭐</div><h3>100 Stars</h3><p>Telegram Stars</p><div class="price">140 ₽</div><button class="buy" data-gift="100 Telegram Stars — 140 ₽">Купить звёзды</button></article><article class="gift featured-gift" data-price="250"><div class="emoji">⭐</div><h3>250 Stars</h3><p>Telegram Stars</p><div class="price">350 ₽</div><button class="buy" data-gift="250 Telegram Stars — 350 ₽">Купить звёзды</button></article><article class="gift" data-price="500"><div class="emoji">⭐</div><h3>500 Stars</h3><p>Telegram Stars</p><div class="price">700 ₽</div><button class="buy" data-gift="500 Telegram Stars — 700 ₽">Купить звёзды</button></article><article class="gift" data-price="750"><div class="emoji">⭐</div><h3>750 Stars</h3><p>Telegram Stars</p><div class="price">1 050 ₽</div><button class="buy" data-gift="750 Telegram Stars — 1050 ₽">Купить звёзды</button></article><article class="gift" data-price="1000"><div class="emoji">⭐</div><h3>1 000 Stars</h3><p>Telegram Stars</p><div class="price">1 400 ₽</div><button class="buy" data-gift="1000 Telegram Stars — 1400 ₽">Купить звёзды</button></article><article class="gift" data-price="2500"><div class="emoji">⭐</div><h3>2 500 Stars</h3><p>Telegram Stars</p><div class="price">3 500 ₽</div><button class="buy" data-gift="2500 Telegram Stars — 3500 ₽">Купить звёзды</button></article><article class="gift" data-price="5000"><div class="emoji">⭐</div><h3>5 000 Stars</h3><p>Telegram Stars</p><div class="price">7 000 ₽</div><button class="buy" data-gift="5000 Telegram Stars — 7000 ₽">Купить звёзды</button></article></div>
@@ -705,7 +761,19 @@ header{backdrop-filter:blur(6px)}
 </div>
 <div class="trust-strip"><div><b>⚡ Просто</b><span>Заявка за минуту</span></div><div><b>🔒 Без номера</b><span>Телефон не виден на сайте</span></div><div><b>💬 На связи</b><span>Поддержка в Telegram</span></div></div></section>
 <section id="how" class="how-section"><div class="section-eyebrow">ВСЁ ПРОСТО</div><h2>Заказ в три шага</h2><p class="hint">Без сложных форм и лишних действий.</p><div class="steps-grid"><article class="step-card"><span class="step-num">01</span><div class="step-icon">🛍️</div><h3>Выбери товар</h3><p>Найди нужный пакет Stars, Premium или подарок в каталоге.</p></article><article class="step-card"><span class="step-num">02</span><div class="step-icon">✍️</div><h3>Отправь заявку</h3><p>Укажи Telegram username и удобный способ оплаты.</p></article><article class="step-card"><span class="step-num">03</span><div class="step-icon">💬</div><h3>Подтверди детали</h3><p>Продавец свяжется с тобой, подтвердит наличие и итоговую цену.</p></article></div></section><section class="info-section"><div class="info-copy"><div class="section-eyebrow">STAR MARKET</div><h2>Ничего лишнего.<br><span>Только нужное.</span></h2><p>Оформление начинается с заявки. До оплаты продавец подтвердит наличие товара, сумму и дальнейшие действия. Не отправляй оплату, пока не проверишь получателя.</p><a href="https://t.me/PAVEL_DuROv014" target="_blank" rel="noopener">Написать в поддержку ↗</a></div><div class="info-points"><div><b>01 / Прозрачно</b><span>Цены на Stars указаны сразу. Остальные позиции — по запросу.</span></div><div><b>02 / Удобно</b><span>Заказ сохраняется в личном кабинете.</span></div><div><b>03 / Без лишнего</b><span>Не просим пароль от Telegram и не публикуем твой номер.</span></div></div></section>
-<section class="panel" id="adminPanel" hidden><h2>🛠 Админ-панель</h2><p class="hint">Управление заказами и просмотр зарегистрированных пользователей.</p><h3>Заказы</h3><div id="adminOrders"></div><h3 style="margin-top:22px">Пользователи</h3><div id="adminUsers"></div></section><section class="panel account-panel" id="account"><h2>👤 Личный кабинет</h2><p class="hint" id="accountStatus">Войди или зарегистрируйся, чтобы заказы сохранялись и открывались на любом устройстве.</p><div class="account-row"><strong id="accountEmail">Гость</strong><div class="account-actions"><button class="account-button" id="accountOpenAuth" type="button">Войти / регистрация</button><button class="account-button logout" id="accountLogout" type="button" hidden>Выйти</button></div></div><p class="note">Один аккаунт — одна история заказов на телефоне, планшете и компьютере.</p></section><section class="panel" id="orders"><h2>📦 Мои заказы</h2><p class="hint">История заказов твоего аккаунта.</p><div id="orderList"><p class="hint">Пока заказов нет. Выбери пакет звёзд в каталоге.</p></div></section>
+<section class="panel admin-panel" id="adminPanel" hidden>
+  <div class="admin-heading"><div><span class="profile-kicker">CONTROL CENTER</span><h2>🛠 Панель администратора</h2><p class="hint">Управление STAR MARKET</p></div><button class="account-button" id="adminRefresh" type="button">↻ Обновить</button></div>
+  <div class="admin-stats"><div><span>Заказы</span><strong id="adminOrderCount">—</strong></div><div><span>Аккаунты</span><strong id="adminUserCount">—</strong></div><div><span>Товары</span><strong id="adminProductCount">—</strong></div></div>
+  <div class="admin-section"><h3>📦 Все заказы</h3><div id="adminOrders"><p class="hint">Загрузка…</p></div></div>
+  <div class="admin-section"><h3>👥 Пользователи</h3><div id="adminUsers"><p class="hint">Загрузка…</p></div></div>
+  <div class="admin-section"><h3>🛍️ Каталог и цены</h3><p class="hint">Изменения сохраняются в базе данных.</p><div id="adminProducts"><p class="hint">Загрузка…</p></div></div>
+  <p class="note admin-footnote">Доступ защищён ролью администратора в Supabase. Обычные аккаунты эту панель не увидят.</p>
+</section><section class="panel account-panel" id="account">
+  <div class="profile-top"><div class="profile-avatar" id="profileAvatar">👤</div><div class="profile-info"><span class="profile-kicker">STAR ID</span><h2>Личный кабинет</h2><p class="hint" id="accountStatus">Войди или зарегистрируйся, чтобы заказы сохранялись на всех устройствах.</p></div><span class="profile-badge" id="profileBadge">ГОСТЬ</span></div>
+  <div class="profile-email"><span>Твой аккаунт</span><strong id="accountEmail">Гость</strong></div>
+  <div class="account-actions"><button class="account-button" id="accountOpenAuth" type="button">Войти / регистрация</button><button class="account-button logout" id="accountLogout" type="button" hidden>Выйти</button><button class="account-button admin-jump" id="adminJump" type="button" hidden>Открыть админку ↗</button></div>
+  <p class="note profile-note">Один STAR ID — твоя история заказов на телефоне, планшете и компьютере.</p>
+</section><section class="panel" id="orders"><h2>📦 Мои заказы</h2><p class="hint">История заказов твоего аккаунта.</p><div id="orderList"><p class="hint">Пока заказов нет. Выбери пакет звёзд в каталоге.</p></div></section>
 <section class="panel" id="faq"><h2>❔ Частые вопросы</h2><details><summary>Когда нужно оплачивать?</summary><p>Сначала отправь заявку и дождись подтверждения продавца. Перед оплатой проверь получателя и сумму.</p></details><details><summary>Как проходит оплата?</summary><p>Можно выбрать СБП через защищённую страницу Ozon Банка или запросить QR-код у продавца в Telegram.</p></details><details><summary>Где узнать статус заявки?</summary><p>Заказы сохраняются в аккаунте. Статус можно посмотреть в разделе «Мои заказы».</p></details><details><summary>Нужно ли указывать номер телефона?</summary><p>Нет. Для заказа нужен только аккаунт сайта. Telegram используется только для поддержки.</p></details></section>
 </main><footer class="site-footer"><div class="footer-main"><div><div class="brand">⭐ STAR <span>MARKET</span></div><p>Магазин цифровых товаров для Telegram.</p></div><div class="footer-links"><a href="#catalog">Каталог</a><a href="#how">Как купить</a><a href="#faq">Вопросы</a><a href="https://t.me/PAVEL_DuROv014" target="_blank" rel="noopener">Поддержка ↗</a></div></div><div class="footer-bottom"><span>© 2026 STAR MARKET</span><span>Наличие и итоговая стоимость подтверждаются продавцом до оплаты.</span></div></footer></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="dialog"><div class="head"><h2>Оформление заказа</h2><button class="close" id="close" aria-label="Закрыть">×</button></div><div class="summary"><span>Пакет</span><b id="chosen">—</b></div><p class="note" id="orderAuthHint">Регистрация не нужна. Заявка откроется в Telegram — проверь товар и отправь сообщение продавцу.</p><label for="wish">Пожелания (необязательно)</label><input id="wish" placeholder="Например, конкретная модель"><label for="payment">Способ оплаты</label><select id="payment" style="width:100%;background:#0b191e;border:1px solid #35555d;border-radius:11px;padding:13px;color:white;font:inherit"><option value="СБП">СБП — через защищённые реквизиты</option><option value="QR-код">QR-код — оплата сканированием</option></select><div class="details" id="paymentInfo"><b style="color:#7cf2dc">Оплата через СБП</b><p style="margin:8px 0">Реквизиты для оплаты продавец пришлёт лично после подтверждения заказа.</p><p class="note" style="margin:10px 0 0">Номер телефона на сайте не отображается.</p></div><button class="primary" id="send">Отправить заявку в Telegram</button><button class="secondary" id="cancel">Закрыть</button></div></div>
@@ -894,6 +962,11 @@ header{backdrop-filter:blur(6px)}
   const accountEmail = document.getElementById("accountEmail");
   const accountOpenAuth = document.getElementById("accountOpenAuth");
   const accountLogout = document.getElementById("accountLogout");
+  const adminPanel = document.getElementById("adminPanel");
+  const adminOrders = document.getElementById("adminOrders");
+  const adminUsers = document.getElementById("adminUsers");
+  const adminProducts = document.getElementById("adminProducts");
+  let adminLoading = false;
 
   function setAuthMessage(message, isError) {
     if (!authMessage) return;
@@ -922,18 +995,30 @@ header{backdrop-filter:blur(6px)}
     document.getElementById("authSignupTab").classList.toggle("active", signup);
   }
   function updateAccountUI() {
+    const isAdmin = currentUser?.app_metadata?.role === "admin";
     if (currentUser) {
-      accountStatus.textContent = "Ты вошёл. История заказов синхронизируется с аккаунтом.";
+      accountStatus.textContent = isAdmin ? "Ты вошёл как администратор. Все инструменты управления доступны ниже." : "Ты вошёл. История заказов синхронизируется с аккаунтом.";
       accountEmail.textContent = currentUser.email || "Аккаунт STAR MARKET";
       accountOpenAuth.hidden = true;
       accountLogout.hidden = false;
+      document.getElementById("profileAvatar").textContent = isAdmin ? "👑" : "⭐";
+      document.getElementById("profileBadge").textContent = isAdmin ? "ADMIN" : "АКТИВЕН";
+      document.getElementById("profileBadge").classList.toggle("is-admin", isAdmin);
+      document.getElementById("adminJump").hidden = !isAdmin;
+      adminPanel.hidden = !isAdmin;
       const headerButton = document.getElementById("headerRegister");
-      if (headerButton) headerButton.textContent = "Мой аккаунт";
+      if (headerButton) headerButton.textContent = isAdmin ? "Админ · Профиль" : "Мой профиль";
+      if (isAdmin) loadAdminDashboard();
     } else {
-      accountStatus.textContent = "Войди или зарегистрируйся, чтобы заказы сохранялись и открывались на любом устройстве.";
+      accountStatus.textContent = "Войди или зарегистрируйся, чтобы заказы сохранялись на всех устройствах.";
       accountEmail.textContent = "Гость";
       accountOpenAuth.hidden = false;
       accountLogout.hidden = true;
+      document.getElementById("profileAvatar").textContent = "👤";
+      document.getElementById("profileBadge").textContent = "ГОСТЬ";
+      document.getElementById("profileBadge").classList.remove("is-admin");
+      document.getElementById("adminJump").hidden = true;
+      adminPanel.hidden = true;
       const headerButton = document.getElementById("headerRegister");
       if (headerButton) headerButton.textContent = "Регистрация";
     }
@@ -970,6 +1055,86 @@ header{backdrop-filter:blur(6px)}
       orderList.append(row);
     });
   }
+  function adminNode(tag, className, value) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (value !== undefined) node.textContent = value;
+    return node;
+  }
+  async function loadAdminDashboard() {
+    if (!currentUser || currentUser.app_metadata?.role !== "admin" || adminLoading) return;
+    adminLoading = true;
+    const [ordersRes, usersRes, productsRes] = await Promise.all([
+      sbClient.from("orders").select("id,user_id,product_title,total_rub,payment_method,status,customer_note,created_at").order("created_at",{ascending:false}).limit(100),
+      sbClient.from("profiles").select("id,email,created_at").order("created_at",{ascending:false}).limit(100),
+      sbClient.from("products").select("id,category,title,price_rub,active,sort_order").order("sort_order",{ascending:true}).limit(100)
+    ]);
+    adminLoading = false;
+    const orderCount = document.getElementById("adminOrderCount");
+    const userCount = document.getElementById("adminUserCount");
+    const productCount = document.getElementById("adminProductCount");
+    if (ordersRes.error || usersRes.error || productsRes.error) {
+      adminOrders.textContent = "Не удалось загрузить данные. Проверь доступ администратора и обнови страницу.";
+      return;
+    }
+    const orders = ordersRes.data || [], users = usersRes.data || [], products = productsRes.data || [];
+    orderCount.textContent = orders.length;
+    userCount.textContent = users.length;
+    productCount.textContent = products.length;
+    adminOrders.replaceChildren();
+    if (!orders.length) adminOrders.append(adminNode("p","hint","Пока нет заказов."));
+    const statusLabels = {new:"Новая",pending:"В обработке",paid:"Оплачено",completed:"Готово",cancelled:"Отменено"};
+    orders.forEach(order => {
+      const row = adminNode("div","admin-order");
+      const info = adminNode("div","admin-order-info");
+      info.append(adminNode("strong","",order.product_title || "Заказ"),adminNode("small","",new Date(order.created_at).toLocaleString("ru-RU") + " · " + (order.total_rub ? order.total_rub + " ₽" : "цена уточняется")));
+      if (order.customer_note) info.append(adminNode("small","admin-note","Комментарий: " + order.customer_note));
+      const select = adminNode("select","admin-status");
+      Object.entries(statusLabels).forEach(([value,label]) => { const option=adminNode("option","",label); option.value=value; option.selected=(order.status || "new")===value; select.append(option); });
+      select.setAttribute("aria-label","Статус заказа");
+      select.addEventListener("change",async()=>{
+        select.disabled=true;
+        const {error}=await sbClient.from("orders").update({status:select.value}).eq("id",order.id);
+        select.disabled=false;
+        if(error){alert("Не удалось обновить заказ: "+error.message);select.value=order.status||"new";return;}
+        order.status=select.value;
+      });
+      row.append(info,select); adminOrders.append(row);
+    });
+    adminUsers.replaceChildren();
+    if (!users.length) adminUsers.append(adminNode("p","hint","Пользователей пока нет."));
+    users.forEach(user=>{
+      const row=adminNode("div","admin-user");
+      row.append(adminNode("strong","",user.email || "Пользователь"),adminNode("small","",new Date(user.created_at).toLocaleDateString("ru-RU")));
+      adminUsers.append(row);
+    });
+    adminProducts.replaceChildren();
+    products.forEach(product=>{
+      const row=adminNode("div","admin-product");
+      const name=adminNode("div","admin-product-name");
+      name.append(adminNode("strong","",product.title),adminNode("small","",product.category));
+      const price=document.createElement("input"); price.type="number"; price.min="0"; price.step="1"; price.inputMode="numeric"; price.value=product.price_rub ?? ""; price.placeholder="Цена ₽"; price.setAttribute("aria-label","Цена "+product.title);
+      const activeLabel=adminNode("label","admin-active");
+      const active=document.createElement("input"); active.type="checkbox"; active.checked=!!product.active;
+      activeLabel.append(active,document.createTextNode("В продаже"));
+      const save=adminNode("button","admin-save","Сохранить");
+      save.type="button";
+      save.addEventListener("click",async()=>{
+        const value=price.value.trim()===""?null:Number(price.value);
+        if(value!==null && (!Number.isInteger(value)||value<0)){alert("Укажи корректную цену в рублях.");return;}
+        save.disabled=true;save.textContent="…";
+        const {error}=await sbClient.from("products").update({price_rub:value,active:active.checked}).eq("id",product.id);
+        save.disabled=false;save.textContent="Сохранить";
+        if(error){alert("Не удалось сохранить товар: "+error.message);return;}
+        product.price_rub=value;product.active=active.checked;
+        const card=[...document.querySelectorAll(".gift")].find(el=>el.querySelector("h3")?.textContent.trim()===product.title);
+        if(card){card.hidden=!product.active;const priceEl=card.querySelector(".price");if(priceEl)priceEl.textContent=value===null?"Уточнить цену":value.toLocaleString("ru-RU")+" ₽";}
+        save.textContent="✓ Готово";setTimeout(()=>{save.textContent="Сохранить";},1200);
+      });
+      row.append(name,price,activeLabel,save);adminProducts.append(row);
+    });
+  }
+
   async function refreshAuthState() {
     if (!sbClient) {
       accountStatus.textContent = "Сервис аккаунтов временно недоступен. Обнови страницу позже.";
@@ -1010,6 +1175,8 @@ header{backdrop-filter:blur(6px)}
       document.getElementById("account").scrollIntoView({behavior:"smooth",block:"center"});
     } else openAuth("signup");
   });
+  document.getElementById("adminJump").addEventListener("click",()=>adminPanel.scrollIntoView({behavior:"smooth",block:"start"}));
+  document.getElementById("adminRefresh").addEventListener("click",()=>{adminLoading=false;loadAdminDashboard();});
   accountOpenAuth.addEventListener("click", () => openAuth("login"));
   accountLogout.addEventListener("click", async () => {
     if (!sbClient) return;
