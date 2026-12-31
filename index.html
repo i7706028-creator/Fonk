@@ -872,6 +872,31 @@ footer{border-color:#ffffff14;color:#9da99c}
 }
 
 .account-modal{z-index:20}.account-dialog{width:min(920px,100%);max-height:88vh}.account-dialog #accountModalBody{padding-top:12px}.account-dialog #accountModalBody>.panel{margin:0 0 12px}.account-dialog #orders{margin-top:12px}@media(max-width:560px){.account-dialog{padding:14px;max-height:90vh;border-radius:18px}}
+/* STAR ID + ADMIN UI v2 */
+.account-dialog,.admin-dialog{background:linear-gradient(155deg,#fff 0%,#f7f6ff 58%,#f0efff 100%)!important;color:#19172b!important;border:1px solid #e4e0ff!important;box-shadow:0 32px 100px #17133c35!important}
+.account-dialog .head h2,.admin-dialog .head h2{color:#19172b}.account-dialog .close,.admin-dialog .close{background:#eeecfa;color:#4c3bb3;border:1px solid #dedaf4}
+.account-panel,.admin-panel{padding:0!important;background:transparent!important;border:0!important;overflow:visible!important}.account-panel:before,.admin-panel:before{display:none}
+.profile-cover{position:relative;overflow:hidden;padding:24px;border-radius:22px;background:linear-gradient(125deg,#21194d,#543bd1 58%,#8b64ed);color:#fff;box-shadow:0 15px 34px #5740bb30}
+.profile-cover:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff22;border-radius:50%;right:-65px;top:-120px;box-shadow:0 0 0 25px #ffffff08,0 0 0 55px #ffffff06}
+.profile-cover .profile-kicker{color:#c9c1ff}.profile-cover .profile-info h2{color:#fff}.profile-cover .profile-info .hint{color:#ded9ff}
+.profile-avatar{background:linear-gradient(145deg,#fff,#dcd5ff);color:#4b37b7;box-shadow:0 8px 22px #17103d44;border:3px solid #ffffff55}
+.profile-badge{background:#ffffff1a;border-color:#ffffff45;color:#fff}.profile-badge.is-admin{background:#d9ff9a;color:#263d05;border-color:#d9ff9a}
+.profile-orbit{position:absolute;border:1px solid #ffffff20;border-radius:50%;pointer-events:none}.orbit-a{width:150px;height:150px;right:-20px;bottom:-105px}.orbit-b{width:90px;height:90px;right:12px;bottom:-75px}
+.profile-email{background:#fff;border:1px solid #e8e5f5;box-shadow:0 6px 18px #241b5010;margin:15px 0 12px;color:#27243d}
+.profile-email span{display:flex;align-items:center;gap:8px;color:#7a7690}.profile-email span i{font-style:normal;color:#6a4de0}.profile-email strong{color:#292541}
+.profile-perks{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.profile-perks>div{display:flex;align-items:center;gap:8px;padding:12px 10px;background:#fff;border:1px solid #e9e6f5;border-radius:13px;color:#615c78;font-size:11px;font-weight:800}.profile-perks b{font-size:17px}
+.account-dialog .profile-note{color:#77738b}.account-dialog .account-button{background:#f0edff;color:#4d3bb2;border-color:#ded8ff}.account-dialog .account-button.logout{color:#c13f55;background:#fff0f2;border-color:#ffdce2}.account-dialog .account-button.admin-jump{background:#6748f5;color:white;border-color:#6748f5}
+.admin-hero{padding:21px;border-radius:20px;background:linear-gradient(120deg,#17152f,#34266f 62%,#6146c8);color:#fff;box-shadow:0 15px 34px #4938a82b}
+.admin-hero h2{color:#fff!important;font-size:25px}.admin-hero .profile-kicker{color:#c8beff}.admin-hero .hint{color:#c9c4e6}
+.admin-head-actions{display:flex;gap:7px;align-items:center}.admin-head-actions .account-button{background:#ffffff16;border-color:#ffffff38;color:#fff}.admin-head-actions .admin-refresh{font-size:18px;padding:9px 13px}
+.admin-stats{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:13px 0 20px}.admin-stats>div{background:#fff;border:1px solid #e8e5f4;box-shadow:0 5px 16px #21194d09;padding:13px;border-radius:15px}
+.admin-stats span{color:#77738d;font-size:10px;font-weight:750}.admin-stats strong{color:#6147d5;font-size:24px}
+.admin-section{padding:16px;margin-top:13px;border:1px solid #e9e6f4;border-radius:17px;background:#fff;box-shadow:0 7px 22px #241b5008}.admin-section h3{color:#24213a;margin:0;font-size:16px}
+.admin-section-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.admin-section-tag{padding:5px 8px;border-radius:20px;background:#f0edff;color:#684de0;font-size:9px;font-weight:900;letter-spacing:1px}
+.admin-toolbar{display:flex;gap:8px;margin:0 0 8px}.admin-toolbar input,.admin-toolbar select{width:100%;min-width:0;background:#f8f7fc!important;color:#29263e!important;border:1px solid #e4e0f0!important;border-radius:10px;padding:10px 11px;font-size:12px}.admin-toolbar select{max-width:155px}
+.admin-order,.admin-user,.admin-product{border-color:#f0edf7;padding:12px 0}.admin-order-info strong,.admin-user strong,.admin-product-name strong{color:#29263e}.admin-order-info small,.admin-user small,.admin-product-name small{color:#88839d}
+.admin-status,.admin-product input[type=number]{background:#f8f7fc!important;color:#29263e!important;border-color:#e4e0f0!important}.admin-active{color:#68647b}.admin-active input{accent-color:#6748f5}.admin-save{background:#6748f5;color:white;border-radius:9px}.admin-note{color:#716b83!important}.admin-footnote{color:#89849a}
+@media(max-width:620px){.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-toolbar{flex-direction:column}.admin-toolbar select{max-width:none}.admin-head-actions{flex-wrap:wrap}.admin-hero{padding:16px}.profile-cover{padding:17px}.profile-perks{gap:6px}.profile-perks>div{justify-content:center;flex-direction:column;text-align:center;padding:10px 4px;gap:3px}}
 </style></head><body><div class="wrap"><header><div class="brand">⭐ STAR <span>MARKET</span></div><nav class="top-nav" aria-label="Главная навигация"><a href="#catalog">Каталог</a><a href="#how">Как купить</a><button class="nav-info-btn" id="faqNavBtn" type="button">FAQ</button><button class="nav-info-btn" id="tutorialReplay" type="button">Туториал</button></nav><div class="header-actions"><a class="header-register" id="headerRegister" href="#account">Регистрация</a><button class="header-register header-admin" id="headerAdmin" type="button" hidden>Админка</button><a class="header-cta" href="#catalog">Выбрать товар <span>↗</span></a></div></header><main><div class="hero"><div class="hero-copy"><div class="tag"><span class="live-dot"></span> STAR MARKET · TELEGRAM STORE</div><h1>Твой Telegram.<br><span>Твои правила.</span></h1><p class="intro">Звёзды, Premium и подарки в одном месте. Выбирай товар, оформляй заказ и следи за статусом в личном кабинете.</p><div class="hero-actions"><a class="hero-primary" href="#catalog">Открыть каталог <span>↘</span></a><a class="hero-secondary" href="https://t.me/PAVEL_DuROv014" target="_blank" rel="noopener">Задать вопрос</a></div><div class="hero-meta"><span>✦ Понятные цены</span><span>✦ Заказы в личном кабинете</span><span>✦ Поддержка в Telegram</span></div></div><div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="star-card"><div class="star-card-top"><span>STAR MARKET</span><span>✦ 01</span></div><div class="big-star">⭐</div><strong>Telegram Stars</strong><small>Пополняй возможности</small><div class="star-card-bottom"><span>FAST ORDER</span><span>● ONLINE</span></div></div><div class="floating-chip chip-one">💎 Premium</div><div class="floating-chip chip-two">🎁 Gifts</div></div></div>
 <div class="newyear-banner"><span class="newyear-spark">✦</span><div><strong>🎄 Завтра Новый год!</strong><p>Самое время подготовить праздничный сюрприз — подари близким немного Telegram Stars ⭐</p></div><span class="newyear-spark">✦</span></div>
 <section id="catalog"><h2>⭐ Купить Telegram Stars</h2><p class="hint">Выбери пакет звёзд. Цена рассчитана по курсу 1 ⭐ = 1,40 ₽.</p><div class="tools"><input class="search" id="search" type="search" placeholder="🔎 Найти пакет..." aria-label="Поиск пакета звёзд"><span class="count" id="count" aria-live="polite">Пакетов: 8</span></div><nav class="shop-categories" id="shopCategories" aria-label="Категории магазина"><button class="shop-category active" data-category="all">Все товары <span class="tab-count">15</span></button><button class="shop-category" data-category="stars">⭐ Stars <span class="tab-count">8</span></button><button class="shop-category" data-category="premium">💎 Premium <span class="tab-count">3</span></button><button class="shop-category" data-category="gifts">🎁 Подарки <span class="tab-count">4</span></button></nav><div class="grid category-grid category-section" id="starsCatalog" data-section="stars"><article class="gift" data-price="50"><div class="emoji">⭐</div><h3>50 Stars</h3><p>Telegram Stars</p><div class="price">70 ₽</div><button class="buy" data-gift="50 Telegram Stars — 70 ₽">Купить звёзды</button></article><article class="gift" data-price="100"><div class="emoji">⭐</div><h3>100 Stars</h3><p>Telegram Stars</p><div class="price">140 ₽</div><button class="buy" data-gift="100 Telegram Stars — 140 ₽">Купить звёзды</button></article><article class="gift featured-gift" data-price="250"><div class="emoji">⭐</div><h3>250 Stars</h3><p>Telegram Stars</p><div class="price">350 ₽</div><button class="buy" data-gift="250 Telegram Stars — 350 ₽">Купить звёзды</button></article><article class="gift" data-price="500"><div class="emoji">⭐</div><h3>500 Stars</h3><p>Telegram Stars</p><div class="price">700 ₽</div><button class="buy" data-gift="500 Telegram Stars — 700 ₽">Купить звёзды</button></article><article class="gift" data-price="750"><div class="emoji">⭐</div><h3>750 Stars</h3><p>Telegram Stars</p><div class="price">1 050 ₽</div><button class="buy" data-gift="750 Telegram Stars — 1050 ₽">Купить звёзды</button></article><article class="gift" data-price="1000"><div class="emoji">⭐</div><h3>1 000 Stars</h3><p>Telegram Stars</p><div class="price">1 400 ₽</div><button class="buy" data-gift="1000 Telegram Stars — 1400 ₽">Купить звёзды</button></article><article class="gift" data-price="2500"><div class="emoji">⭐</div><h3>2 500 Stars</h3><p>Telegram Stars</p><div class="price">3 500 ₽</div><button class="buy" data-gift="2500 Telegram Stars — 3500 ₽">Купить звёзды</button></article><article class="gift" data-price="5000"><div class="emoji">⭐</div><h3>5 000 Stars</h3><p>Telegram Stars</p><div class="price">7 000 ₽</div><button class="buy" data-gift="5000 Telegram Stars — 7000 ₽">Купить звёзды</button></article></div>
@@ -895,15 +920,16 @@ footer{border-color:#ffffff14;color:#9da99c}
 <div class="trust-strip"><div><b>⚡ Просто</b><span>Заявка за минуту</span></div><div><b>🔒 Без номера</b><span>Телефон не виден на сайте</span></div><div><b>💬 На связи</b><span>Поддержка в Telegram</span></div></div></section>
 <section id="how" class="how-section"><div class="section-eyebrow">ВСЁ ПРОСТО</div><h2>Заказ в три шага</h2><p class="hint">Без сложных форм и лишних действий.</p><div class="steps-grid"><article class="step-card"><span class="step-num">01</span><div class="step-icon">🛍️</div><h3>Выбери товар</h3><p>Найди нужный пакет Stars, Premium или подарок в каталоге.</p></article><article class="step-card"><span class="step-num">02</span><div class="step-icon">✍️</div><h3>Отправь заявку</h3><p>Укажи Telegram username и удобный способ оплаты.</p></article><article class="step-card"><span class="step-num">03</span><div class="step-icon">💬</div><h3>Подтверди детали</h3><p>Продавец свяжется с тобой, подтвердит наличие и итоговую цену.</p></article></div></section>
 <section class="panel admin-panel" id="adminPanel" hidden>
-  <div class="admin-heading"><div><span class="profile-kicker">CONTROL CENTER</span><h2>🛠 Панель администратора</h2><p class="hint">Управление STAR MARKET</p></div><button class="account-button" id="adminRefresh" type="button">↻ Обновить</button></div>
-  <div class="admin-stats"><div><span>Заказы</span><strong id="adminOrderCount">—</strong></div><div><span>Аккаунты</span><strong id="adminUserCount">—</strong></div><div><span>Товары</span><strong id="adminProductCount">—</strong></div></div>
-  <div class="admin-section"><h3>📦 Все заказы</h3><div id="adminOrders"><p class="hint">Загрузка…</p></div></div>
-  <div class="admin-section"><h3>👥 Пользователи</h3><div id="adminUsers"><p class="hint">Загрузка…</p></div></div>
-  <div class="admin-section"><h3>🛍️ Каталог и цены</h3><p class="hint">Изменения сохраняются в базе данных.</p><div id="adminProducts"><p class="hint">Загрузка…</p></div></div>
+  <div class="admin-hero"><div class="admin-heading"><div><span class="profile-kicker">STAR MARKET / CONTROL</span><h2>Панель управления</h2><p class="hint">Заказы, клиенты и каталог</p></div><div class="admin-head-actions"><button class="account-button" id="adminExport" type="button">↓ Экспорт заказов</button><button class="account-button admin-refresh" id="adminRefresh" type="button">↻</button></div></div></div>
+  <div class="admin-stats"><div><span>Всего заказов</span><strong id="adminOrderCount">—</strong></div><div><span>Пользователи</span><strong id="adminUserCount">—</strong></div><div><span>Товары</span><strong id="adminProductCount">—</strong></div><div><span>В обработке</span><strong id="adminPendingCount">—</strong></div><div><span>Оплачено</span><strong id="adminPaidCount">—</strong></div></div>
+  <div class="admin-section"><div class="admin-section-head"><h3>📦 Заказы</h3><span class="admin-section-tag">LIVE DATA</span></div><div class="admin-toolbar"><input id="adminOrderSearch" type="search" placeholder="Поиск по товару или ID заказа"><select id="adminOrderFilter" aria-label="Фильтр заказов"><option value="all">Все статусы</option><option value="new">Новые</option><option value="pending">В обработке</option><option value="paid">Оплачено</option><option value="completed">Выполнено</option><option value="cancelled">Отменено</option></select></div><div id="adminOrders"><p class="hint">Загрузка…</p></div></div>
+  <div class="admin-section"><div class="admin-section-head"><h3>👥 Пользователи</h3><span class="admin-section-tag">ACCOUNTS</span></div><div class="admin-toolbar"><input id="adminUserSearch" type="search" placeholder="Найти по email или ID"></div><div id="adminUsers"><p class="hint">Загрузка…</p></div></div>
+  <div class="admin-section"><div class="admin-section-head"><h3>🛍️ Каталог</h3><span class="admin-section-tag">PRODUCTS</span></div><p class="hint">Меняй цены и наличие. Подарки — в ⭐, остальные товары — в ₽.</p><div class="admin-toolbar"><input id="adminProductSearch" type="search" placeholder="Найти товар или категорию"></div><div id="adminProducts"><p class="hint">Загрузка…</p></div></div>
   <p class="note admin-footnote">Доступ защищён ролью администратора в Supabase. Обычные аккаунты эту панель не увидят.</p>
 </section><section class="panel account-panel" id="account" hidden>
-  <div class="profile-top"><div class="profile-avatar" id="profileAvatar">👤</div><div class="profile-info"><span class="profile-kicker">STAR ID</span><h2>Личный кабинет</h2><p class="hint" id="accountStatus">Войди или зарегистрируйся, чтобы заказы сохранялись на всех устройствах.</p></div><span class="profile-badge" id="profileBadge">ГОСТЬ</span></div>
-  <div class="profile-email"><span>Твой аккаунт</span><strong id="accountEmail">Гость</strong></div>
+  <div class="profile-cover"><span class="profile-orbit orbit-a"></span><span class="profile-orbit orbit-b"></span><div class="profile-top"><div class="profile-avatar" id="profileAvatar">👤</div><div class="profile-info"><span class="profile-kicker">STAR ID / PERSONAL SPACE</span><h2>Личный кабинет</h2><p class="hint" id="accountStatus">Войди или зарегистрируйся, чтобы заказы сохранялись на всех устройствах.</p></div><span class="profile-badge" id="profileBadge">ГОСТЬ</span></div></div>
+  <div class="profile-email"><span><i>✉</i> Твой аккаунт</span><strong id="accountEmail">Гость</strong></div>
+  <div class="profile-perks"><div><b>⭐</b><span>Заказы</span></div><div><b>🔐</b><span>Защищённый вход</span></div><div><b>⚡</b><span>STAR ID</span></div></div>
   <div class="account-actions"><button class="account-button logout" id="accountLogout" type="button" hidden>Выйти</button><button class="account-button admin-jump" id="adminJump" type="button" hidden>Открыть админку ↗</button></div>
   <p class="note profile-note">Один STAR ID — твоя история заказов на телефоне, планшете и компьютере.</p>
 </section><section class="panel" id="orders"><h2>📦 Мои заказы</h2><p class="hint">История заказов твоего аккаунта.</p><div id="orderList"><p class="hint">Пока заказов нет. Выбери пакет звёзд в каталоге.</p></div></section>
@@ -1318,10 +1344,17 @@ footer{border-color:#ffffff14;color:#9da99c}
     orderCount.textContent = orders.length;
     userCount.textContent = users.length;
     productCount.textContent = products.length;
+    document.getElementById("adminPendingCount").textContent=orders.filter(o=>o.status==="pending"||o.status==="new").length;
+    document.getElementById("adminPaidCount").textContent=orders.filter(o=>o.status==="paid"||o.status==="completed").length;
+    window.__smAdminOrders=orders;
     adminOrders.replaceChildren();
     if (!orders.length) adminOrders.append(adminNode("p","hint","Пока нет заказов."));
     const statusLabels = {new:"Новая",pending:"В обработке",paid:"Оплачено",completed:"Готово",cancelled:"Отменено"};
     orders.forEach(order => {
+      const q=(document.getElementById("adminOrderSearch").value||"").toLocaleLowerCase("ru");
+      const f=document.getElementById("adminOrderFilter").value;
+      if(f!=="all"&&(order.status||"new")!==f) return;
+      if(q&&!((order.product_title||"")+" "+order.id).toLocaleLowerCase("ru").includes(q)) return;
       const row = adminNode("div","admin-order");
       const info = adminNode("div","admin-order-info");
       info.append(adminNode("strong","",order.product_title || "Заказ"),adminNode("small","",new Date(order.created_at).toLocaleString("ru-RU") + " · " + (order.total_rub ? order.total_rub + " ₽" : "цена уточняется")));
@@ -1341,12 +1374,16 @@ footer{border-color:#ffffff14;color:#9da99c}
     adminUsers.replaceChildren();
     if (!users.length) adminUsers.append(adminNode("p","hint","Пользователей пока нет."));
     users.forEach(user=>{
+      const q=(document.getElementById("adminUserSearch").value||"").toLocaleLowerCase("ru");
+      if(q&&!((user.email||"")+" "+user.id).toLocaleLowerCase("ru").includes(q)) return;
       const row=adminNode("div","admin-user");
       row.append(adminNode("strong","",user.email || "Пользователь"),adminNode("small","",new Date(user.created_at).toLocaleDateString("ru-RU")));
       adminUsers.append(row);
     });
     adminProducts.replaceChildren();
     products.forEach(product=>{
+      const q=(document.getElementById("adminProductSearch").value||"").toLocaleLowerCase("ru");
+      if(q&&!((product.title||"")+" "+(product.category||"")).toLocaleLowerCase("ru").includes(q)) return;
       const row=adminNode("div","admin-product");
       const name=adminNode("div","admin-product-name");
       name.append(adminNode("strong","",product.title),adminNode("small","",product.category));
@@ -1378,6 +1415,18 @@ footer{border-color:#ffffff14;color:#9da99c}
     });
   }
 
+  ["adminOrderSearch","adminOrderFilter","adminUserSearch","adminProductSearch"].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.addEventListener(el.tagName==="SELECT"?"change":"input",()=>loadAdminDashboard());
+  });
+  const adminExport=document.getElementById("adminExport");
+  if(adminExport) adminExport.addEventListener("click",()=>{
+    const rows=window.__smAdminOrders||[];
+    const quote=value=>'"'+String(value??"").replace(/"/g,'""')+'"';
+    const csv=["ID;Товар;Сумма ₽;Статус;Дата;Способ оплаты",...rows.map(o=>[o.id,o.product_title,o.total_rub,o.status,o.created_at,o.payment_method].map(quote).join(";"))].join("\r\n");
+    const url=URL.createObjectURL(new Blob(["\\uFEFF"+csv],{type:"text/csv;charset=utf-8"}));
+    const a=document.createElement("a");a.href=url;a.download="star-market-orders.csv";a.click();URL.revokeObjectURL(url);
+  });
   async function refreshAuthState() {
     if (!sbClient) {
       accountStatus.textContent = "Сервис аккаунтов временно недоступен. Обнови страницу позже.";
