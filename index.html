@@ -1591,3 +1591,8 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 })();
 </script><a class="floating-support" href="https://t.me/PAVEL_DuROv014" target="_blank" rel="noopener noreferrer" aria-label="Написать в поддержку STAR MARKET в Telegram"><span class="support-icon">✈</span><span>Поддержка</span></a>
 </body></html>
+\n/* Center profile and admin dialogs in the viewport */
+.account-modal{display:none;place-items:center;padding:15px;overflow-y:auto}
+.account-modal.open{display:grid}
+.account-modal .account-dialog{position:relative;top:auto;left:auto;margin:auto;width:min(920px,calc(100vw - 30px));max-height:calc(100dvh - 30px);overflow-y:auto;transform:none}
+@media(max-width:560px){.account-modal{padding:10px}.account-modal .account-dialog{width:calc(100vw - 20px);max-height:calc(100dvh - 20px);margin:auto}}
