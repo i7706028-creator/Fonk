@@ -1590,6 +1590,53 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 
 })();
 </script><a class="floating-support" href="https://t.me/PAVEL_DuROv014" target="_blank" rel="noopener noreferrer" aria-label="Написать в поддержку STAR MARKET в Telegram"><span class="support-icon">✈</span><span>Поддержка</span></a>
+
+<style id="star-account-redesign">
+/* STAR ID / CONTROL ROOM — refreshed layout */
+.account-modal{z-index:1000!important;position:fixed;inset:0;display:none;place-items:center;padding:12px;background:rgba(5,7,20,.82);backdrop-filter:blur(14px);overflow:hidden}
+.account-modal.open{display:grid}
+.account-modal .account-dialog{position:relative!important;inset:auto!important;transform:none!important;width:min(960px,100%)!important;height:min(900px,calc(100dvh - 24px));max-height:calc(100dvh - 24px)!important;margin:0!important;padding:0!important;overflow-y:auto!important;overscroll-behavior:contain;border:1px solid #34365c!important;border-radius:25px!important;background:#0d1022!important;color:#f5f6ff!important;box-shadow:0 35px 110px #000b!important;scrollbar-width:none}
+.account-modal .account-dialog::-webkit-scrollbar{display:none}
+.account-modal .account-dialog>.head{position:sticky!important;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px;padding:12px 18px!important;margin:0!important;background:rgba(13,16,34,.97)!important;border-bottom:1px solid #292d4d!important;backdrop-filter:blur(18px)}
+.account-modal .account-dialog>.head h2{color:#fff!important;font-size:19px!important;letter-spacing:-.4px;margin:0}
+.account-modal .account-dialog>.head .close{position:relative!important;inset:auto!important;flex:0 0 42px;width:42px!important;height:42px!important;min-width:42px;border-radius:14px!important;display:grid;place-items:center;background:#252943!important;color:#fff!important;border:1px solid #41466d!important;font-size:28px!important;line-height:1;box-shadow:0 5px 18px #0005}
+#accountModalBody{padding:18px!important}
+.account-modal .account-dialog .panel,.account-modal .account-dialog .admin-section{background:#151a31!important;color:#f4f5ff!important;border:1px solid #292f50!important;border-radius:19px!important;box-shadow:none!important}
+.account-modal .account-dialog .hint,.account-modal .account-dialog .note{color:#aab1d0!important}
+.account-modal .account-dialog h2,.account-modal .account-dialog h3,.account-modal .account-dialog h4{color:#fff!important}
+.account-modal .profile-cover,.account-modal .admin-hero{padding:25px!important;border-radius:21px!important;background:radial-gradient(circle at 85% 15%,#4c50a8 0,transparent 35%),linear-gradient(125deg,#171d3d,#29245b 58%,#38266e)!important;border:1px solid #55518f!important;box-shadow:0 16px 38px #05081780!important}
+.account-modal .profile-cover .profile-kicker,.account-modal .profile-cover .profile-info h2,.account-modal .profile-cover .profile-info .hint{color:#fff!important}
+.account-modal .profile-avatar{background:linear-gradient(145deg,#b9c5ff,#7c72ed)!important;color:#171936!important;border:3px solid #ffffff50!important}
+.account-modal .profile-badge{background:#ffffff18!important;border:1px solid #ffffff40!important;color:#fff!important}
+.account-modal .profile-email{margin-top:14px!important;padding:17px!important;border:1px solid #30375b!important;border-radius:16px!important;background:#171d36!important;color:#aeb8db!important}
+.account-modal .profile-email strong{color:#fff!important}
+.account-modal .profile-perks{gap:10px!important;margin-top:12px!important}
+.account-modal .profile-perks>div{background:#171d36!important;border:1px solid #30375b!important;border-radius:15px!important;color:#e7eaff!important;padding:14px!important}
+.account-modal .account-button{border:1px solid #464d7b!important;border-radius:12px!important;background:#252d50!important;color:#fff!important}
+.account-modal .account-button.admin-jump{background:linear-gradient(110deg,#6657db,#8b5cf6)!important;border-color:transparent!important}
+.account-modal .admin-stats{gap:10px!important}
+.account-modal .admin-stats>div{background:linear-gradient(145deg,#1b2240,#171a31)!important;border:1px solid #343c63!important;border-radius:16px!important;padding:15px!important;color:#b9c2e3!important}
+.account-modal .admin-stats strong{color:#fff!important;font-size:24px!important}
+.account-modal .admin-section{padding:17px!important;margin-top:14px!important}
+.account-modal .admin-section-head{border-bottom:1px solid #303654!important;padding-bottom:12px!important}
+.account-modal input,.account-modal select,.account-modal textarea{background:#0e1429!important;color:#f7f8ff!important;border:1px solid #394365!important;border-radius:11px!important}
+.account-modal input::placeholder,.account-modal textarea::placeholder{color:#7f89ad!important}
+.account-modal .admin-section-tag{background:#252d50!important;color:#b9c4ff!important;border:1px solid #414b7a!important}
+.account-modal .admin-toolbar{gap:9px!important}
+.account-modal .admin-toolbar>*{min-width:0}
+.account-modal .admin-footnote{color:#929bbc!important}
+@media(max-width:600px){
+ .account-modal{padding:0!important;place-items:stretch!important}
+ .account-modal .account-dialog{width:100%!important;height:100dvh!important;max-height:100dvh!important;border-radius:0!important;border:0!important}
+ .account-modal .account-dialog>.head{min-height:64px;padding:10px 14px!important}
+ #accountModalBody{padding:13px!important}
+ .account-modal .profile-cover,.account-modal .admin-hero{padding:19px!important;border-radius:17px!important}
+ .account-modal .admin-stats{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .account-modal .admin-stats>div:last-child{grid-column:span 2}
+ .account-modal .profile-perks{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .account-modal .profile-perks>div{padding:10px 6px!important;font-size:11px!important;text-align:center}
+}
+</style>
 </body></html>
 \n/* Center profile and admin dialogs in the viewport */
 .account-modal{display:none;place-items:center;padding:15px;overflow-y:auto}
