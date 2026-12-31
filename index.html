@@ -1137,6 +1137,13 @@ footer{color:#788797!important;border-color:var(--app-line)!important}
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="dialog"><div class="head"><h2>Оформление заказа</h2><button class="close" id="close" aria-label="Закрыть">×</button></div><div class="summary"><span>Товар</span><b id="chosen">—</b></div><div class="summary"><span>Стоимость</span><b id="orderPrice">Уточнить</b></div><p class="note" id="orderAuthHint">Заявка сохранится в профиле. После этого откроется Telegram для согласования оплаты с продавцом.</p><label for="tgRecipient">Telegram username получателя</label><input id="tgRecipient" placeholder="@username" autocomplete="off" autocapitalize="off" required><label for="wish">Пожелания (необязательно)</label><input id="wish" placeholder="Например, конкретная модель"><div class="details" id="paymentInfo"><b style="color:#a9c2ff">Оплата без встроенной платёжной системы</b><p style="margin:8px 0">После отправки заявки продавец свяжется с тобой в Telegram и отдельно согласует способ оплаты. Не переводи деньги до подтверждения заказа.</p></div><button class="primary" id="send">Отправить заявку в Telegram</button><button class="secondary" id="cancel">Закрыть</button></div></div>
 <div class="modal auth-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="dialog"><div class="head"><h2 id="authTitle">Создать аккаунт</h2><button class="close" id="authClose" type="button" aria-label="Закрыть">×</button></div><div class="auth-switch"><button type="button" id="authLoginTab">Войти</button><button type="button" id="authSignupTab" class="active">Регистрация</button></div><form id="authForm"><label for="authEmail">Электронная почта</label><input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com" required><label for="authPassword">Пароль</label><input id="authPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Минимум 8 символов" required><div id="otpWrap" hidden><label for="authOtp">Код из письма</label><input id="authOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000"></div><p class="note auth-message" id="authMessage" aria-live="polite">Для доступа к магазину зарегистрируйся и подтверди почту.</p><button class="primary" id="authSubmit" type="submit">Зарегистрироваться</button></form><button class="secondary" id="authModeToggle" type="button">Уже есть аккаунт? Войти</button></div></div>
 <div class="tutorial-modal" id="tutorialModal" hidden><div class="tutorial-card"><div class="tutorial-top"><span class="tutorial-kicker">БЫСТРЫЙ СТАРТ</span><span id="tutorialCount">1 / 4</span></div><div class="tutorial-progress"><i id="tutorialProgress"></i></div><div class="tutorial-icon" id="tutorialIcon">⭐</div><h2 id="tutorialTitle">Выбирай товар</h2><p id="tutorialText">Открой каталог и выбери Stars, Premium или подарок.</p><div class="tutorial-actions"><button class="secondary" id="tutorialSkip" type="button">Пропустить</button><button class="primary" id="tutorialNext" type="button">Далее</button></div></div></div><a class="support" href="https://t.me/PAVEL_DuROv014" target="_blank" rel="noopener">Поддержка</a>
+<nav class="app-bottom-nav" aria-label="Основная навигация">
+  <button type="button" data-app-tab="home" class="active"><span>⌂</span>Главная</button>
+  <button type="button" data-app-tab="catalog"><span>▦</span>Каталог</button>
+  <button type="button" data-app-tab="stars"><span>✦</span>Звёзды</button>
+  <button type="button" data-app-tab="gifts"><span>♧</span>Подарки</button>
+  <button type="button" data-app-tab="profile"><span>◎</span>Профиль</button>
+</nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" fetchpriority="high"></script>
 <script>
 (() => {
@@ -1225,6 +1232,14 @@ footer{color:#788797!important;border-color:var(--app-line)!important}
     if (!card || card.hidden || card.dataset.dbActive === "false") return;
     const title = card.querySelector("h3")?.textContent.trim() || button.dataset.gift || "Товар";
     openProduct(title, card);
+  });
+
+  if (search) search.addEventListener("input", updateCatalog);
+  if (categoryNav) categoryNav.addEventListener("click", event => {
+    const button = event.target.closest(".shop-category");
+    if (!button || !categoryNav.contains(button)) return;
+    activeCategory = button.dataset.category || "all";
+    updateCatalog();
   });
 
   function openProduct(name, card) {
@@ -1843,14 +1858,7 @@ footer{color:#788797!important;border-color:var(--app-line)!important}
   refreshAuthState();
 
 })();
-</script><nav class="app-bottom-nav" aria-label="Основная навигация">
-  <button type="button" data-app-tab="home" class="active"><span>⌂</span>Главная</button>
-  <button type="button" data-app-tab="catalog"><span>▦</span>Каталог</button>
-  <button type="button" data-app-tab="stars"><span>✦</span>Звёзды</button>
-  <button type="button" data-app-tab="gifts"><span>♧</span>Подарки</button>
-  <button type="button" data-app-tab="profile"><span>◎</span>Профиль</button>
-</nav>
-<a class="floating-support" href="https://t.me/PAVEL_DuROv014" target="_blank" rel="noopener noreferrer" aria-label="Написать в поддержку STAR MARKET в Telegram"><span class="support-icon">✈</span><span>Поддержка</span></a>
+</script><a class="floating-support" href="https://t.me/PAVEL_DuROv014" target="_blank" rel="noopener noreferrer" aria-label="Написать в поддержку STAR MARKET в Telegram"><span class="support-icon">✈</span><span>Поддержка</span></a>
 
 <style id="star-account-redesign">
 /* STAR ID / CONTROL ROOM — refreshed layout */
