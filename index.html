@@ -936,7 +936,7 @@ footer{border-color:#8296ff22!important}
 }
 @media(max-width:1179px){.side-menu{display:flex;position:relative;z-index:20;width:min(1050px,calc(100% - 28px));margin:8px auto 16px;padding:8px;gap:5px;flex-direction:row;flex-wrap:wrap;justify-content:center;border:1px solid #8296ff33;border-radius:16px;background:#0b1230cc}.side-menu .side-brand,.side-menu .side-sep{display:none}.side-menu a,.side-menu button{border:0;background:#ffffff09;color:#dce4ff;border-radius:10px;padding:8px 10px;font:600 12px system-ui;text-decoration:none}.side-menu [hidden]{display:none!important}}
 @media(max-width:560px){.side-menu{width:calc(100% - 20px);margin:6px auto 12px;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.side-menu::-webkit-scrollbar{display:none}.side-menu a,.side-menu button{white-space:nowrap;flex:0 0 auto;padding:8px 9px;font-size:11px}.hero{border-radius:22px}.wrap{padding-left:12px;padding-right:12px}}
-</style></head><body><div class="wrap"><header><div class="brand">⭐ STAR <span>MARKET</span></div><nav class="top-nav" aria-label="Главная навигация"><a href="#catalog">Каталог</a><a href="#how">Как купить</a><button class="nav-info-btn" id="faqNavBtn" type="button">FAQ</button><button class="nav-info-btn" id="tutorialReplay" type="button">Туториал</button></nav><div class="header-actions"><a class="header-register" id="headerRegister" href="#account">Регистрация</a><button class="header-register header-admin" id="headerAdmin" type="button" hidden>Админка</button><a class="header-cta" href="#catalog">Выбрать товар <span>↗</span></a></div></header>
+</style></head><body><div class="wrap"><header><div class="brand">⭐ STAR <span>MARKET</span></div><nav class="top-nav" aria-label="Главная навигация"><a href="#home">Главная</a><a href="#catalog">Каталог</a><button class="nav-info-btn" id="headerProfile" type="button">Профиль</button><a href="https://t.me/PAVEL_DuROv014" target="_blank" rel="noopener">Поддержка</a><button class="nav-info-btn" id="faqNavBtn" type="button">FAQ</button></nav><div class="header-actions"><a class="header-register" id="headerRegister" href="#account">Регистрация</a><button class="header-register header-admin" id="headerAdmin" type="button" hidden>Админка</button><a class="header-cta" href="#catalog">Выбрать товар <span>↗</span></a></div></header>
 <nav class="side-menu" aria-label="Разделы STAR MARKET">
  <div class="side-brand">✦ STAR <span>MARKET</span></div>
  <a href="#home">🏠 Главная</a><a href="#catalog">🛒 Каталог</a>
@@ -1653,6 +1653,7 @@ footer{border-color:#8296ff22!important}
     if (!document.querySelector(".modal.open")) document.body.style.overflow = "";
   }
   document.getElementById("sideProfile").addEventListener("click",()=>document.getElementById("headerRegister").click());
+  document.getElementById("headerProfile").addEventListener("click",()=>document.getElementById("headerRegister").click());
   document.getElementById("sideAdmin").addEventListener("click",()=>document.getElementById("headerAdmin").click());
   document.getElementById("sideRules").addEventListener("click",()=>openInfoPage("rules"));
   document.getElementById("sideFaq").addEventListener("click",()=>openInfoPage("faq"));
@@ -1773,9 +1774,98 @@ footer{border-color:#8296ff22!important}
 .profile-info .hint{font-size:12px!important;line-height:1.45}
 .profile-badge{display:none!important}
 @media(max-width:420px){.profile-avatar-wrap{width:74px;flex-basis:74px}.profile-avatar{width:60px!important;height:60px!important}.profile-top{gap:12px!important}}
+</style>
+<style id="star-market-dark-space">
+:root{color-scheme:dark;--bg:#060a18;--line:#253a68;--mint:#66bfff;--text:#f4f6ff;--muted:#a6b1d0}
+html{scroll-behavior:smooth;background:#060a18}
+body{background:radial-gradient(ellipse at 48% -15%,#182b67 0,transparent 42%),radial-gradient(ellipse at 95% 35%,#24124f 0,transparent 34%),#060a18!important;color:#f4f6ff!important;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(1px 1px at 12% 18%,#b8d7ff9c 99%,transparent),radial-gradient(1px 1px at 78% 24%,#a7c7ff88 99%,transparent),radial-gradient(1.5px 1.5px at 43% 72%,#ffffff66 99%,transparent),radial-gradient(1px 1px at 91% 83%,#b8aaff88 99%,transparent);background-size:230px 190px,310px 260px,270px 230px,350px 300px;opacity:.5}
+.wrap{width:min(1120px,calc(100% - 260px))!important;max-width:none!important;margin:0 28px 0 232px!important;padding:0 18px!important}
+header{height:76px!important;display:flex!important;gap:18px!important;position:sticky!important;top:0!important;z-index:100!important;background:#080e20eF!important;border-bottom:1px solid #293d6a!important;backdrop-filter:blur(18px)!important;padding:0 14px!important}
+.brand{font-size:19px!important;letter-spacing:.2px;color:#f5f7ff!important}.brand span{color:#7d8dff!important}
+.top-nav{display:flex;align-items:center;justify-content:center;gap:7px;flex:1;min-width:0}
+.top-nav a,.top-nav button{color:#bdc9e8!important;background:transparent!important;border:1px solid transparent!important;border-radius:11px!important;padding:9px 11px!important;font:700 13px system-ui!important;text-decoration:none;white-space:nowrap;cursor:pointer}
+.top-nav a:hover,.top-nav button:hover{background:#17254a!important;border-color:#354c89!important;color:#fff!important}
+.header-actions{display:flex!important;align-items:center;gap:8px!important}
+.header-register,.header-cta{background:linear-gradient(115deg,#327dff,#7658ed)!important;color:white!important;border:1px solid #719bff66!important;border-radius:12px!important;padding:10px 13px!important;box-shadow:0 7px 22px #356cff30!important}
+.header-cta{white-space:nowrap}
+.side-menu{position:fixed!important;left:16px!important;top:92px!important;bottom:18px!important;width:194px!important;height:auto!important;margin:0!important;padding:15px 11px!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:7px!important;overflow-y:auto!important;overflow-x:hidden!important;flex-wrap:nowrap!important;background:linear-gradient(160deg,#111d3aee,#0b1229ee)!important;border:1px solid #2a3d70!important;border-radius:20px!important;box-shadow:0 18px 50px #0006!important;z-index:90!important;backdrop-filter:blur(18px)}
+.side-brand{padding:9px 10px 16px!important;color:#fff!important;font-weight:950!important;font-size:16px!important;border-bottom:1px solid #293d68!important;margin-bottom:6px!important}
+.side-brand span{color:#8292ff!important}
+.side-menu a,.side-menu button{display:flex!important;align-items:center!important;gap:9px!important;width:100%!important;text-align:left!important;padding:11px 12px!important;border:1px solid transparent!important;border-radius:12px!important;background:transparent!important;color:#bdc9e8!important;font:700 13px system-ui!important;text-decoration:none!important;cursor:pointer!important}
+.side-menu a:hover,.side-menu button:hover,.side-menu a:focus-visible{background:linear-gradient(100deg,#2458bb55,#6c4bd533)!important;border-color:#5279dc!important;color:white!important}
+.side-sep{height:1px;background:#293d68;margin:6px 4px}
+.hero{position:relative!important;display:grid!important;grid-template-columns:1.05fr .95fr!important;align-items:center!important;gap:20px!important;padding:48px 36px!important;margin:24px 0 26px!important;border:1px solid #30477f!important;border-radius:26px!important;background:radial-gradient(ellipse at 80% 45%,#3533a744,transparent 45%),linear-gradient(130deg,#111d3c,#10152e 60%,#17123b)!important;box-shadow:0 24px 65px #0005,inset 0 1px #ffffff12!important;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 45%,#6a8fff0b 70%,transparent)}
+.tag{background:#1b2c57!important;border:1px solid #4965a5!important;color:#b9d1ff!important;box-shadow:0 0 22px #416dff22!important}
+h1{color:#fff!important;background:none!important;font-size:clamp(38px,5vw,62px)!important;letter-spacing:-2.3px!important}
+h1 span{background:linear-gradient(100deg,#66caff,#8b7bff 75%)!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important}
+.intro{color:#b9c7e6!important}
+.hero-primary,.buy,.primary{background:linear-gradient(110deg,#277bff,#7459ef)!important;color:white!important;border:1px solid #8ab2ff55!important;border-radius:12px!important;box-shadow:0 9px 24px #386bff38!important}
+.hero-secondary{background:#1b2a50!important;color:#dce7ff!important;border:1px solid #3b5189!important;border-radius:12px!important}
+.hero-art .star-card{background:linear-gradient(145deg,#213b72ed,#171d49ed)!important;border:1px solid #7197ff77!important;box-shadow:0 25px 65px #0008,0 0 45px #536fff30!important}
+.big-star{filter:drop-shadow(0 0 22px #8da7ff)!important}
+.floating-chip{background:#1a2a51!important;border:1px solid #5575bb!important;color:#e5edff!important}
+section{scroll-margin-top:95px}
+h2{color:#f3f6ff!important}
+.hint{color:#9eafd1!important}
+.tools .search,.search,input,textarea,select{background:#0d1730!important;border:1px solid #304674!important;color:#f4f6ff!important;border-radius:12px!important}
+input::placeholder,textarea::placeholder{color:#8292b7!important}
+.shop-categories{gap:8px!important}
+.shop-category,.filter{background:#111e3c!important;border:1px solid #304674!important;color:#c5d3f3!important;border-radius:12px!important}
+.shop-category.active,.filter.active{background:linear-gradient(110deg,#286fe4,#6651d8)!important;border-color:#7199ff!important;color:#fff!important;box-shadow:0 7px 22px #315fd933!important}
+.grid{gap:14px!important}
+.gift{background:linear-gradient(150deg,#152344,#101a35)!important;border:1px solid #2e4779!important;border-radius:19px!important;box-shadow:0 12px 30px #0003!important;color:#f4f6ff!important}
+.gift:before{background:linear-gradient(90deg,transparent,#79aaff,transparent)!important}
+.gift .emoji{background:linear-gradient(145deg,#263f79,#192a55)!important;color:#fff!important;box-shadow:inset 0 1px #ffffff22!important}
+.gift h3{color:#f4f6ff!important}.gift p{color:#9fb0d2!important}.price{color:#81baff!important}
+.gift:hover{border-color:#648cff!important;box-shadow:0 18px 38px #0006,0 0 20px #4c73ff1b!important}
+.market,.panel,.review,.trust-strip>div{background:linear-gradient(145deg,#142343,#101a34)!important;border:1px solid #2d4777!important;border-radius:17px!important;color:#c2cfea!important}
+.trust-strip b,.review strong{color:#f3f6ff!important}.trust-strip span,.review small{color:#9eafd1!important}
+details{border-color:#2b406c!important}summary{color:#eaf0ff!important}details p{color:#aebddd!important}
+.order-row{border-color:#2a3e68!important;color:#c6d2ed!important}.status{color:#91baff!important}
+footer{border-color:#263b68!important;color:#9eafd1!important}
+.modal{background:#030718c9!important;backdrop-filter:blur(12px)!important}
+.dialog{background:linear-gradient(150deg,#172748,#101a34)!important;border:1px solid #3b5790!important;color:#f4f6ff!important;box-shadow:0 25px 90px #0009!important}
+.head h2{color:#fff!important}.close{background:#1e3158!important;border:1px solid #3b5689!important;color:#fff!important}
+.summary,.details{background:#0c1730!important;border:1px solid #304674!important;color:#c8d6f1!important}
+label{color:#b9c9e8!important}.note{color:#98aacc!important}
+.secondary,.small-btn{background:#1b2d53!important;border:1px solid #3b5689!important;color:#eaf0ff!important}
+.account-modal .account-dialog{background:linear-gradient(150deg,#172748,#101a34)!important;border-color:#3b5790!important}
+.account-modal .account-dialog>.head{background:#111d38!important;border-color:#304674!important}
+.account-modal .account-dialog .panel,.account-modal .account-dialog .admin-section{background:#142341!important;border-color:#304674!important;color:#eef3ff!important}
+.account-modal .profile-cover{background:linear-gradient(115deg,#1d4e9a,#433c9d)!important}
+.account-modal .profile-email,.account-modal .profile-perks>div,.account-modal .admin-stats>div{background:#182b50!important;border-color:#344d7d!important;color:#edf3ff!important}
+.account-modal .admin-hero{background:linear-gradient(120deg,#1c3e70,#2b2866)!important;border-color:#4567a4!important}
+.account-modal input,.account-modal select,.account-modal textarea{background:#0d1730!important;border-color:#304674!important;color:#f4f6ff!important}
+.floating-support{background:linear-gradient(110deg,#247dff,#7054e9)!important;border:1px solid #9db8ff66!important;box-shadow:0 10px 28px #315fff55!important;color:white!important}
+button,a{transition:background .18s,border-color .18s,box-shadow .18s,transform .18s}
+button:active,.buy:active{transform:scale(.98)}
+@media(max-width:900px){
+ .wrap{width:100%!important;margin:0 auto!important;padding:0 14px!important}
+ .side-menu{position:sticky!important;top:76px!important;left:auto!important;bottom:auto!important;width:100%!important;height:auto!important;margin:8px 0 12px!important;flex-direction:row!important;align-items:center!important;gap:5px!important;padding:7px!important;overflow-x:auto!important;overflow-y:hidden!important;flex-wrap:nowrap!important;border-radius:14px!important}
+ .side-brand,.side-sep{display:none!important}
+ .side-menu a,.side-menu button{width:auto!important;flex:0 0 auto!important;white-space:nowrap!important;padding:9px 11px!important;font-size:12px!important}
+}
+@media(max-width:650px){
+ header{height:auto!important;min-height:64px!important;flex-wrap:wrap!important;gap:6px!important;padding:9px 2px!important}
+ .brand{font-size:17px!important}
+ .top-nav{order:3;flex:1 0 100%;justify-content:flex-start;overflow-x:auto;padding:2px 0}
+ .top-nav a,.top-nav button{font-size:12px!important;padding:7px 9px!important}
+ .header-actions{margin-left:auto}
+ .header-register,.header-cta{font-size:11px!important;padding:8px 9px!important}
+ .hero{grid-template-columns:1fr!important;padding:28px 20px!important;gap:8px!important;margin:14px 0 20px!important}
+ .hero-art{min-height:220px!important;transform:scale(.92);transform-origin:center}
+ h1{font-size:40px!important}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .gift{padding:13px!important;min-height:195px!important}
+ .gift h3{font-size:14px!important}.gift p{font-size:11px!important}
+ .price{font-size:18px!important}
+ .buy{font-size:12px!important;padding:10px 7px!important}
+ .trust-strip{grid-template-columns:1fr!important}
+ .panel,.market{padding:15px!important}
+ .dialog{max-height:calc(100dvh - 20px)!important;overflow-y:auto!important}
+}
+@media(max-width:380px){.header-cta{display:none!important}.grid{gap:7px!important}.gift{padding:10px!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style></body></html>
-\n/* Center profile and admin dialogs in the viewport */
-.account-modal{display:none;place-items:center;padding:15px;overflow-y:auto}
-.account-modal.open{display:grid}
-.account-modal .account-dialog{position:relative;top:auto;left:auto;margin:auto;width:min(920px,calc(100vw - 30px));max-height:calc(100dvh - 30px);overflow-y:auto;transform:none}
-@media(max-width:560px){.account-modal{padding:10px}.account-modal .account-dialog{width:calc(100vw - 20px);max-height:calc(100dvh - 20px);margin:auto}}
