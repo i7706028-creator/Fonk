@@ -1497,6 +1497,37 @@ h1{font-size:clamp(26px,3vw,42px)!important;line-height:1.16!important;letter-sp
  .app-bottom-nav button{font-size:9px!important}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style><style>
+/* FINAL STRUCTURE AND OVERFLOW GUARD */
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;max-width:100%;overflow-x:hidden!important}
+body{margin:0!important}
+.wrap{min-width:0!important}
+header,.hero,#catalog,.category-section,.tools,.custom-stars-card{min-width:0!important;max-width:100%!important}
+.hero-copy,.hero-art,.category-section>*{min-width:0!important}
+.gift{max-width:100%!important}
+.gift h3,.gift p{overflow-wrap:anywhere!important}
+.app-bottom-nav{box-sizing:border-box!important}
+.floating-support{position:fixed!important;z-index:999!important}
+@media(min-width:761px){
+ .wrap{width:calc(100% - 48px)!important;max-width:1440px!important}
+ main{width:100%!important;max-width:1120px!important}
+ .hero{grid-template-columns:minmax(0,1fr) minmax(260px,.9fr)!important}
+ .app-bottom-nav{display:none!important}
+ .category-section{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
+ .category-section>.gift{min-width:0!important}
+}
+@media(max-width:760px){
+ .wrap{width:100%!important;padding-left:12px!important;padding-right:12px!important}
+ main{width:100%!important;max-width:560px!important;margin-inline:auto!important}
+ .hero{display:block!important;width:100%!important;padding:12px 0!important}
+ .hero-art{display:none!important}
+ .app-rate-card{width:100%!important}
+ .app-category-grid{width:100%!important}
+ .category-section{display:flex!important;flex-direction:column!important;width:100%!important;gap:0!important}
+ .category-section>.gift{width:100%!important;max-width:100%!important}
+ .custom-stars-card{width:100%!important}
+}
 </style></head><body><div class="wrap"><header><div class="brand">⭐ STAR <span>MARKET</span></div><nav class="top-nav" aria-label="Главная навигация"><a href="#home">Главная</a><a href="#catalog">Каталог</a><button class="nav-info-btn" id="headerProfile" type="button">Профиль</button><a href="https://t.me/PAVEL_DuROv014" target="_blank" rel="noopener">Поддержка</a><button class="nav-info-btn" id="faqNavBtn" type="button">FAQ</button></nav><div class="header-actions"><button class="app-notify" id="notificationButton" type="button" aria-label="Уведомления">♧<span id="notificationBadge" hidden>0</span></button><button class="app-profile" id="appProfileButton" type="button" aria-label="Профиль">👤</button><a class="header-register" id="headerRegister" href="#account">Регистрация</a><button class="header-register header-admin" id="headerAdmin" type="button" hidden>Админка</button><a class="header-cta" href="#catalog">Выбрать товар <span>↗</span></a></div></header>
 <nav class="side-menu" aria-label="Разделы STAR MARKET">
  <div class="side-brand">✦ STAR <span>MARKET</span></div>
