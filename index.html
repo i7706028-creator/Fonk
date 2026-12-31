@@ -936,7 +936,7 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
   <div class="admin-section"><div class="admin-section-head"><h3>🛍️ Каталог</h3><span class="admin-section-tag">PRODUCTS</span></div><p class="hint">Меняй цены и наличие. Подарки — в ⭐, остальные товары — в ₽.</p><div class="admin-toolbar"><input id="adminProductSearch" type="search" placeholder="Найти товар или категорию"></div><div id="adminProducts"><p class="hint">Загрузка…</p></div></div>
   <p class="note admin-footnote">Доступ защищён ролью администратора в Supabase. Обычные аккаунты эту панель не увидят.</p>
 </section><section class="panel account-panel" id="account" hidden>
-  <div class="profile-cover"><span class="profile-orbit orbit-a"></span><span class="profile-orbit orbit-b"></span><div class="profile-top"><div class="profile-avatar" id="profileAvatar">👤</div><div class="profile-info"><span class="profile-kicker">STAR ID / PERSONAL SPACE</span><h2>Личный кабинет</h2><p class="hint" id="accountStatus">Войди или зарегистрируйся, чтобы заказы сохранялись на всех устройствах.</p></div><span class="profile-badge" id="profileBadge">ГОСТЬ</span></div></div>
+  <div class="profile-cover"><span class="profile-orbit orbit-a"></span><span class="profile-orbit orbit-b"></span><div class="profile-top"><div class="profile-avatar-wrap"><div class="profile-avatar" id="profileAvatar">👤</div><span class="profile-privilege" id="profilePrivilege">Гость</span></div><div class="profile-info"><span class="profile-kicker">STAR ID / PERSONAL SPACE</span><h2>Личный кабинет</h2><p class="hint" id="accountStatus">Войди или зарегистрируйся, чтобы заказы сохранялись на всех устройствах.</p></div><span class="profile-badge" id="profileBadge">ГОСТЬ</span></div></div>
   <div class="profile-email"><span><i>✉</i> Твой аккаунт</span><strong id="accountEmail">Гость</strong></div>
   <div class="profile-perks"><div><b>⭐</b><span>Заказы</span></div><div><b>🔐</b><span>Защищённый вход</span></div><div><b>⚡</b><span>STAR ID</span></div></div>
   <div class="account-actions"><button class="account-button logout" id="accountLogout" type="button" hidden>Выйти</button><button class="account-button admin-jump" id="adminJump" type="button" hidden>Открыть админку ↗</button></div>
@@ -1246,7 +1246,8 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
       accountEmail.textContent = currentUser.email || "Аккаунт STAR MARKET";
 
       accountLogout.hidden = false;
-      document.getElementById("profileAvatar").textContent = isAdmin ? "👑" : "⭐";
+      document.getElementById("profileAvatar").textContent = (currentUser.email || "S").trim().charAt(0).toUpperCase();
+      document.getElementById("profilePrivilege").textContent = isAdmin ? "✦ Администратор" : "✦ Пользователь";
       document.getElementById("profileBadge").textContent = isAdmin ? "ADMIN" : "АКТИВЕН";
       document.getElementById("profileBadge").classList.toggle("is-admin", isAdmin);
       document.getElementById("adminJump").hidden = !isAdmin;
@@ -1263,6 +1264,7 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 
       accountLogout.hidden = true;
       document.getElementById("profileAvatar").textContent = "👤";
+      document.getElementById("profilePrivilege").textContent = "Гостевой доступ";
       document.getElementById("profileBadge").textContent = "ГОСТЬ";
       document.getElementById("profileBadge").classList.remove("is-admin");
       document.getElementById("adminJump").hidden = true;
@@ -1734,7 +1736,16 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
  .account-modal .admin-shortcuts button{font-size:12px;padding:9px 11px}
 }
 </style>
-</body></html>
+<style id="telegram-profile-style">
+.profile-top{align-items:center!important;gap:16px!important}
+.profile-avatar-wrap{width:82px;flex:0 0 82px;display:flex;flex-direction:column;align-items:center;gap:7px}
+.profile-avatar{width:68px!important;height:68px!important;border-radius:50%!important;display:grid;place-items:center;font-size:27px!important;font-weight:900;color:#fff;background:linear-gradient(145deg,#398bff,#1453c7)!important;border:2px solid rgba(255,255,255,.28);box-shadow:0 5px 22px rgba(35,115,255,.35),inset 0 1px 5px #ffffff55!important}
+.profile-privilege{max-width:100%;padding:4px 8px;border-radius:999px;background:rgba(48,126,255,.16);border:1px solid rgba(92,157,255,.32);color:#9bc5ff;font-size:9px;font-weight:850;white-space:nowrap;text-align:center;letter-spacing:.1px}
+.profile-info h2{font-size:20px!important;letter-spacing:-.4px}
+.profile-info .hint{font-size:12px!important;line-height:1.45}
+.profile-badge{display:none!important}
+@media(max-width:420px){.profile-avatar-wrap{width:74px;flex-basis:74px}.profile-avatar{width:60px!important;height:60px!important}.profile-top{gap:12px!important}}
+</style></body></html>
 \n/* Center profile and admin dialogs in the viewport */
 .account-modal{display:none;place-items:center;padding:15px;overflow-y:auto}
 .account-modal.open{display:grid}
