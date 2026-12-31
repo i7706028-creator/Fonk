@@ -1405,6 +1405,7 @@ footer{color:#788797!important;border-color:var(--app-line)!important}
       return;
     }
     selectedProduct = name;
+    selectedQuantity = 1;
     selectedProductId = card?.dataset.productId || null;
     selectedCategory = card?.dataset.category || card?.closest("[data-section]")?.dataset.section || "";
     const raw = card?.querySelector(".price")?.textContent || "";
@@ -1455,7 +1456,7 @@ footer{color:#788797!important;border-color:var(--app-line)!important}
     const orderPayload = {
       user_id: currentUser.id,
       product_title: selectedProduct,
-      quantity: 1,
+      quantity: selectedQuantity,
       total_rub: selectedPrice,
       payment_method: payment,
       customer_note: note
@@ -1466,6 +1467,8 @@ footer{color:#788797!important;border-color:var(--app-line)!important}
         .insert(orderPayload).select("id").single();
       if (error) throw error;
       await renderCloudOrders();
+      await sbClient.from("notifications").insert({user_id:currentUser.id,title:"Заявка создана",body:"Заказ «"+selectedProduct+"» сохранён. Продавец свяжется с тобой в Telegram."});
+      await loadNotifications();
       const shownPrice = selectedCategory === "gifts"
         ? (selectedStars ? selectedStars.toLocaleString("ru-RU") + " ⭐" : "уточнить")
         : (selectedPrice ? selectedPrice.toLocaleString("ru-RU") + " ₽" : "уточнить");
@@ -1581,6 +1584,7 @@ footer{color:#788797!important;border-color:var(--app-line)!important}
       document.body.classList.remove("auth-locked");
       accountStatus.textContent = isAdmin ? "Ты вошёл как администратор. Все инструменты управления доступны ниже." : "Ты вошёл. История заказов синхронизируется с аккаунтом.";
       accountEmail.textContent = currentUser.email || "Аккаунт STAR MARKET";
+      const meta=document.getElementById("profileMeta");if(meta)meta.textContent="STAR ID: "+currentUser.id+" · Регистрация: "+(currentUser.created_at?new Date(currentUser.created_at).toLocaleDateString("ru-RU"):"—");
 
       accountLogout.hidden = false;
       document.getElementById("profileAvatar").textContent = (currentUser.email || "S").trim().charAt(0).toUpperCase();
@@ -1598,6 +1602,7 @@ footer{color:#788797!important;border-color:var(--app-line)!important}
       document.body.classList.remove("auth-locked");
       accountStatus.textContent = "Ты просматриваешь магазин как гость. Для покупки создай аккаунт и подтверди email.";
       accountEmail.textContent = "Гость";
+      const meta=document.getElementById("profileMeta");if(meta)meta.textContent="STAR ID появится после регистрации.";
 
       accountLogout.hidden = true;
       document.getElementById("profileAvatar").textContent = "👤";
@@ -1798,7 +1803,148 @@ footer{color:#788797!important;border-color:var(--app-line)!important}
       });
       row.append(name,price,activeLabel,save);adminProducts.append(row);
     });
+    await loadAdminExtras();
   }
+
+
+  let starsRate = 1.43;
+  let selectedQuantity = 1;
+  async function loadStoreSettings() {
+    if (!sbClient) return;
+    const {data,error}=await sbClient.from("store_settings").select("value").eq("key","stars_rate").maybeSingle();
+    if(error){console.warn("Не удалось загрузить курс",error.message);return;}
+    const value=Number(data?.value);
+    if(Number.isFinite(value)&&value>0)starsRate=value;
+    const homeRate=document.getElementById("homeStarsRate");
+    if(homeRate)homeRate.textContent=starsRate.toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
+    const rateInput=document.getElementById("adminStarsRate");
+    if(rateInput)rateInput.value=String(starsRate);
+    updateCustomStarsTotal();
+  }
+  function updateCustomStarsTotal(){
+    const input=document.getElementById("customStarsQty"),total=document.getElementById("customStarsTotal");
+    if(!input||!total)return;
+    const qty=Math.floor(Number(input.value)||0);
+    total.textContent=qty>=50&&qty<=100000?Math.round(qty*starsRate).toLocaleString("ru-RU")+" ₽":"— ₽";
+  }
+  function openCustomStars(){
+    const qty=Math.floor(Number(document.getElementById("customStarsQty")?.value)||0);
+    if(qty<50||qty>100000){alert("Укажи от 50 до 100 000 звёзд.");return;}
+    if(!currentUser){openAuth("signup");setAuthMessage("Чтобы оформить заказ, сначала создай аккаунт и подтверди email.",false);return;}
+    selectedProduct="Свои Stars — "+qty.toLocaleString("ru-RU");
+    selectedProductId=null;selectedCategory="stars";selectedStars=null;selectedQuantity=qty;
+    selectedPrice=Math.round(qty*starsRate);
+    document.getElementById("chosen").textContent=selectedProduct;
+    document.getElementById("orderPrice").textContent=selectedPrice.toLocaleString("ru-RU")+" ₽";
+    document.getElementById("tgRecipient").value="";document.getElementById("wish").value="";
+    modal.classList.add("open");document.body.style.overflow="hidden";
+  }
+  async function loadNotifications(){
+    if(!sbClient||!currentUser)return;
+    const {data,error}=await sbClient.from("notifications").select("id,title,body,read_at,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(50);
+    if(error){console.warn("Уведомления:",error.message);return;}
+    const unread=(data||[]).filter(n=>!n.read_at).length,badge=document.getElementById("notificationBadge");
+    badge.textContent=unread>99?"99+":String(unread);badge.hidden=!unread;
+    const list=document.getElementById("notificationList");list.replaceChildren();
+    if(!data?.length){list.textContent="Пока уведомлений нет.";return;}
+    data.forEach(n=>{const row=document.createElement("div");row.className="app-notice"+(!n.read_at?" unread":"");const title=document.createElement("b");title.textContent=n.title;const body=document.createElement("div");body.textContent=n.body;const date=document.createElement("small");date.textContent=new Date(n.created_at).toLocaleString("ru-RU");row.append(title,body,date);list.append(row);});
+  }
+  async function openNotifications(){
+    if(!currentUser){openAuth("login");setAuthMessage("Войди, чтобы посмотреть уведомления.",false);return;}
+    document.getElementById("notificationsModal").classList.add("open");document.body.style.overflow="hidden";
+    await loadNotifications();
+    const {error}=await sbClient.from("notifications").update({read_at:new Date().toISOString()}).eq("user_id",currentUser.id).is("read_at",null);
+    if(!error)await loadNotifications();
+  }
+  async function openSupport(){
+    if(!currentUser){openAuth("login");setAuthMessage("Войди, чтобы отправить обращение. Можно также написать напрямую в Telegram.",false);return;}
+    document.getElementById("supportModal").classList.add("open");document.body.style.overflow="hidden";await loadMyTickets();
+  }
+  async function loadMyTickets(){
+    const holder=document.getElementById("myTickets");if(!currentUser||!holder)return;
+    const {data,error}=await sbClient.from("support_tickets").select("message,status,admin_reply,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(10);
+    holder.replaceChildren();if(error){holder.textContent="Не удалось загрузить обращения.";return;}
+    if(!data?.length){holder.textContent="У тебя пока нет обращений.";return;}
+    data.forEach(t=>{const row=document.createElement("div");row.className="app-ticket";const msg=document.createElement("div");msg.textContent=t.message;const status=document.createElement("small");status.textContent="Статус: "+({open:"Открыто",answered:"Есть ответ",closed:"Закрыто"}[t.status]||t.status);row.append(msg,status);if(t.admin_reply){const reply=document.createElement("small");reply.textContent="Ответ: "+t.admin_reply;row.append(reply);}holder.append(row);});
+  }
+  async function loadAdminExtras(){
+    if(!currentUser||currentUser.app_metadata?.role!=="admin"||!sbClient)return;
+    await loadStoreSettings();
+    const {data,error}=await sbClient.from("support_tickets").select("id,user_id,message,status,admin_reply,created_at").order("created_at",{ascending:false}).limit(50);
+    const root=document.getElementById("adminTickets");if(!root)return;root.replaceChildren();
+    if(error){root.textContent="Не удалось загрузить обращения поддержки.";return;}
+    if(!data?.length){root.textContent="Новых обращений пока нет.";return;}
+    data.forEach(t=>{
+      const box=document.createElement("div");box.className="app-ticket";
+      const title=document.createElement("b");title.textContent="Обращение · "+t.user_id.slice(0,8);
+      const message=document.createElement("p");message.textContent=t.message;
+      const status=document.createElement("small");status.textContent="Статус: "+t.status;
+      const reply=document.createElement("textarea");reply.rows=2;reply.maxLength=2000;reply.placeholder="Ответ пользователю";reply.value=t.admin_reply||"";
+      const actions=document.createElement("div");actions.className="admin-toolbar";
+      const state=document.createElement("select");
+      [["open","Открыто"],["answered","Ответ дан"],["closed","Закрыто"]].forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;o.selected=t.status===v;state.append(o);});
+      const save=document.createElement("button");save.type="button";save.className="account-button";save.textContent="Сохранить ответ";
+      save.addEventListener("click",async()=>{
+        save.disabled=true;
+        const textReply=reply.value.trim();
+        const {error:updateError}=await sbClient.from("support_tickets").update({admin_reply:textReply||null,status:state.value,updated_at:new Date().toISOString()}).eq("id",t.id);
+        if(!updateError&&textReply)await sbClient.from("notifications").insert({user_id:t.user_id,title:"Ответ поддержки",body:textReply});
+        save.disabled=false;
+        if(updateError){alert("Не удалось сохранить ответ: "+updateError.message);return;}
+        alert("Ответ сохранён.");loadAdminExtras();
+      });
+      actions.append(state,save);box.append(title,message,status,reply,actions);root.append(box);
+    });
+  }
+  document.getElementById("supportForm").addEventListener("submit",async event=>{
+    event.preventDefault();if(!currentUser)return;
+    const message=document.getElementById("supportMessage").value.trim();if(!message)return;
+    const button=document.getElementById("supportSubmit");button.disabled=true;button.textContent="Отправляем…";
+    const {error}=await sbClient.from("support_tickets").insert({user_id:currentUser.id,message});
+    button.disabled=false;button.textContent="Отправить обращение";
+    if(error){alert("Не удалось отправить обращение: "+error.message);return;}
+    document.getElementById("supportMessage").value="";await loadMyTickets();alert("Обращение отправлено. Оно появилось в админ-панели.");
+  });
+  document.getElementById("saveStarsRate").addEventListener("click",async()=>{
+    if(!currentUser||currentUser.app_metadata?.role!=="admin")return;
+    const value=Number(document.getElementById("adminStarsRate").value);
+    if(!Number.isFinite(value)||value<0.01||value>100)return alert("Курс должен быть от 0,01 до 100 ₽.");
+    const {error}=await sbClient.from("store_settings").upsert({key:"stars_rate",value,updated_at:new Date().toISOString()});
+    if(error){alert("Не удалось сохранить курс: "+error.message);return;}
+    starsRate=value;await loadStoreSettings();alert("Курс сохранён.");
+  });
+  document.getElementById("sendAnnouncement").addEventListener("click",async()=>{
+    if(!currentUser||currentUser.app_metadata?.role!=="admin")return;
+    const target=document.getElementById("announcementTarget").value.trim(),title=document.getElementById("announcementTitle").value.trim(),body=document.getElementById("announcementBody").value.trim();
+    if(!title||!body)return alert("Заполни заголовок и текст сообщения.");
+    let ids=[];
+    if(target){
+      const {data,error}=await sbClient.from("profiles").select("id").eq("email",target).limit(1);
+      if(error||!data?.length)return alert("Пользователь с таким email не найден.");
+      ids=data.map(x=>x.id);
+    }else{
+      const {data,error}=await sbClient.from("profiles").select("id").limit(1000);
+      if(error)return alert("Не удалось получить список пользователей: "+error.message);
+      ids=(data||[]).map(x=>x.id);
+    }
+    if(!ids.length)return alert("Пока нет пользователей для рассылки.");
+    const {error}=await sbClient.from("notifications").insert(ids.map(user_id=>({user_id,title,body,created_by:currentUser.id})));
+    if(error){alert("Рассылка не отправлена: "+error.message);return;}
+    document.getElementById("announcementTitle").value="";document.getElementById("announcementBody").value="";
+    alert("Уведомление отправлено: "+ids.length);
+  });
+  document.getElementById("customStarsQty").addEventListener("input",updateCustomStarsTotal);
+  document.getElementById("customStarsBuy").addEventListener("click",openCustomStars);
+  document.getElementById("notificationButton").addEventListener("click",openNotifications);
+  document.getElementById("appProfileButton").addEventListener("click",()=>openAccountModal("profile"));
+  document.getElementById("homeFaqButton").addEventListener("click",()=>openInfoPage("faq"));
+  document.getElementById("homeRulesButton").addEventListener("click",()=>openInfoPage("rules"));
+  document.querySelector(".support").addEventListener("click",event=>{event.preventDefault();openSupport();});
+  document.querySelectorAll("[data-close-app-modal]").forEach(button=>button.addEventListener("click",()=>{
+    const el=document.getElementById(button.dataset.closeAppModal);el.classList.remove("open");if(!document.querySelector(".modal.open"))document.body.style.overflow="";
+  }));
+  document.getElementById("notificationsModal").addEventListener("click",event=>{if(event.target.id==="notificationsModal"){event.currentTarget.classList.remove("open");document.body.style.overflow="";}});
+  document.getElementById("supportModal").addEventListener("click",event=>{if(event.target.id==="supportModal"){event.currentTarget.classList.remove("open");document.body.style.overflow="";}});
 
   ["adminOrderSearch","adminOrderFilter","adminUserSearch","adminProductSearch"].forEach(id=>{
     const el=document.getElementById(id);
@@ -1835,7 +1981,7 @@ footer{color:#788797!important;border-color:var(--app-line)!important}
     currentUser = data?.session?.user || null;
     if (!currentUser?.email_confirmed_at) currentUser = null;
     updateAccountUI();
-    if (currentUser) await renderCloudOrders();
+    if (currentUser) { await renderCloudOrders(); await loadNotifications(); await loadStoreSettings(); }
     else renderOrders();
   }
 
@@ -1847,6 +1993,7 @@ footer{color:#788797!important;border-color:var(--app-line)!important}
         "sb_publishable_ebjqKBF8hCg2-uxuAY7tlg_HIOPLUSY"
       );
       syncPublicCatalog();
+      loadStoreSettings();
       sbClient.auth.onAuthStateChange((_event, session) => {
         currentUser = session?.user?.email_confirmed_at ? session.user : null;
         document.body.classList.remove("auth-locked");
@@ -1978,20 +2125,14 @@ footer{color:#788797!important;border-color:var(--app-line)!important}
   }
   document.querySelectorAll("[data-app-tab]").forEach(button => {
     button.addEventListener("click", () => {
-      const tab = button.dataset.appTab;
-      document.querySelectorAll("[data-app-tab]").forEach(item => item.classList.toggle("active", item === button));
-      if (tab === "profile") {
-        document.getElementById("headerRegister").click();
-        return;
-      }
-      if (tab === "home") {
-        document.getElementById("home").scrollIntoView({behavior:"smooth",block:"start"});
-        return;
-      }
+      const tab=button.dataset.appTab;
+      document.querySelectorAll(".app-bottom-nav [data-app-tab]").forEach(item=>item.classList.toggle("active",item.dataset.appTab===tab));
+      if(tab==="profile"){openAccountModal("profile");return;}
+      if(tab==="home"){document.getElementById("home").scrollIntoView({behavior:"smooth",block:"start"});return;}
       document.getElementById("catalog").scrollIntoView({behavior:"smooth",block:"start"});
-      const category = tab === "stars" ? "stars" : tab === "gifts" ? "gifts" : "all";
-      const categoryButton = document.querySelector('.shop-category[data-category="' + category + '"]');
-      if (categoryButton) categoryButton.click();
+      const category=tab==="stars"?"stars":tab==="gifts"?"gifts":tab==="premium"?"premium":"all";
+      const categoryButton=document.querySelector('.shop-category[data-category="'+category+'"]');
+      if(categoryButton)categoryButton.click();
     });
   });
   document.getElementById("sideProfile").addEventListener("click",()=>document.getElementById("headerRegister").click());
