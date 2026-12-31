@@ -1528,6 +1528,67 @@ header,.hero,#catalog,.category-section,.tools,.custom-stars-card{min-width:0!im
  .category-section>.gift{width:100%!important;max-width:100%!important}
  .custom-stars-card{width:100%!important}
 }
+</style><style id="star-market-layout-hotfix">
+:root{--app-bg:#0e1621;--app-card:#17212b;--app-line:#263544;--app-text:#f5f7fb;--app-muted:#8e9baa;--app-blue:#2ea6ff}
+*{box-sizing:border-box}html,body{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
+body{margin:0!important;color:var(--app-text)!important;background:var(--app-bg)!important;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif!important}
+.wrap{width:calc(100% - 230px)!important;max-width:1180px!important;margin:0 12px 0 218px!important;padding:0 16px!important;min-width:0!important}
+header{width:100%;min-width:0;display:flex!important;align-items:center!important;flex-wrap:nowrap!important}
+.brand{flex:0 0 auto;white-space:nowrap}.header-actions{min-width:0;flex:0 1 auto}
+main{width:100%;max-width:900px!important;min-width:0!important;margin:0 auto!important;padding-bottom:40px!important}
+main>*,section,.hero,.hero-copy,.hero-art,.category-section,.extra-catalog,.category-grid,.grid,.gift,.tools,.search,.market,.panel,.dialog{min-width:0;max-width:100%}
+h1,h2,h3,p,small,b,strong,span,a,button,label{overflow-wrap:anywhere}
+.hero h1{overflow-wrap:normal;word-break:normal}.intro{max-width:100%}
+.category-section{overflow:hidden}.category-grid,.grid{width:100%!important}
+.gift{overflow:hidden!important}.gift h3,.gift p{overflow-wrap:anywhere}
+.tools,.search{min-width:0}.search{width:100%}
+input,select,textarea,button{max-width:100%;font-family:inherit}input,select,textarea{min-width:0}
+img,svg,video,canvas{max-width:100%}
+.modal{padding:12px}.dialog{width:min(460px,100%);max-height:calc(100dvh - 24px);overflow:auto}
+.side-menu{z-index:90}.app-bottom-nav{display:none}
+@media(max-width:760px){
+ .wrap{width:100%!important;max-width:100%!important;margin:0 auto!important;padding:0 12px!important}
+ .side-menu{display:none!important}
+ header{height:60px!important;min-height:60px!important;padding:7px 2px!important}
+ .header-actions{gap:5px!important}.header-register,.header-admin{padding:7px 8px!important;font-size:10px!important}
+ main{max-width:620px!important;padding:0 0 105px!important}
+ .hero{grid-template-columns:minmax(0,1fr)!important;gap:8px!important;margin:12px 0 16px!important;padding:19px 14px!important}
+ .hero-copy{width:100%;min-width:0}.hero h1{font-size:clamp(27px,7.8vw,36px)!important;line-height:1.12!important;letter-spacing:-.8px!important}
+ .hero .intro{font-size:14px!important;line-height:1.55!important}.hero-actions{display:flex!important;flex-wrap:wrap!important}
+ .hero-primary,.hero-secondary{flex:1 1 130px;min-width:0;justify-content:center;text-align:center}
+ .hero-art{width:100%;height:185px!important;min-height:185px!important;transform:none!important;overflow:hidden}
+ .star-card{width:min(230px,72vw)!important;height:165px!important;padding:12px!important}
+ .big-star{font-size:48px!important;margin:4px 0!important}.floating-chip{font-size:10px!important;padding:7px 9px!important}
+ .newyear-banner{width:100%;gap:8px;padding:12px}.app-rate-card,.app-category-grid,.app-home-links{min-width:0;max-width:100%}
+ section{padding:14px 0 20px!important}.tools{display:flex!important;flex-direction:column!important;align-items:stretch!important}
+ .shop-categories{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:6px!important}
+ .shop-category{flex:0 0 auto!important;white-space:nowrap!important}
+ .category-section{padding:12px!important;margin:0 0 12px!important}
+ .category-grid,.grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+ .gift{display:grid!important;grid-template-columns:42px minmax(0,1fr) minmax(68px,auto)!important;grid-template-rows:auto auto!important;column-gap:9px!important;row-gap:2px!important;padding:11px 9px!important;min-height:0!important}
+ .gift .emoji{grid-column:1!important;grid-row:1/3!important;width:40px!important;height:40px!important;font-size:21px!important}
+ .gift h3{grid-column:2!important;grid-row:1!important;font-size:13px!important;line-height:1.3!important}
+ .gift p{grid-column:2!important;grid-row:2!important;font-size:10px!important;line-height:1.3!important}
+ .gift .price{grid-column:3!important;grid-row:1!important;justify-self:end!important;font-size:12px!important;white-space:normal!important;text-align:right}
+ .gift .buy{grid-column:3!important;grid-row:2!important;justify-self:end!important;width:auto!important;max-width:100%;padding:5px 8px!important;font-size:10px!important;white-space:normal!important}
+ .extra-catalog{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+ .extra-catalog>.category-section{width:100%!important}
+ .trust-strip{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+ .steps-grid{grid-template-columns:minmax(0,1fr)!important}.info-section{grid-template-columns:minmax(0,1fr)!important;padding:14px!important}
+ .footer-main,.footer-bottom{display:flex!important;flex-direction:column!important;gap:12px!important}
+ .app-bottom-nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:105!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;padding:7px 5px calc(env(safe-area-inset-bottom,0px) + 7px)!important;background:#17212bf5!important;border-top:1px solid var(--app-line)!important}
+ .app-bottom-nav button{min-width:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;padding:3px 1px!important;background:none!important;border:0!important;color:#8e9baa!important;font:600 10px/1.2 system-ui!important}
+ .app-bottom-nav button span{font-size:20px!important;line-height:22px!important}.app-bottom-nav button.active{color:var(--app-blue)!important}
+ .floating-support{right:10px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 75px)!important}
+ .modal{align-items:flex-end!important;padding:8px!important}.dialog{width:100%!important;max-width:100%!important;max-height:88dvh!important;border-radius:18px!important}
+}
+@media(max-width:380px){
+ .wrap{padding:0 9px!important}.header-register{font-size:9px!important;padding:6px 7px!important}
+ .gift{grid-template-columns:36px minmax(0,1fr) minmax(62px,auto)!important;column-gap:7px!important;padding:10px 7px!important}
+ .gift .emoji{width:35px!important;height:35px!important;font-size:19px!important}.gift h3{font-size:12px!important}
+ .gift .price{font-size:11px!important}.gift .buy{font-size:9px!important;padding:4px 6px!important}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style></head><body><div class="wrap"><header><div class="brand">⭐ STAR <span>MARKET</span></div><nav class="top-nav" aria-label="Главная навигация"><a href="#home">Главная</a><a href="#catalog">Каталог</a><button class="nav-info-btn" id="headerProfile" type="button">Профиль</button><a href="https://t.me/PAVEL_DuROv014" target="_blank" rel="noopener">Поддержка</a><button class="nav-info-btn" id="faqNavBtn" type="button">FAQ</button></nav><div class="header-actions"><button class="app-notify" id="notificationButton" type="button" aria-label="Уведомления">♧<span id="notificationBadge" hidden>0</span></button><button class="app-profile" id="appProfileButton" type="button" aria-label="Профиль">👤</button><a class="header-register" id="headerRegister" href="#account">Регистрация</a><button class="header-register header-admin" id="headerAdmin" type="button" hidden>Админка</button><a class="header-cta" href="#catalog">Выбрать товар <span>↗</span></a></div></header>
 <nav class="side-menu" aria-label="Разделы STAR MARKET">
  <div class="side-brand">✦ STAR <span>MARKET</span></div>
@@ -2476,7 +2537,8 @@ header,.hero,#catalog,.category-section,.tools,.custom-stars-card{min-width:0!im
     localStorage.setItem("sm_tutorial_done","1");
     document.getElementById("tutorialModal").hidden = true;
   }
-  document.getElementById("tutorialReplay").addEventListener("click",()=>showTutorial(true));
+  const tutorialReplayButton=document.getElementById("tutorialReplay");
+  if(tutorialReplayButton) tutorialReplayButton.addEventListener("click",()=>showTutorial(true));
   document.getElementById("tutorialNext").addEventListener("click",()=>{if(tutorialIndex<tutorialSteps.length-1){tutorialIndex++;renderTutorialStep();}else finishTutorial();});
   document.getElementById("tutorialSkip").addEventListener("click",finishTutorial);
   const infoModal = document.getElementById("infoModal");
