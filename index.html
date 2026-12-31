@@ -992,7 +992,7 @@ footer{border-color:#8296ff22!important}
     <div class="head"><div><span class="profile-kicker">STAR MARKET</span><h2 id="infoModalTitle">Частые вопросы</h2></div><button class="close" id="infoClose" type="button" aria-label="Закрыть">×</button></div>
     <div id="faqContent">
       <details open><summary>Когда нужно оплачивать?</summary><p>Сначала отправь заявку и дождись подтверждения продавца. Перед оплатой проверь получателя и сумму.</p></details>
-      <details><summary>Как проходит оплата?</summary><p>Можно выбрать СБП через защищённую страницу Ozon Банка или запросить QR-код у продавца в Telegram. Итоговые детали подтверждает продавец.</p></details>
+      <details><summary>Как проходит оплата?</summary><p>На сайте нет банковской системы и встроенной оплаты. После подтверждения заявки продавец свяжется с тобой в Telegram и согласует детали напрямую. Не оплачивай заказ до подтверждения.</p></details>
       <details><summary>Где узнать статус заявки?</summary><p>Заказы сохраняются в аккаунте. Статус можно посмотреть в разделе «Мои заказы».</p></details>
       <details><summary>Нужно ли указывать номер телефона?</summary><p>Нет. Для заказа нужен аккаунт сайта и Telegram username. Никому не сообщай пароль или коды входа от Telegram.</p></details>
       <details><summary>Как связаться с поддержкой?</summary><p>Напиши в Telegram: <a href="https://t.me/PAVEL_DuROv014" target="_blank" rel="noopener">@PAVEL_DuROv014</a>.</p></details>
@@ -1029,7 +1029,7 @@ footer{border-color:#8296ff22!important}
     </div>
   </div>
 </div>
-<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="dialog"><div class="head"><h2>Оформление заказа</h2><button class="close" id="close" aria-label="Закрыть">×</button></div><div class="summary"><span>Пакет</span><b id="chosen">—</b></div><p class="note" id="orderAuthHint">Регистрация не нужна. Заявка откроется в Telegram — проверь товар и отправь сообщение продавцу.</p><label for="wish">Пожелания (необязательно)</label><input id="wish" placeholder="Например, конкретная модель"><label for="payment">Способ оплаты</label><select id="payment" style="width:100%;background:#0b191e;border:1px solid #35555d;border-radius:11px;padding:13px;color:white;font:inherit"><option value="СБП">СБП — через защищённые реквизиты</option><option value="QR-код">QR-код — оплата сканированием</option></select><div class="details" id="paymentInfo"><b style="color:#7cf2dc">Оплата через СБП</b><p style="margin:8px 0">Реквизиты для оплаты продавец пришлёт лично после подтверждения заказа.</p><p class="note" style="margin:10px 0 0">Номер телефона на сайте не отображается.</p></div><button class="primary" id="send">Отправить заявку в Telegram</button><button class="secondary" id="cancel">Закрыть</button></div></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="dialog"><div class="head"><h2>Оформление заказа</h2><button class="close" id="close" aria-label="Закрыть">×</button></div><div class="summary"><span>Пакет</span><b id="chosen">—</b></div><p class="note" id="orderAuthHint">Регистрация не нужна. Заявка откроется в Telegram — проверь товар и отправь сообщение продавцу.</p><label for="wish">Пожелания (необязательно)</label><input id="wish" placeholder="Например, конкретная модель"><div class="details" id="paymentInfo"><b style="color:#a9c2ff">Оплата без встроенной платёжной системы</b><p style="margin:8px 0">После отправки заявки продавец свяжется с тобой в Telegram и отдельно согласует способ оплаты. Не переводи деньги до подтверждения заказа.</p></div><button class="primary" id="send">Отправить заявку в Telegram</button><button class="secondary" id="cancel">Закрыть</button></div></div>
 <div class="modal auth-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="dialog"><div class="head"><h2 id="authTitle">Создать аккаунт</h2><button class="close" id="authClose" type="button" aria-label="Закрыть">×</button></div><div class="auth-switch"><button type="button" id="authLoginTab">Войти</button><button type="button" id="authSignupTab" class="active">Регистрация</button></div><form id="authForm"><label for="authEmail">Электронная почта</label><input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com" required><label for="authPassword">Пароль</label><input id="authPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Минимум 8 символов" required><div id="otpWrap" hidden><label for="authOtp">Код из письма</label><input id="authOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000"></div><p class="note auth-message" id="authMessage" aria-live="polite">Для доступа к магазину зарегистрируйся и подтверди почту.</p><button class="primary" id="authSubmit" type="submit">Зарегистрироваться</button></form><button class="secondary" id="authModeToggle" type="button">Уже есть аккаунт? Войти</button></div></div>
 <div class="tutorial-modal" id="tutorialModal" hidden><div class="tutorial-card"><div class="tutorial-top"><span class="tutorial-kicker">БЫСТРЫЙ СТАРТ</span><span id="tutorialCount">1 / 4</span></div><div class="tutorial-progress"><i id="tutorialProgress"></i></div><div class="tutorial-icon" id="tutorialIcon">⭐</div><h2 id="tutorialTitle">Выбирай товар</h2><p id="tutorialText">Открой каталог и выбери Stars, Premium или подарок.</p><div class="tutorial-actions"><button class="secondary" id="tutorialSkip" type="button">Пропустить</button><button class="primary" id="tutorialNext" type="button">Далее</button></div></div></div><a class="support" href="https://t.me/PAVEL_DuROv014" target="_blank" rel="noopener">Поддержка</a>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" fetchpriority="high"></script>
@@ -1041,7 +1041,7 @@ footer{border-color:#8296ff22!important}
   const categoryNav = document.getElementById("shopCategories");
   const catalog = document.getElementById("catalog");
   const orderList = document.getElementById("orderList");
-  const paymentSelect = document.getElementById("payment");
+  const paymentSelect = null;
   const paymentInfo = document.getElementById("paymentInfo");
   const count = document.getElementById("count");
   let activeCategory = "all";
@@ -1132,32 +1132,7 @@ footer{border-color:#8296ff22!important}
     document.body.style.overflow = "";
   }
 
-  function renderPayment() {
-    if (!paymentSelect || !paymentInfo) return;
-    if (paymentSelect.value === "СБП") {
-      paymentInfo.innerHTML = '<b style="color:#c6ff4d">Оплата через СБП · Ozon Банк</b><p style="margin:8px 0">После отправки заявки можно открыть защищённую страницу оплаты.</p><a class="primary" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/01a2be1e-f63a-7cc5-bf18-1a3fd3076df3" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none;margin:12px 0">Открыть оплату СБП</a><p class="note">Перед оплатой дождись подтверждения продавца и проверь сумму.</p>';
-    } else {
-      const paymentUrl = "https://finance.ozon.ru/apps/sbp/ozonbankpay/01a2be1e-f63a-7cc5-bf18-1a3fd3076df3";
-      const qrUrl = "https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=12&data=" + encodeURIComponent(paymentUrl);
-      paymentInfo.innerHTML = '<div class="qr-payment"><b>Оплата по QR-коду</b><p>Открой камеру другого устройства или приложение банка и наведи на код. Он откроет защищённую страницу оплаты Ozon Банка.</p><img class="payment-qr" src="' + qrUrl + '" alt="QR-код для перехода к оплате Ozon Банка" width="220" height="220"><p class="qr-caption">QR ведёт на страницу оплаты. Перед переводом дождись подтверждения продавца и проверь сумму и получателя.</p><a class="qr-open" href="' + paymentUrl + '" target="_blank" rel="noopener noreferrer">Открыть оплату на этом устройстве</a></div>';
-    }
-  }
-
-  if (catalog) catalog.addEventListener("click", event => {
-    const button = event.target.closest("[data-gift]");
-    if (button) openProduct(button.dataset.gift, button.closest(".gift"));
-  });
-
-  if (categoryNav) categoryNav.addEventListener("click", event => {
-    const button = event.target.closest("[data-category]");
-    if (!button) return;
-    activeCategory = button.dataset.category;
-    categoryNav.querySelectorAll("[data-category]").forEach(tab => tab.classList.toggle("active", tab === button));
-    updateCatalog();
-  });
-
-  if (search) search.addEventListener("input", updateCatalog);
-  if (paymentSelect) paymentSelect.addEventListener("change", renderPayment);
+  function renderPayment() { return; }
 
   document.getElementById("send").addEventListener("click", async () => {
     if (!selectedProduct) return;
@@ -1167,7 +1142,7 @@ footer{border-color:#8296ff22!important}
       return;
     }
     const wish = document.getElementById("wish").value.trim();
-    const payment = paymentSelect?.value || "СБП";
+    const payment = "Согласование с продавцом";
     const saveButton = document.getElementById("send");
     saveButton.disabled = true;
     saveButton.textContent = "Сохраняем заказ…";
