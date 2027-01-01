@@ -121,6 +121,7 @@ function adminView(){let orders=state.history.map(o=>'<div class="row">'+o.icon+
 function setAdmin(v){adminTab=v;render()}function saveFee(){let n=Number($('fee').value);if(!Number.isFinite(n)||n<0||n>30)return toast('Комиссия должна быть от 0 до 30');state.fee=n;save();render();toast('Комиссия сохранена')}
 function settings(){modal('Настройки','<p>Язык: русский</p><p>Тема: тёмная</p><p>Данные хранятся локально в этом браузере.</p><button class="btn wide" onclick="resetDemo()">Сбросить демо-данные</button>')}
 function resetDemo(){if(!confirm('Сбросить баланс, профиль и историю?'))return;localStorage.removeItem('star_market_demo');state={...defaults,history:[],news:[]};pending=null;closeModal();current='home';render();toast('Демо-данные сброшены')}
-supabase.auth.onAuthStateChange((_event,session)=>{cloudUser=session?.user||null;loadCloudData().then(()=>{if(current==='profile'||current==='admin')render()})});
-loadCloudData().then(()=>render());
+render();
+supabase.auth.onAuthStateChange((_event,session)=>{cloudUser=session?.user||null;loadCloudData().then(()=>{if(current==='profile'||current==='admin')render()}).catch(error=>console.warn('STAR MARKET cloud sync:',error))});
+loadCloudData().then(()=>{if(current==='profile'||current==='admin')render()}).catch(error=>{console.warn('STAR MARKET cloud init:',error);toast('База временно недоступна — каталог работает')});
 </script></body></html>
