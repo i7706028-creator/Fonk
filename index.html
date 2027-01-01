@@ -74,6 +74,29 @@ nav button.on i{background:linear-gradient(145deg,#2ea6ff35,#2ea6ff12);box-shado
 .profile-balance{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding:15px 16px;border:1px solid #9c7ce53d;border-radius:17px;background:linear-gradient(110deg,#3b2b61,#282344 58%,#20263a);box-shadow:inset 0 1px #ffffff17}.profile-balance small,.profile-balance b,.profile-balance span{display:block}.profile-balance small{color:#c6b5e9;font-size:11px}.profile-balance b{font-size:24px;margin:2px 0}.profile-balance span{color:#b4a8c9;font-size:10px}.balance-gem{font-size:31px;filter:drop-shadow(0 3px 8px #bd91ff88)}
 .profile-menu{overflow:hidden;padding:0 13px;border:1px solid #a98aff24;border-radius:18px;background:linear-gradient(145deg,#211d32,#171f2d);box-shadow:0 8px 24px #0003}.profile-action{display:flex;align-items:center;gap:11px;width:100%;padding:13px 1px;text-align:left;background:transparent;border-bottom:1px solid #ffffff10}.profile-action:last-child{border-bottom:0}.profile-action:active{background:#ffffff08}.action-icon{flex:0 0 37px;width:37px;height:37px;display:grid;place-items:center;border:1px solid #b69aff24;border-radius:12px;background:linear-gradient(145deg,#a98aff22,#ffffff08);font-size:18px}.profile-action>span:nth-child(2){flex:1;min-width:0}.profile-action b,.profile-action small{display:block}.profile-action b{font-size:13px}.profile-action small{margin-top:2px;color:#9f93b6;font-size:10px}.profile-action i{font-style:normal;color:#a99ac5;font-size:24px}.logout-action b{color:#ff9da8}.profile-footnote{text-align:center;color:#776d8e;font-size:10px;line-height:1.7;margin:17px 0 5px}
 @media(max-width:370px){.profile-cover{padding:14px}.profile-identity{gap:11px}.profile-avatar{width:60px;height:60px;flex-basis:60px;border-radius:20px}.profile-person h1{font-size:19px}.profile-stat{padding:10px 6px}.profile-stat small{font-size:9px}}
+/* STAR MARKET visual refresh */
+:root{--bg:#090e1b;--card:#121b2d;--line:#25314a;--tx:#f4f6ff;--mut:#91a0b9;--blue:#8b6cff}
+body{background:radial-gradient(ellipse at 50% -18%,#43307955,transparent 48%),linear-gradient(180deg,#0b1020,#080d18 65%);font-family:Inter,-apple-system,BlinkMacSystemFont,Roboto,system-ui,sans-serif}
+header{background:#10182bdc;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12;box-shadow:0 8px 28px #0003}
+header b:first-letter{color:#b89aff}main{max-width:620px}
+.box,.products{background:linear-gradient(145deg,#17223a,#111a2b);border:1px solid #ffffff0d;box-shadow:0 10px 28px #0002}
+.rate{border:1px solid #b7a0ff50;border-radius:23px;background:radial-gradient(circle at 85% 15%,#ffffff38,transparent 30%),linear-gradient(125deg,#6546b8,#354fa8 58%,#197aa9);box-shadow:0 15px 38px #41308a44,inset 0 1px #ffffff44}
+.rate strong{font-size:34px;text-shadow:0 3px 14px #15102a66}
+.btn{background:linear-gradient(110deg,#8b6cff,#4e9dff);border:1px solid #ffffff25;border-radius:13px;box-shadow:0 7px 18px #6752d944;transition:transform .2s,filter .2s,box-shadow .2s}
+.btn:hover{filter:brightness(1.12);box-shadow:0 9px 24px #6752d966}
+.category{border-radius:18px;min-height:84px;background:linear-gradient(145deg,#1c2943,#141e32);border:1px solid #ffffff10;transition:transform .22s,border-color .22s}
+.category span{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:#a98aff19}
+.products{border-radius:19px;overflow:hidden}.product{padding:14px 13px;border-bottom:1px solid #ffffff0b;transition:background .2s,transform .2s}
+.product:hover,.category:hover{background:#ffffff08;transform:translateY(-2px);border-color:#9c85ff66}
+.tabs button{border:1px solid #ffffff0d;background:#141e32;border-radius:12px}.tabs button.on{background:#8064e52b;color:#c5b6ff;outline:1px solid #9278ff77}
+nav{background:#10182bef!important;backdrop-filter:blur(18px);border-top:1px solid #ffffff14;box-shadow:0 -8px 28px #0003}
+nav button{color:#8492ac!important}nav button.on{color:#c2b3ff!important}
+.modal{background:#030712b8;backdrop-filter:blur(8px)}.dialog{background:linear-gradient(150deg,#1b2540,#111a2c);border:1px solid #ffffff18;border-radius:24px;box-shadow:0 22px 80px #0009}
+.input{background:#0b1323;border:1px solid #34415d;border-radius:13px}.input:focus{outline:2px solid #947aff88}
+#fab{background:linear-gradient(145deg,#a18aff,#557bff);box-shadow:0 8px 25px #755cff66}
+@keyframes riseIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+#app>h1,#app>.box,#app>.grid,#app>.products,#app>.tabs,#app>.profile-page{animation:riseIn .38s ease both}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style></head><body>
 <header><b>★ STAR MARKET</b><button class="ic" onclick="showNotes()" aria-label="Уведомления">🔔 <span id="badge"></span></button><button class="ic av" onclick="go('profile')" id="avatar">Г</button></header>
 <main id="app"><h1>Добро пожаловать в STAR MARKET!</h1><div class="box rate"><small>Курс звезды</small><strong>1 ⭐ = 1,43 ₽</strong></div><h2>Категории</h2><div class="grid"><div class="box">⭐ Stars</div><div class="box">🎁 Gifts</div><div class="box">👑 Premium</div><div class="box">🛍️ Каталог</div></div><h2>Популярные товары</h2><div class="products"><div class="product">⭐ 50 Stars — 72 ₽</div><div class="product">🌟 100 Stars — 143 ₽</div><div class="product">✨ 500 Stars — 715 ₽</div><div class="product">🧸 Мишка — 30 ₽</div><div class="product">🌹 Роза — 50 ₽</div><div class="product">👑 Premium 3 мес. — 1 100 ₽</div></div><h2>Поддержка</h2><div class="box">@PAVEL_DuROv014</div></main><nav id="nav"></nav><button id="fab" onclick="support()" aria-label="Поддержка">💬</button>
