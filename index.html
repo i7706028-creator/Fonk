@@ -125,6 +125,13 @@ footer{color:#687384;letter-spacing:.02em}nav{padding-top:9px}nav button{font-we
 .order-card{background:#131720;border-color:#252b36}.order-track{border-color:#252b36}.order-track span.reached{color:#c1d2f3}.admin-item{background:#131720}.admin-tabs button{border:1px solid #252b36;background:#131720;border-radius:11px}.admin-tabs button.on{background:#e8edf5;color:#111722}
 .status-new,.status-progress,.status-done,.status-cancelled{border:1px solid currentColor;background:transparent}
 @media(min-width:700px){main{padding-top:88px}.box,.products,.order-card{border-radius:19px}}
+/* Product price readability */
+.product{grid-template-columns:48px minmax(0,1fr) auto;gap:9px;padding:15px 12px}
+.product>span:nth-child(2){min-width:0}
+.product .pname{font-size:14px;line-height:1.35}
+.product .price{font-size:19px;font-weight:800;letter-spacing:-.035em;color:#f5f7fb;min-width:76px;text-align:right}
+.product .price em{font-size:13px;font-weight:700;letter-spacing:0;color:#c0d0ed;margin-top:5px}
+@media(max-width:390px){.product{grid-template-columns:44px minmax(0,1fr) auto;gap:8px;padding:14px 10px}.product .price{font-size:17px;min-width:68px}.product .price em{font-size:12px}.product .pname{font-size:13px}}
 </style></head><body>
 <header><b>★ STAR MARKET</b><button class="ic" onclick="showNotes()" aria-label="Уведомления">🔔 <span id="badge"></span></button><button class="ic av" onclick="go('profile')" id="avatar">Г</button></header>
 <main id="app"><h1>Добро пожаловать в STAR MARKET!</h1><div class="box rate"><small>Курс звезды</small><strong>1 ⭐ = 1,43 ₽</strong></div><h2>Категории</h2><div class="grid"><div class="box">⭐ Stars</div><div class="box">🎁 Gifts</div><div class="box">👑 Premium</div><div class="box">🛍️ Каталог</div></div><h2>Популярные товары</h2><div class="products"><div class="product">⭐ 50 Stars — 72 ₽</div><div class="product">🌟 100 Stars — 143 ₽</div><div class="product">✨ 500 Stars — 715 ₽</div><div class="product">🧸 Мишка — 30 ₽</div><div class="product">🌹 Роза — 50 ₽</div><div class="product">👑 Premium 3 мес. — 1 100 ₽</div></div><h2>Поддержка</h2><div class="box">@PAVEL_DuROv014</div></main><nav id="nav"></nav><button id="fab" onclick="support()" aria-label="Поддержка">💬</button>
