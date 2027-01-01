@@ -42,13 +42,32 @@ nav button.on i{transform:translateY(-2px) scale(1.12);filter:drop-shadow(0 2px 
 @keyframes iconFloat{0%,100%{translate:0 0}50%{translate:0 -2px}}
 @media(prefers-reduced-motion:reduce){.pic{animation:none}}
 
+
+/* Refined icon system */
+.ic{font-size:19px;position:relative}
+#badge{position:absolute;top:3px;right:2px;min-width:9px;height:9px;border-radius:20px;background:#ff5368;box-shadow:0 0 0 2px var(--card)}
+.category span{font-size:25px;filter:drop-shadow(0 3px 4px #0005)}
+.pic{font-size:23px;text-shadow:0 2px 5px #0004}
+.product:nth-child(4n+1) .pic{background:radial-gradient(circle at 28% 22%,#fff8,#fff0 38%),linear-gradient(145deg,#ffe28a,#f3a52e 58%,#db7924)}
+.product:nth-child(4n+2) .pic{background:radial-gradient(circle at 28% 22%,#fff9,#fff0 38%),linear-gradient(145deg,#9be8ff,#39a9ef 58%,#2872d5)}
+.product:nth-child(4n+3) .pic{background:radial-gradient(circle at 28% 22%,#fff9,#fff0 38%),linear-gradient(145deg,#f3c1ff,#ae79ef 58%,#7550d7)}
+.product:nth-child(4n) .pic{background:radial-gradient(circle at 28% 22%,#fff9,#fff0 38%),linear-gradient(145deg,#9df4d0,#31c79d 58%,#159a83)}
+.product:hover .pic{animation:iconPop .42s ease}
+@keyframes iconPop{0%{transform:scale(1)}45%{transform:scale(1.16) rotate(-8deg)}100%{transform:scale(1.08) rotate(-4deg)}}
+nav button{min-height:54px}
+nav button i{width:34px;height:30px;margin:0 auto 2px;border-radius:10px;display:grid;place-items:center;font-size:19px;line-height:1;background:#ffffff08}
+nav button.on i{background:linear-gradient(145deg,#2ea6ff35,#2ea6ff12);box-shadow:inset 0 0 0 1px #65c3ff30,0 3px 12px #2ea6ff18;filter:none}
+@media(min-width:800px){nav button i{width:34px;height:34px;margin:0;border-radius:11px}}
+.ring{font-size:34px;text-shadow:0 3px 9px #0004}
+#fab{font-size:20px}
+@media(prefers-reduced-motion:reduce){.product:hover .pic{animation:none}}
 </style></head><body>
-<header><b>★ STAR MARKET</b><button class="ic" onclick="showNotes()" aria-label="Уведомления">♧ <span id="badge"></span></button><button class="ic av" onclick="go('profile')" id="avatar">Г</button></header>
-<main id="app"></main><nav id="nav"></nav><button id="fab" onclick="support()" aria-label="Поддержка">☏</button>
+<header><b>★ STAR MARKET</b><button class="ic" onclick="showNotes()" aria-label="Уведомления">🔔 <span id="badge"></span></button><button class="ic av" onclick="go('profile')" id="avatar">Г</button></header>
+<main id="app"></main><nav id="nav"></nav><button id="fab" onclick="support()" aria-label="Поддержка">💬</button>
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><section class="dialog" id="dialog"></section></div><div class="toast" id="toast" role="status"></div>
 <script>
 const $=id=>document.getElementById(id),OWNER='PAVEL_DuROv014',ADMIN_PASS='2468',RATE=1.43;
-const tabs=[['home','⌂','Главная'],['catalog','▤','Каталог'],['stars','★','Звёзды'],['gifts','🎁','Подарки'],['profile','♙','Профиль']];
+const tabs=[['home','🏠','Главная'],['catalog','🛍️','Каталог'],['stars','⭐','Звёзды'],['gifts','🎁','Подарки'],['profile','👤','Профиль']];
 const products=[['s','⭐','50 Stars','Быстрое пополнение',72],['s','🌟','100 Stars','Для реакций и ботов',143],['s','✨','500 Stars','Популярный пакет',715],['s','💫','1000 Stars','Выгодный запас',1430],['g','🧸','Мишка','Милый подарок',30],['g','🌹','Роза','Знак внимания',50],['g','🎂','Торт','На день рождения',95],['g','💎','Алмаз','Особый случай',190],['p','🚀','Premium 3 мес.','Все функции',1100],['p','👑','Premium 12 мес.','Лучшая цена за месяц',2600]];
 const defaults={balance:0,user:'Гость',registered:false,fee:5,history:[],news:[]};
 let state;try{state=Object.assign({},defaults,JSON.parse(localStorage.getItem('star_market_demo')||'{}'))}catch(e){state={...defaults}}
