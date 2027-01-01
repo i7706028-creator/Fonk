@@ -65,7 +65,7 @@ nav button.on i{background:linear-gradient(145deg,#2ea6ff35,#2ea6ff12);box-shado
 <header><b>★ STAR MARKET</b><button class="ic" onclick="showNotes()" aria-label="Уведомления">🔔 <span id="badge"></span></button><button class="ic av" onclick="go('profile')" id="avatar">Г</button></header>
 <main id="app"><h1>Добро пожаловать в STAR MARKET!</h1><div class="box rate"><small>Курс звезды</small><strong>1 ⭐ = 1,43 ₽</strong></div><h2>Категории</h2><div class="grid"><div class="box">⭐ Stars</div><div class="box">🎁 Gifts</div><div class="box">👑 Premium</div><div class="box">🛍️ Каталог</div></div><h2>Популярные товары</h2><div class="products"><div class="product">⭐ 50 Stars — 72 ₽</div><div class="product">🌟 100 Stars — 143 ₽</div><div class="product">✨ 500 Stars — 715 ₽</div><div class="product">🧸 Мишка — 30 ₽</div><div class="product">🌹 Роза — 50 ₽</div><div class="product">👑 Premium 3 мес. — 1 100 ₽</div></div><h2>Поддержка</h2><div class="box">@PAVEL_DuROv014</div></main><nav id="nav"></nav><button id="fab" onclick="support()" aria-label="Поддержка">💬</button>
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><section class="dialog" id="dialog"></section></div><div class="toast" id="toast" role="status"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 let supabase=null;try{if(window.supabase?.createClient)supabase=window.supabase.createClient("https://znyymbfcjekjucirauxq","sb_publishable_ebjqKBF8hCg2-uxuAY7tlg_HIOPLUSY")}catch(e){console.warn("Supabase init:",e)}
 let cloudUser=null,cloudOrders=[];
@@ -122,5 +122,15 @@ function setAdmin(v){adminTab=v;render()}function saveFee(){let n=Number($('fee'
 function settings(){modal('Настройки','<p>Язык: русский</p><p>Тема: тёмная</p><p>Данные хранятся локально в этом браузере.</p><button class="btn wide" onclick="resetDemo()">Сбросить демо-данные</button>')}
 function resetDemo(){if(!confirm('Сбросить баланс, профиль и историю?'))return;localStorage.removeItem('star_market_demo');state={...defaults,history:[],news:[]};pending=null;closeModal();current='home';render();toast('Демо-данные сброшены')}
 render();
-if(supabase){supabase.auth.onAuthStateChange((_event,session)=>{cloudUser=session?.user||null;loadCloudData().then(()=>{if(current==='profile'||current==='admin')render()}).catch(error=>console.warn('STAR MARKET cloud sync:',error))});loadCloudData().then(()=>{if(current==='profile'||current==='admin')render()}).catch(error=>{console.warn('STAR MARKET cloud init:',error);toast('База временно недоступна — каталог работает')})}
+let cloudStarted=false;
+function startCloud(){
+ if(cloudStarted||!window.supabase?.createClient)return;
+ cloudStarted=true;
+ try{supabase=window.supabase.createClient("https://znyymbfcjekjucirauxq","sb_publishable_ebjqKBF8hCg2-uxuAY7tlg_HIOPLUSY")}
+ catch(error){console.warn('STAR MARKET Supabase init:',error);return}
+ supabase.auth.onAuthStateChange((_event,session)=>{cloudUser=session?.user||null;loadCloudData().then(()=>{if(current==='profile'||current==='admin')render()}).catch(error=>console.warn('STAR MARKET cloud sync:',error))});
+ loadCloudData().then(()=>{if(current==='profile'||current==='admin')render()}).catch(error=>{console.warn('STAR MARKET cloud init:',error);toast('База временно недоступна — каталог работает')});
+}
+if(supabase){cloudStarted=true;supabase.auth.onAuthStateChange((_event,session)=>{cloudUser=session?.user||null;loadCloudData().then(()=>{if(current==='profile'||current==='admin')render()}).catch(error=>console.warn('STAR MARKET cloud sync:',error))});loadCloudData().then(()=>{if(current==='profile'||current==='admin')render()}).catch(error=>{console.warn('STAR MARKET cloud init:',error);toast('База временно недоступна — каталог работает')})}
+else window.addEventListener('load',startCloud,{once:true});
 </script></body></html>
