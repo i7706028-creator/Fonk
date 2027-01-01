@@ -146,6 +146,32 @@ footer{color:#687384;letter-spacing:.02em}nav{padding-top:9px}nav button{font-we
 @keyframes barGrow{from{width:0}to{width:var(--bar)}}@keyframes metricRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:390px){.product{grid-template-columns:minmax(0,1fr) 36px;padding:7px 8px}.product-main{grid-template-columns:40px minmax(0,1fr) auto;gap:8px}.fav-toggle{width:32px;height:32px;font-size:21px}.admin-metric{padding:13px}.admin-metric b{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.fav-toggle.is-fav,.tracking-live span,.admin-metric,.admin-chart,.admin-bar i{animation:none!important}}
+
+/* Smooth, consistent micro-interactions */
+:root{scroll-behavior:smooth}
+button,.btn,.category,.product,.box,.order-card,.admin-item,.profile-action,.tabs button,.admin-tabs button,.ic,.fav-toggle,nav button,summary,.input,.dialog{
+ transition:transform .28s cubic-bezier(.2,.75,.25,1),background-color .28s ease,border-color .28s ease,color .28s ease,box-shadow .3s ease,opacity .28s ease;
+}
+button,.btn{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:active,.btn:active{transform:scale(.975)}
+@media(hover:hover){
+ .category:hover,.profile-action:hover,.admin-item:hover,.order-card:hover{transform:translateY(-2px);border-color:#3a4659;box-shadow:0 9px 24px #0002}
+ .btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px #0003}
+ .fav-toggle:hover{transform:scale(1.07);background:#ffffff12}
+ .tabs button:hover,.admin-tabs button:hover{border-color:#53627a;color:#f3f5f8}
+}
+.product{transition:background-color .25s ease,border-color .25s ease}
+.product:active{background:#ffffff08}
+.dialog{animation:dialogEnter .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes dialogEnter{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.modal{animation:modalFade .24s ease both}
+@keyframes modalFade{from{opacity:0}to{opacity:1}}
+main{animation:pageEnter .38s cubic-bezier(.2,.75,.25,1) both}
+@keyframes pageEnter{from{opacity:.55;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){
+ :root{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
 </style></head><body>
 <header><b>★ STAR MARKET</b><button class="ic" onclick="showNotes()" aria-label="Уведомления">🔔 <span id="badge"></span></button><button class="ic av" onclick="go('profile')" id="avatar">Г</button></header>
 <main id="app"><h1>Добро пожаловать в STAR MARKET!</h1><div class="box rate"><small>Курс звезды</small><strong>1 ⭐ = 1,43 ₽</strong></div><h2>Категории</h2><div class="grid"><div class="box">⭐ Stars</div><div class="box">🎁 Gifts</div><div class="box">👑 Premium</div><div class="box">🛍️ Каталог</div></div><h2>Популярные товары</h2><div class="products"><div class="product">⭐ 50 Stars — 72 ₽</div><div class="product">🌟 100 Stars — 143 ₽</div><div class="product">✨ 500 Stars — 715 ₽</div><div class="product">🧸 Мишка — 30 ₽</div><div class="product">🌹 Роза — 50 ₽</div><div class="product">👑 Premium 3 мес. — 1 100 ₽</div></div><h2>Поддержка</h2><div class="box">@PAVEL_DuROv014</div></main><nav id="nav"></nav><button id="fab" onclick="support()" aria-label="Поддержка">💬</button>
