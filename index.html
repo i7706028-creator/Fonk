@@ -102,6 +102,29 @@ nav button{color:#8492ac!important}nav button.on{color:#c2b3ff!important}
 @media(max-width:390px){.order-track span{font-size:8px}.order-status{font-size:9px}.promo-entry .btn{font-size:11px;padding:10px}} .admin-orders{display:grid;gap:2px}
 /* Admin workspace + notification center */
 .admin-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;flex-wrap:wrap}.admin-tabs button{min-width:0;padding:10px 5px;font-size:12px;border-radius:12px}.admin-section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}.admin-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 12px;margin:8px 0;border:1px solid #ffffff12;border-radius:15px;background:#17223a}.admin-item>div{min-width:0}.admin-item b,.admin-item small{display:block;overflow-wrap:anywhere}.admin-item small{color:var(--mut);font-size:11px;margin-top:3px}.admin-mini{padding:8px 11px;white-space:nowrap}.admin-danger{background:linear-gradient(110deg,#b94a65,#8d344d)!important}.admin-field-label{display:block;color:var(--mut);font-size:12px;margin:12px 0 4px}.admin-check{display:flex;align-items:center;gap:9px;margin:12px 0}.admin-hint{font-size:12px;margin:10px 2px}.admin-tabs+.box{margin-top:10px}@media(max-width:370px){.admin-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* STAR MARKET — Clean Minimal redesign */
+:root{color-scheme:dark;--bg:#0b0d12;--card:#131720;--line:#252b36;--tx:#f3f5f8;--mut:#929baa;--blue:#8daeff}
+body{background:var(--bg);color:var(--tx);letter-spacing:-.01em}
+header,nav{background:rgba(13,16,23,.96);border-color:#222936;backdrop-filter:blur(18px)}
+header{height:60px;padding-left:17px;padding-right:17px}header b{font-size:17px;font-weight:750;letter-spacing:-.035em}
+main{max-width:580px;padding:78px 17px 112px}
+h1{font-size:25px;line-height:1.18;letter-spacing:-.045em;font-weight:780;margin:8px 0 19px}
+h2{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#aab5c7;font-weight:750;margin:25px 3px 11px}
+.box,.products,.order-card,.admin-item{background:#131720;border:1px solid #252b36;border-radius:17px;box-shadow:none}.box{padding:16px}
+.rate{background:#151b27;border:1px solid #293447;text-align:left;padding:19px;border-radius:19px}.rate small{color:#aab5c7}.rate strong{font-size:29px;letter-spacing:-.04em;margin:5px 0 14px}.rate .btn{background:#edf2fa;color:#111722;border-radius:11px;padding:11px 17px}
+.btn{background:#e8edf5;color:#111722;border-radius:11px;padding:10px 15px;font-weight:700;transition:transform .16s,opacity .16s}.btn:active{transform:scale(.97);opacity:.85}
+.ic{background:#1b2230;border:1px solid #2b3443}.av{background:#e8edf5;color:#111722}
+.grid{gap:10px}.category{background:#131720!important;border:1px solid #252b36;border-radius:16px;min-height:84px;padding:14px;transition:border-color .2s,transform .2s}.category span{font-size:25px}.category:active,.product:active{transform:scale(.985)}
+.tabs{gap:7px}.tabs button{background:#131720;border:1px solid #252b36;border-radius:10px;color:#a0a9b8;padding:10px 7px}.tabs button.on{background:#e8edf5;color:#111722;outline:0;border-color:#e8edf5}
+.products{overflow:hidden}.product{padding:14px 13px;border-bottom:1px solid #252b36;background:transparent}.product:last-child{border:0}.pic{border-radius:13px;background:#202a39!important}.price{font-size:14px}.price em{color:#b4c8ed}
+.row{border-color:#252b36;padding:15px 3px}.input{background:#0d1118;border:1px solid #303847;border-radius:11px;padding:13px}.input:focus{outline:2px solid #8daeff55;border-color:#8daeff}.wide{border-radius:12px}
+.modal{background:#05070bbd;backdrop-filter:blur(8px)}.dialog{background:#141923;border:1px solid #303847;border-radius:20px;box-shadow:0 24px 80px #0008}.dialog h2{font-size:21px;letter-spacing:-.03em;text-transform:none;color:var(--tx);margin:0 0 10px}
+details{border-color:#2a303b;padding:13px 1px}summary{font-weight:650;font-size:14px;cursor:pointer}details small{display:block;line-height:1.55;margin-top:8px}
+footer{color:#687384;letter-spacing:.02em}nav{padding-top:9px}nav button{font-weight:600;transition:color .2s}nav .on{color:#f3f5f8}
+#fab{background:#e8edf5;color:#111722;box-shadow:0 5px 20px #0005}
+.order-card{background:#131720;border-color:#252b36}.order-track{border-color:#252b36}.order-track span.reached{color:#c1d2f3}.admin-item{background:#131720}.admin-tabs button{border:1px solid #252b36;background:#131720;border-radius:11px}.admin-tabs button.on{background:#e8edf5;color:#111722}
+.status-new,.status-progress,.status-done,.status-cancelled{border:1px solid currentColor;background:transparent}
+@media(min-width:700px){main{padding-top:88px}.box,.products,.order-card{border-radius:19px}}
 </style></head><body>
 <header><b>★ STAR MARKET</b><button class="ic" onclick="showNotes()" aria-label="Уведомления">🔔 <span id="badge"></span></button><button class="ic av" onclick="go('profile')" id="avatar">Г</button></header>
 <main id="app"><h1>Добро пожаловать в STAR MARKET!</h1><div class="box rate"><small>Курс звезды</small><strong>1 ⭐ = 1,43 ₽</strong></div><h2>Категории</h2><div class="grid"><div class="box">⭐ Stars</div><div class="box">🎁 Gifts</div><div class="box">👑 Premium</div><div class="box">🛍️ Каталог</div></div><h2>Популярные товары</h2><div class="products"><div class="product">⭐ 50 Stars — 72 ₽</div><div class="product">🌟 100 Stars — 143 ₽</div><div class="product">✨ 500 Stars — 715 ₽</div><div class="product">🧸 Мишка — 30 ₽</div><div class="product">🌹 Роза — 50 ₽</div><div class="product">👑 Premium 3 мес. — 1 100 ₽</div></div><h2>Поддержка</h2><div class="box">@PAVEL_DuROv014</div></main><nav id="nav"></nav><button id="fab" onclick="support()" aria-label="Поддержка">💬</button>
